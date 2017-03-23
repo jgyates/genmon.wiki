@@ -6,67 +6,50 @@ This project will monitor a backup generator that utilizes the Generac Evolution
 ## Functionality
 The software supports the following features:
 
-    Monitoring of the generator to to detect and report the following:
-        - Maintenance, Start / Stop and Alarm Logs
-        - Generator warnings and faults (Wiring Error, High Temp on air cooled models, Low Oil Pressure,
-                low coolant on liquid cooled models)
-        - Generator Status:
-            - Engine State
-                - Generator Switch State (Auto, On, Off)
-                - Generator Engine State (Stopped, Starting, Exercising, Running Manual,
-                    Running Utility Loss, Stopped due to Alarm, Cooling Down)
-                - Battery Voltage and Charging Status
-                - Relay Output State: (Starter, Fuel Relay, Battery Charger, others for liquid cooled models)
-                - Engine RPM, Hz and Voltage Output
-                - Generator Controller Time
+* Monitoring of the generator to to detect and report the following:
+    * Maintenance, Start / Stop and Alarm Logs
+    * Generator warnings and faults (Wiring Error, High Temp on air cooled models, Low Oil Pressure, low coolant on liquid cooled models)
+    * Generator Status:
+        * Engine State
+            - Generator Switch State (Auto, On, Off)
+            - Generator Engine State (Stopped, Starting, Exercising, Running Manual, Running Utility Loss, Stopped due to Alarm, Cooling Down)
+            - Battery Voltage and Charging Status
+            - Relay Output State: (Starter, Fuel Relay, Battery Charger, others for liquid cooled models)
+            - Engine RPM, Hz and Voltage Output
+            - Generator Controller Time
             - Line State
                 - Utility Voltage Level
                 - Transfer Switch State
-        - Outage Information
+        * Outage Information
             - Time since last outage
             - Current Utility Voltage
             - Min and Max Utility Voltage since program started
-        - Maintenance Information
+        * Maintenance Information
             - Weekly Exercise time, day and duration
             - Hours till next scheduled service
             - Total Run Hours
             - Firmware and Hardware versions
-        - Various statics from the generator monitor including time since program launched,
+        * Various statics from the generator monitor including time since program launched,
               MODBUS / serial communications health and program health.
-    Email notification of :
-        - Engine state change
-        - Switch state change
-        - Critical or Warning messages from the generator
-    Web based application for viewing status of the generator
-    Command Line application (all the functionality of email plus set generator time)
-    Ability to set exercise time and set generator time (email and command line only)
+* Email notification of :
+    - Engine state change
+    - Switch state change
+    - Critical or Warning messages from the generator
+- Web based application for viewing status of the generator Command Line application (all the functionality of email plus set generator time). 
+- Ability to set exercise time and set generator time (email and command line only)
 
 ## Testing
-    This software was written by one person with access to one generator. The model used
-    for testing and development is a liquid cooled model. The software was written with
-    every intention of working on liquid and air-cooled models with the Evolution
-    controller however the author has not tested all scenarios.
+This software was written by one person with access to one generator. The model used for testing and development is a liquid cooled model. The software was written with every intention of working on liquid and air-cooled models with the Evolution controller however the author has not tested all scenarios.
 
 ## Known Issues:
-    Some code exist for remotely starting the generator and remotely activating the
-    transfer switch, however this is highly experimental. Additional work is needed before
-    this functionality is fully enabled.
+Some code exist for remotely starting the generator and remotely activating the transfer switch, however this is highly experimental. Additional work is needed before this functionality is fully enabled.
 
-    The ability to determine the hours the generator has run is enabled in the code, 
-    however the ability to read the backup vs exercise time (backup + exercise = total 
-    run hours) is not implimented.
+The ability to determine the hours the generator has run is enabled in the code, however the ability to read the backup vs exercise time (backup + exercise = total run hours) is not implemented.
 
-    The Controller contains a register that should hold details about the model of the
-    generator. My controller was replaced and as a result, the register on my system has
-    not been properly initialized. I would need feedback from other people to determine
-    the format of this register.
+The Controller contains a register that should hold details about the model of the generator. My controller was replaced and as a result, the register on my system has not been properly initialized. I would need feedback from other people to determine the format of this register.
 
 ## Connectivity
-    This application was written to be agnostic of the underlying network media (i.e. WiFi,
-    Ethernet, etc). Testing and development was performed with WiFi. WiFi access points
-    were connected to an uninterruptible power supply (UPS) so connectivity is not lost
-    power is transferred from the utility to the generator.
-
+This application was written to be agnostic of the underlying network media (i.e. WiFi, Ethernet, etc). Testing and development was performed with WiFi. WiFi access points were connected to an uninterruptible power supply (UPS) so connectivity is not lost power is transferred from the utility to the generator.
 
 # [Software](https://github.com/jgyates/genmon/wiki/Software)
 
