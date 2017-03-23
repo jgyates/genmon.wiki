@@ -5,3 +5,5 @@ This project will monitor a backup generator that utilizes the Generac Evolution
 
 # Design
 Design Details to come...
+
+# [Modbus Registers](https://github.com/jgyates/genmon/wiki/Modbus-Registers)
