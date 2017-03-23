@@ -214,8 +214,8 @@ This project will monitor a backup generator that utilizes the Generac Evolution
         Internally, the javascript, calls to the genserv.py app, which communicates with
         genmon.py via private socket calls.
 
-## Hardware
 
+# [Hardware](https://github.com/jgyates/genmon/wiki/Hardware)
 
 # [Design](https://github.com/jgyates/genmon/wiki/Design)
 
