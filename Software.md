@@ -14,8 +14,10 @@ Once setup the genmon.py program will send an email when your generator does int
        logs        - display all alarm, on/off, and maintenance logs
        registers   - display contents of registers being monitored
        settime     - set generator time to system time
-       setexercise - set the exercise time of the generator. i.e. setexercise=Monday,13:30
-       setquiet    - enable or disable exercise quiet mode, i.e.  setquiet=on or setquiet=off
+       setexercise - set the exercise time of the generator. 
+                       e.g.  setexercise=Monday,13:30
+       setquiet    - enable or disable exercise quiet mode, 
+                       e.g.  setquiet=on or setquiet=off
 
 Example email subject lines:
 
@@ -25,11 +27,15 @@ Example email subject lines:
 
 The program uses the file genmon.conf to for configuration data. Edit this file place it in the /etc directory before running the program. genmon.py uses the following modules so they are external dependancies of the program and they will need to be install before running the program:
 
-        crcmod - https://pypi.python.org/pypi/crcmod, used for MODBUS CRC calculation. Download
-             the source and follow the instructions at https://github.com/gsutil-mirrors/crcmod
-        pyserial - https://pypi.python.org/pypi/pyserial/2.7, used for serial communication. This 
-             can be installed via the following command:
-                sudo apt-get install python-serial
+        crcmod - https://pypi.python.org/pypi/crcmod, used for MODBUS CRC calculation. 
+
+Download the source and follow the instructions at https://github.com/gsutil-mirrors/crcmod
+
+        pyserial - https://pypi.python.org/pypi/pyserial/2.7, used for serial communication. 
+
+This can be installed via the following command:
+
+         sudo apt-get install python-serial
 
 In addition the the external dependancies there are additional python modules included in this project that are used:
 
@@ -57,18 +63,13 @@ The program ClientInterface.py is a test application for communicating with genm
 
             python ClientInterface.py 192.168.11.100
 
-        Once the app is executed you should be faced with a prompt ">". From this prompt
-        you can send commands to genmon.py. Commands are prefaced with "generator:". For
-        example to issue the command "status" you would enter the "generator: status" at
-        the ">" prompt when running ClientInterface.py.
+Once the app is executed you should be faced with a prompt ">". From this prompt you can send commands to genmon.py. Commands are prefaced with "generator:". For example to issue the command "status" you would enter the "generator: status" at the ">" prompt when running ClientInterface.py.
 
-        The genmon.py appplication supports a a socket interface for communication with 
-        exeternal applications. In addition the the above mentioned ClientInterface.py 
-        application, genmon.py supports communicating via the socket interface so the 
-        application and generator can be monitored by network monitoring tools like Nagios.
-        The program check_monitor_system.py can be used with as a Nagios Plugin to monitor
-        genmon.py. See https://www.nagios.org/ for Nagios details. check_monitor_system.py 
-        is the name of the supplied nagios plug-in.
+The genmon.py application supports a a socket interface for communication with external applications. 
+
+## check_monitor_system.py
+
+In addition the the above mentioned ClientInterface.py application, genmon.py supports communicating via the socket interface so the application and generator can be monitored by network monitoring tools like Nagios. The program check_monitor_system.py can be used with as a Nagios Plugin to monitor genmon.py. See https://www.nagios.org/ for Nagios details. check_monitor_system.py is the name of the supplied nagios plug-in.
     
 ## server/genserv.py (optional)
 
