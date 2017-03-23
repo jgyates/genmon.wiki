@@ -27,11 +27,11 @@ Example email subject lines:
 
 The program uses the file genmon.conf to for configuration data. Edit this file place it in the /etc directory before running the program. genmon.py uses the following modules so they are external dependancies of the program and they will need to be install before running the program:
 
-        crcmod - https://pypi.python.org/pypi/crcmod, used for MODBUS CRC calculation. 
+    crcmod - https://pypi.python.org/pypi/crcmod, used for MODBUS CRC calculation. 
 
 Download the source and follow the instructions at https://github.com/gsutil-mirrors/crcmod
 
-        pyserial - https://pypi.python.org/pypi/pyserial/2.7, used for serial communication. 
+    pyserial - https://pypi.python.org/pypi/pyserial/2.7, used for serial communication. 
 
 This can be installed via the following command:
 
