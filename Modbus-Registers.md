@@ -1,8 +1,10 @@
 
+All of the registers are documented in the code. Will try to put here at some point...
 
 # Modbus Registers
 * 0000 - TODO
 * 0001 - TODO
+...
 
 # Useful links
 
