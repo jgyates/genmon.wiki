@@ -31,7 +31,8 @@ The program uses the file genmon.conf to for configuration data. Edit this file 
 
 Download the source and follow the instructions at https://github.com/gsutil-mirrors/crcmod
 
-    pyserial - https://pypi.python.org/pypi/pyserial/2.7, used for serial communication. 
+    pyserial - https://pypi.python.org/pypi/pyserial/2.7, used for serial 
+          communication. 
 
 This can be installed via the following command:
 
@@ -39,11 +40,11 @@ This can be installed via the following command:
 
 In addition the the external dependancies there are additional python modules included in this project that are used:
 
-        mymail.py - This module provides support for sending email and monitoring an IMAP
+    mymail.py - This module provides support for sending email and monitoring an IMAP
         email folder for incoming mail. The mail module can be configured by modifying the
-        mymail.conf file and placing it in the /etc directory.
-        mylog.py - This modules provides logging support to the other modules.
-        ALARMS.txt - This text file contains generator error codes with descriptions and
+    mymail.conf file and placing it in the /etc directory.
+    mylog.py - This modules provides logging support to the other modules.
+    ALARMS.txt - This text file contains generator error codes with descriptions and
             potential solutions. It is used by the program to supply additional details when
             error conditions are detected by the generator monitor.
 
