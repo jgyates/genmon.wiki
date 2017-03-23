@@ -1,43 +1,30 @@
 ## Software
 
-    genmon.py (required)
+# genmon.py (required)
 
-        genmon.py is a python program to communicate with the Generac Evolution Controller
-        used in some liquid and air cooled stand by generators. The program is writen
-        using python 2.7 but earlier versions should work. Python 3.x has not been
-        tested.
-        This program will communicate with the Evolution Controller over the serial
-        port using the MODBUS protocol. The application will allow the display and
-        monitoring of the generator much like the Generac Mobile Link product.
+genmon.py is a python program to communicate with the Generac Evolution Controller used in some liquid and air cooled stand by generators. The program is writen using python 2.7 but earlier versions should work. Python 3.x has not been tested. This program will communicate with the Evolution Controller over the serial port using the MODBUS protocol. The application will allow the display and monitoring of the generator much like the Generac Mobile Link product.
 
-        Once setup the genmon.py program will send an email when your generator does
-        interesting things (power goes out, alarm on the generator, weekly exercise, etc).
-        The program will also allow emails to be sent to an IMAP email folder. The program
-        monitors the IMAP folder and takes commands from the email subject. The format of
-        the subject of the email should have "generator:"  followed by one or more of the
-        following commands:
+Once setup the genmon.py program will send an email when your generator does interesting things (power goes out, alarm on the generator, weekly exercise, etc). The program will also allow emails to be sent to an IMAP email folder. The program monitors the IMAP folder and takes commands from the email subject. The format of the subject of the email should have "generator:"  followed by one or more of the following commands:
 
-        Commands:
-           status      - display engine and line information
-           maint       - display maintenance and service information
-           outage      - display current and last outage (since program launched) info,
+    Commands:
+       status      - display engine and line information
+       maint       - display maintenance and service information
+       outage      - display current and last outage (since program launched) info,
                             also shows utility min and max values
-           monitor     - display communication statistics and monitor (genmon.py) health
-           logs        - display all alarm, on/off, and maintenance logs
-           registers   - display contents of registers being monitored
-           settime     - set generator time to system time
-           setexercise - set the exercise time of the generator. i.e. setexercise=Monday,13:30
-           setquiet    - enable or disable exercise quiet mode, i.e.  setquiet=on or setquiet=off
+       monitor     - display communication statistics and monitor (genmon.py) health
+       logs        - display all alarm, on/off, and maintenance logs
+       registers   - display contents of registers being monitored
+       settime     - set generator time to system time
+       setexercise - set the exercise time of the generator. i.e. setexercise=Monday,13:30
+       setquiet    - enable or disable exercise quiet mode, i.e.  setquiet=on or setquiet=off
 
-         Example subject:
-            generator: status maint
+Example email subject lines:
 
-            generator: setexercise=Tuesday,23:45 setquiet=on
+    generator: status maint
 
-        The program uses the file genmon.conf to for configuration data. Edit this file
-        place it in the /etc directory before running the program.
-        genmon.py uses the following modules so they are external dependancies
-        of the program and they will need to be install before running the program:
+    generator: setexercise=Tuesday,23:45 setquiet=on
+
+The program uses the file genmon.conf to for configuration data. Edit this file place it in the /etc directory before running the program. genmon.py uses the following modules so they are external dependancies of the program and they will need to be install before running the program:
 
         crcmod - https://pypi.python.org/pypi/crcmod, used for MODBUS CRC calculation
         pyserial - https://pypi.python.org/pypi/pyserial/2.7, used for serial. Download
@@ -45,8 +32,7 @@
             communication. This can be installed via the following command:
                 sudo apt-get install python-serial
 
-        In addition the the external dependancies there are additional python modules
-        included in this project that are used:
+In addition the the external dependancies there are additional python modules included in this project that are used:
 
         mymail.py - This module provides support for sending email and monitoring an IMAP
         email folder for incoming mail. The mail module can be configured by modifying the
@@ -56,9 +42,7 @@
             potential solutions. It is used by the program to supply additional details when
             error conditions are detected by the generator monitor.
 
-        Log files for errors are generated by genmon.py, mymail.py and for serial
-        communications. These files are written to /var/log and named genmon.log,
-        mymail.log and myserial.log.
+Log files for errors are generated by genmon.py, mymail.py and for serial communications. These files are written to /var/log and named genmon.log, mymail.log and myserial.log.
 
         A note about email and security: The genmon.py app monitors folder on an IMAP
         email account for emails with a subject containing "generator:". If this is found,
@@ -108,7 +92,7 @@
         genmon.py. See https://www.nagios.org/ for Nagios details. check_monitor_system.py 
         is the name of the supplied nagios plug-in.
     
-    server/genserv.py (optional)
+## server/genserv.py (optional)
         genserv.py is a python application that uses the Flask library/framework.
         (http://flask.pocoo.org/). This approach allows a quick and simple python socket
         interface to be translated to a javascript based web interface. The genserv.py app,
@@ -125,11 +109,7 @@
         virtual environment and possibly a full web server to actually serve up the web
         pages since security concerns would be heightened on a public web server.
 
-        The genserv.py program also uses the mylog.py module. Genserv.py also uses the
-        same configuration file /etc/genmon.py. The file /var/log/genserv.log is used for
-        logging errors. The flask library serve up static HTML, CSS and javascript files
-        which are stored in a directory below the genserv.py app named static. Below are
-        files and locations for genserv.py
+The genserv.py program also uses the mylog.py module. Genserv.py also uses the same configuration file /etc/genmon.py. The file /var/log/genserv.log is used for logging errors. The flask library serve up static HTML, CSS and javascript files which are stored in a directory below the genserv.py app named static. Below are files and locations for genserv.py
 
         ./genserv.py                        - main app
         ./template/command_template.html    - used for error processing in flask
@@ -138,9 +118,8 @@
         ./static/genmon.js                  - main site javascript
         ./static/favicon.ico                - icon for html file
 
-        The default settings provide for hosting the web app on port 8000:
+The default settings provide for hosting the web app on port 8000:
 
-          Example: http://YourIPAddressGoesHere:8000
+     Example: http://YourIPAddressGoesHere:8000
 
-        Internally, the javascript, calls to the genserv.py app, which communicates with
-        genmon.py via private socket calls.
+Internally, the javascript, calls to the genserv.py app, which communicates with genmon.py via private socket calls.
