@@ -66,24 +66,26 @@ The configuration file genmon.conf is used to set options for the genmon.py prog
        # name of the site, used in the web interface and email output
 
     port = /dev/serial0 .   
-      # the serial device name of your serial port. Normally  /dev/serial0 or /dev/ttyAMA0 for onboard Raspberry
-      # Pi Serial ports
+      # the serial device name of your serial port. Normally  /dev/serial0 or 
+      # /dev/ttyAMA0 for onboard Raspberry Pi Serial ports
 
     incoming_mail_folder = Generator   
       # the name of the folder in the mailbox for searching for incoming email commands
 
     processed_mail_folder = Generator/Processed .  
-      # once an email command has been processed by genmon.py the email is moved to this mailbox folder
+      # once an email command has been processed by genmon.py the email is moved to 
+      # this mailbox folder
 
     server_port = 9082     
-      # The TCP port used for communicating with the other apps like ClientInterface.py and the web interface
+      # The TCP port used for communicating with the other apps like ClientInterface.py 
+      # and the web interface
 
     address = 9d .         
       # the Modbus slave address. This *should* not need to be changed from 9d
 
     displayoutput = False  
-      # enable genmon.py to output to the console if True. If this is false the other display* commands below 
-      # are ignored
+      # enable genmon.py to output to the console if True. If this is false the other 
+      # display* commands below are ignored
 
     displaymonitor = False 
       # display information about genmon.py to the console 
@@ -104,18 +106,19 @@ The configuration file genmon.conf is used to set options for the genmon.py prog
        # location of the text file containing descriptions of alarm codes
 
     enabledebug = False        
-       # enable enable code to support reverse engineering of registers. This option, when True creates a 
-       # thread that will monitor registers in the controller and send notifications of changed registers. 
-       # Not used in normal operation
+       # enable enable code to support reverse engineering of registers. This option, 
+       # when True creates a thread that will monitor registers in the controller and 
+       # send notifications of changed registers. Not used in normal operation
 
     liquidcooled = True        
-       # True if monitoring a liquid cooled generator, False if air cooled. This option is for monitoring 
-       # active relays in the controller, which are different for liquid vs air cooled generators
+       # True if monitoring a liquid cooled generator, False if air cooled. This option 
+       # is for monitoring active relays in the controller, which are different for liquid 
+       # vs air cooled generators
 
     displayunknown = False     
-      # This option will display the contents of additional registers that appear to be associated with 
-      # sensors of some type, for example one register outputs almost half of the frequency. I assume 
-      # this is used internally by the controller.
+      # This option will display the contents of additional registers that appear to be 
+      # associated with sensors of some type, for example one register outputs almost 
+      # half of the frequency. I assume this is used internally by the controller.
 
 
 ## ClientInterface.py
