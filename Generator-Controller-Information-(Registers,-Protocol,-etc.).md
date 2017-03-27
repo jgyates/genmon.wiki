@@ -1,7 +1,9 @@
 
-All of the registers are documented in the code. Will try to put here at some point...
+# General Information
 
 # Modbus Registers
+All of the registers are documented in the code. Will try to put here at some point...
+
 * 0000 - TODO
 * 0001 - TODO
 ...
