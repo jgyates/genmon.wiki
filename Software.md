@@ -58,6 +58,55 @@ Due to the location of log files and conf files, root privileges are needed to e
 
 Installation of genmon.py is simple. All python source files (*.py) can be put in a single directory, all config files (*.conf) go in /etc. Edit the *.conf files so they are specific to your installation (email user name and password, etc). You can launch the program as a background application if needed, i.e. "python genmon.py &". Also I use crontab to load the application as a background process on boot by launching a bash script via crontab. The script loads the app via the "python genmon.py &" command.
 
+# Configuring and Debugging genmon.py
+The configuration file genmon.conf is used to set options for the genmon.py program. genmon.conf has the following options:
+
+    [GenMon]
+    sitename = SiteName     # name of the site, used in the web interface and email outoupt
+    port = /dev/serial0 .   # the serial device name of your serial port. Normally /dev/serial0 
+                            # or /dev/ttyAMA0 for onboard Raspberry Pi Serial ports
+
+    incoming_mail_folder = Generator   # the name of the folder in the mail box for looking for 
+                                       # incoming email commands
+
+    processed_mail_folder = Generator/Processed .  # once an email command has been processed by 
+                                      #genmon.py the email is moved to this mailbox folder
+
+    server_port = 9082     # The TCP port used for communicating with the other apps like
+                           # ClientInterface.py and the web interface
+
+    address = 9d .         # the Modbus slave address. This *should* not need to be changed from 9d
+
+    displayoutput = False  # enable genmon.py to output to the console if True. If this is false the 
+                           # other display* commands below are ignored
+
+    displaymonitor = False # display information about genmon.py to the console 
+
+    displayregisters = False  # display controller register contents to the console
+
+    displaystatus = False .   # display generator status to the console
+
+    displaymaintenance = False # display maintenance information to the console
+
+    loglocation = /var/log/    # location of log files
+
+    alarmfile = /home/pi/ALARMS.txt  # location of the text file containing descriptions of alarm codes
+
+    enabledebug = False        # enable enable code to support reverse engineering of registers. This 
+                               # option, when True creates a thread that will monitor registers in the 
+                               # controller and send notifications of changed registers. Not used in 
+                               # normal operation
+
+    liquidcooled = True        # True if monitoring a liquid cooled generator, False if air cooled. 
+                               # This option is for monitoring active relays in the controller, which 
+                               # are different for liquid vs air cooled generators
+
+    displayunknown = False     # This option will display the contents of additional registers that 
+                               # appear to be associated with sensors of some type, for example one 
+                               # register outputs almost half of the frequency. I assume this is used 
+                               # internally by the controller.
+
+
 ## ClientInterface.py
 
 The program ClientInterface.py is a test application for communicating with genmon.py via sockets. The ClientInterface.py program uses the supplied python module mylog.py so this the two files (mylog.py and ClientInterface.py must be in the same  directory of you are opting to usie ClientInterface.py. The ClientInterface.py app takes one command line argument, the IP address of the computer running genmon.py. To issues commands to an instance genmon.py on a system at IP address of 192.168.11.100 you would do the following:
