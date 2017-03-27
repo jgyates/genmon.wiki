@@ -112,8 +112,8 @@ The configuration file genmon.conf is used to set options for the genmon.py prog
 
     liquidcooled = True        
        # True if monitoring a liquid cooled generator, False if air cooled. This option 
-       # is for monitoring active relays in the controller, which are different for liquid 
-       # vs air cooled generators
+       # is for monitoring active relays in the controller, which are different for 
+       # liquid vs air cooled generators
 
     displayunknown = False     
       # This option will display the contents of additional registers that appear to be 
