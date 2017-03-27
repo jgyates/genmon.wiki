@@ -59,7 +59,7 @@ Due to the location of log files and conf files, root privileges are needed to e
 Installation of genmon.py is simple. All python source files (*.py) can be put in a single directory, all config files (*.conf) go in /etc. Edit the *.conf files so they are specific to your installation (email user name and password, etc). You can launch the program as a background application if needed, i.e. "python genmon.py &". Also I use crontab to load the application as a background process on boot by launching a bash script via crontab. The script loads the app via the "python genmon.py &" command.
 
 # Configuring and Debugging genmon.py
-The configuration file genmon.conf is used to set options for the genmon.py program. genmon.conf has the following options:
+The configuration file genmon.conf is used to set options for the genmon.py program. These options are used for configuration and enabling debugging. genmon.conf has the following options:
 
     [GenMon]
     sitename = SiteName     
@@ -120,7 +120,29 @@ The configuration file genmon.conf is used to set options for the genmon.py prog
       # associated with sensors of some type, for example one register outputs almost 
       # half of the frequency. I assume this is used internally by the controller.
 
+# Configuring mymail.py
 
+The following is a description of the options contained in mymail.conf, which is used to configure the mail support in mymail.py.
+
+    [MyMail]
+    email_pw = password
+      # The password for the email account used for sending and receiving email
+
+    email_account = myaccunt@gmail.com
+      # the email account email address (sender email address)
+
+    email_recipient = recipient@gmail.com
+      # address that email are sent to
+
+    smtp_server = smtp.gmail.com
+      # the SMTP mail server used for sending email
+
+    imap_server = imap.gmail.com
+      # the IMAP server address used for receiving email
+
+    smtp_port = 587
+      # the SMTP port used on the SMTP server for sending email
+ 
 ## ClientInterface.py
 
 The program ClientInterface.py is a test application for communicating with genmon.py via sockets. The ClientInterface.py program uses the supplied python module mylog.py so this the two files (mylog.py and ClientInterface.py must be in the same  directory of you are opting to usie ClientInterface.py. The ClientInterface.py app takes one command line argument, the IP address of the computer running genmon.py. To issues commands to an instance genmon.py on a system at IP address of 192.168.11.100 you would do the following:
