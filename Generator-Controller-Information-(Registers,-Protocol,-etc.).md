@@ -25,4 +25,8 @@ See the following elements in the code in genmon.py (in the GeneratorDevice clas
 
 [Online Modbus Parser](http://modbus.rapidscada.net/)
 
+[Air Cooled Diagnostic Repair Manual](https://www.generator-parts.com/manuals/home-standby/0H9172.pdf)
+
+[Liquid Cooled Diagnostic Repair Manual](http://www.structuralglass.com/transfer/Diagnostic_repair_manuel.pdf)
+
 ***
