@@ -27,6 +27,6 @@ See the following elements in the code in genmon.py (in the GeneratorDevice clas
 
 [Air Cooled Diagnostic Repair Manual](https://www.generator-parts.com/manuals/home-standby/0H9172.pdf) - Contains a lot of great info regarding the generator. 
 
-[Liquid Cooled Diagnostic Repair Manual](http://www.structuralglass.com/transfer/Diagnostic_repair_manuel.pdf) - - Contains a lot of great info regarding the generator. This doc is a little data as it supports the Nexus controller instead of the Evolution controller, however a fair amount of the info is still relevant.
+[Liquid Cooled Diagnostic Repair Manual](http://www.structuralglass.com/transfer/Diagnostic_repair_manuel.pdf) - - Contains a lot of great info regarding the generator. This doc is a little dated as it supports the Nexus controller instead of the Evolution controller, however a fair amount of the info is still relevant.
 
 ***
