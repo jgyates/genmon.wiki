@@ -20,16 +20,16 @@ This is the power supply I used, which allows the Pi to be powered from the gene
 * [Tubing for cable](https://smile.amazon.com/gp/product/B00542XWXG/ref=oh_aui_detailpage_o04_s00?ie=UTF8&psc=1)  (not recommended, possibly use a smaller diameter tube)
     
 
-    The cable I used connects the Molex connector on the Evolution Controller to a DB-9 break-out
+    The cable I used connects the Molex connector on the Generator Controller to a DB-9 break-out
     connector. The DB-9 break-out connector is then attached to the RS-232 to TTL converter for the
-    Raspberry Pi. Below are the links for the items used in cabeling:
+    Raspberry Pi. Below are the links for the items used in cabling:
 
 * [Molex Crimp tool for cable](https://smile.amazon.com/gp/product/B00OMM4YUY/ref=oh_aui_detailpage_o06_s00?ie=UTF8&psc=1)
 * [3.3v TTL to RS232 for RPi](https://smile.amazon.com/gp/product/B00EJ9NAKA/ref=oh_aui_detailpage_o03_s00?ie=UTF8&psc=1)
 * Break out db-9 ([male](https://smile.amazon.com/gp/product/B014FKU5W8/ref=oh_aui_detailpage_o06_s00?ie=UTF8&psc=1
 ) or [female](https://smile.amazon.com/gp/product/B014FM8MNK/ref=oh_aui_detailpage_o05_s00?ie=UTF8&psc=1), depending on the above level converter you use)
 
-* I used the following Digi-key part numbers for the molex connectors for the cable. The evolution controller uses a molex type receptacle:
+* I used the following Digi-key part numbers for the molex connectors for the cable. The Evolution /Nexus controller uses a molex type receptacle:
    * Plug = WM3603-ND
    * Male pin = WM2500CT-ND
 
@@ -37,13 +37,13 @@ This is the power supply I used, which allows the Pi to be powered from the gene
     * Female pin = WM3279CT-DN
 
 
-    Evolution Controller has Receptacle.
+    Evolution / Nexus Controller has Receptacle.
 
     I used a molex connector on my enclosure and routed the two wires to a break-out box that
     a DB-9 (see link above)
 
 ## Creating a Cable
-The above links include part numbers for the Molex connector and a link for the Molex crimp tool which are both needed to create a cable to interface to the Evolution Controller. If you are new to using crimp tools to create cable connectors, I would suggest YouTube.com as a resource. There are many "How To" videos that should help with any learning curve. I searched on "Molex Crimping Tool" and found a few.
+The above links include part numbers for the Molex connector and a link for the Molex crimp tool which are both needed to create a cable to interface to the Evolution / Nexus Controller. If you are new to using crimp tools to create cable connectors, I would suggest YouTube.com as a resource. There are many "How To" videos that should help with any learning curve. I searched on "Molex Crimping Tool" and found a few.
 
 [Molex Crimping How To Video](https://www.youtube.com/watch?v=ofh998RCBY0&t=150s)
 
