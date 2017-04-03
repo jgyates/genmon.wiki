@@ -17,7 +17,7 @@ See the following elements in the code in genmon.py (in the GeneratorDevice clas
   - BaseRegisters - List of the register numbers and their length. BaseRegisters contain general information about the generator. Some of these are read / write registers. Most are read only.
   - PrimeRegisters - List of register numbers and their lengths. PrimeRegisters are monitored more frequently since these registers contain the base state of the generator, alarm state, switch state, transfer switch state, etc. These are read only registers.
   - WriteRegisters - List of register numbers and their lengths. WriteRegisters are write only. These registers are used to set the generator exercise time and day.
-  - Log Registers - The Evolution Controller supports three logs (Alarm Log, Maintenance Log and Start / Stop Log). Each log is holds 50 entries. Nexus Controllers support two logs (Alarm and Start Stop). These are implemented via modbus registers. If and event is detected (by polling PrimeRegisters) then the event logs are read into the cached registers in genmon.py. 
+  - Log Registers - The Evolution Controller supports three logs (Alarm Log, Maintenance Log and Start / Stop Log). Each log is holds 50 entries. Nexus Controllers support two logs (Alarm and Start Stop). The logs are implemented via modbus registers. If and event is detected (by polling PrimeRegisters) then the event logs are read into the cached registers in genmon.py. 
 
 # Useful links
 
