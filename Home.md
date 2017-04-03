@@ -39,7 +39,7 @@ The software supports the following features:
 - Ability to start, stop, exercise and start / active the transfer switch (i.e. power your house off the generator) remotely. This feature is command line and email only.
 
 ## Testing
-This software was written by one person with access to one generator. The model used for testing and development is a liquid cooled model. The software was written with every intention of working on liquid and air-cooled models with the Evolution or Nexus controller however the author has not tested all scenarios.
+This software was written by one person with full time access to one generator. The primary model used for testing and development is a liquid cooled model with an evolution controller. The software was written with every intention of working on liquid and air-cooled models with the Evolution or Nexus controller however the author has not tested all scenarios. Some testing has been done with an air cooled Nexus controller, however not all firmware versions and models have been tested.
 
 ## Known Issues:
 
