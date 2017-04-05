@@ -181,8 +181,7 @@ The following is a description of the options contained in mymail.conf, which is
  
 ## ClientInterface.py
 
-The program ClientInterface.py is a test application for communicating with genmon.py via sockets. The ClientInterface.py program uses the supplied python module mylog.py so this the two files (mylog.py and ClientInterface.py must be in the same  directory of you are opting to usie ClientInterface.py. The ClientInterface.py app takes one command line argument, the IP address of the computer running genmon.py. To issues commands to an instance genmon.py on a system at IP address of 192.168.11.100 you would do the following:
-
+The program ClientInterface.py is a test application for communicating with genmon.py via sockets. The ClientInterface.py program uses the supplied python module mylog.py and myclient.py so this the three files (mylog.py, myclient.py and ClientInterface.py must be in the same  directory of you are opting to usie ClientInterface.py. The ClientInterface.py app takes one command line argument, the IP address of the computer running genmon.py. To issues commands to an instance genmon.py on a system at IP address of 192.168.11.100 you would do the following:
             python ClientInterface.py 192.168.11.100
 
 Once the app is executed you should be faced with a prompt ">". From this prompt you can send commands to genmon.py. Commands are prefaced with "generator:". For example to issue the command "status" you would enter the "generator: status" at the ">" prompt when running ClientInterface.py. The commands accepted are listed in the genmon.py section and they match the email based commands. 
