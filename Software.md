@@ -49,7 +49,7 @@ This can be installed via the following command:
 
          sudo apt-get install python-serial
 
-In addition the the external dependancies there are additional python modules included in this project that are used:
+In addition the the external dependencies there are additional python modules included in this project that are used:
 
     mymail.py - This module provides support for sending email and monitoring an IMAP
         email folder for incoming mail. The mail module can be configured by modifying 
@@ -185,9 +185,7 @@ The program ClientInterface.py is a test application for communicating with genm
 
             python ClientInterface.py 192.168.11.100
 
-Once the app is executed you should be faced with a prompt ">". From this prompt you can send commands to genmon.py. Commands are prefaced with "generator:". For example to issue the command "status" you would enter the "generator: status" at the ">" prompt when running ClientInterface.py.
-
-The genmon.py application supports a a socket interface for communication with external applications. 
+Once the app is executed you should be faced with a prompt ">". From this prompt you can send commands to genmon.py. Commands are prefaced with "generator:". For example to issue the command "status" you would enter the "generator: status" at the ">" prompt when running ClientInterface.py. The commands accepted are listed in the genmon.py section and they match the email based commands. 
 
 ## check_monitor_system.py
 
