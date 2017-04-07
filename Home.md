@@ -33,7 +33,8 @@ The software supports the following features:
     - Engine state change
     - Switch state change
     - Critical or Warning messages from the generator
-- Web based application for viewing status of the generator Command Line application (all the functionality of email plus set generator time). 
+- Web based application for viewing status of the generator 
+- Command Line application (all the functionality of email). 
 - Ability to set exercise time 
 - Ability to set generator time
 - Ability to start, stop, exercise and start / active the transfer switch (i.e. power your house off the generator) remotely. 
