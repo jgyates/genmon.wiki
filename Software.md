@@ -229,4 +229,8 @@ The default settings provide for hosting the web app on port 8000:
 
 Internally, the javascript, calls to the genserv.py app, which communicates with genmon.py via private socket calls.
 
+To execute genserv.py as a background process type:
+
+     sudo python genserv.py &
+
 The highlight colors in the web interface will change color based on the generator status (running, ready, exercise).
