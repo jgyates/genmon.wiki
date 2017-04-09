@@ -1,4 +1,4 @@
-The following is an example setup. Please note that there are often several ways to setup things in Linux (gui vs command line, different distributions, etc). These instructions assume NOOBs and use the GUI. NOOBs are a GUI are not required to use genmon, however if you are not familiar with the Linux command line then this may be an option to consider.
+The following is an example setup. Please note that there are often several ways to setup things in Linux (gui vs command line, different distributions, etc).  
 
 
 Assemble the Raspberry Pi 3 and all the physical connections as per the schematic
