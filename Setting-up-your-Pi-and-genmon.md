@@ -36,7 +36,7 @@ and then press ctrl-o to save the file, ctrl-x to exit nano.
      
      sudo nano /boot/cmdline.txt 
 
-and remove the text “console=serial0,115200. Press cntrl o and write the file
+and remove the text “console=serial0,115200. Press ctrl o and write the file
 
 - At the terminal window now type reboot
 - Install Minicom to test the serial port. Open a terminal window and type: sudo apt-get install minicom
