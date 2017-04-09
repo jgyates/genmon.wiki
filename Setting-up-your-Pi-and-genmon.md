@@ -94,7 +94,7 @@ To stop the program from running in the background
 
      sudo pkill –f genmon.py
 
-To use the client to interface with the application. If running ClientInterface.py on the raspberry pi type: 
+To use the client to interface with the application. Make sure that ClientInterface.py, myclient.py and mylog.py are located in the same directory that you are executing ClientInterface.py. If running ClientInterface.py on the raspberry pi type: 
 
      python Clientinterface.py localhost 
 
@@ -115,7 +115,7 @@ Cut and paste this into the script or re-type it:
      sudo python /home/pi/genmon/HTTP/genserv.py &
      Sudo python /home/pi/genmon/OtherApps/genpio.py &
 
-or if you have arranged all the *py files into a different directory, then you can reference that directory above in the script**
+or if you have arranged all the *py files into a different directory, then you can reference that directory above in the script. To use the above script, a copy of myclient.py and mylog.py must be in both the HTTP directory and the OtherApps directory. Alternatively you can put everything on one directory and modify the script accordingly.
 
 Press Control-X and return to save
 
