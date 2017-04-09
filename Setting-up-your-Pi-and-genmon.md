@@ -62,7 +62,7 @@ This will transfer the files to the PI and create the directory
 Open a terminal window to the genmod directory. In the directory type: nano startmon.sh
 Cut and paste this into the script or re-type it:
      
-     /#!/bin/bash
+     \#!/bin/bash
      sudo python /home/pi/genmon/genmon.py &
      sleep 10
      sudo python /home/pi/genmon/HTTP/genserv.py &
