@@ -1,20 +1,23 @@
 The following is an example setup. Please note that there are often several ways to setup things in Linux (gui vs command line, different distributions, etc). These instructions assume NOOBs and use the GUI. NOOBs are a GUI are not required to use genmon, however if you are not familiar with the Linux command line then this may be an option to consider.
 
 
- - Assemble the Raspberry Pi 3 and all the physical connections as per the schematic
- - Download [SFD Formatter](https://www.sdcard.org/downloads/formatter_4/) onto your PC or laptop and install this utility for setting up the mini SD Card. Raspberry Pi Operating System installation instructions are located [here.](https://www.raspberrypi.org/documentation/installation/installing-images/)
- - Insert the SD card into your PC and format the mini SD Card
- - Once complete, leave the SD card in your PC and go to https://www.raspberrypi.org/downloads/ and select a distribution (NOOBs or Raspbian) to download and extract the files from the zip. Copy all the files from the extracted folder to the SD Card
- - Eject the SD card from your PC or Laptop and insert into the PI ensuring that you have and HDMI monitor, usb keyboard and mouse connected to your unit. Power up the PI and let the installer setup the Rasbian PI software. FYI – this takes a while and wait for the OK window to pop up to confirm the install was successful. Unit will reboot
- - Connect network patch cable to the PI unit and setup your timezone, time and date. Click on terminal window >_ and then type the following:
-     
+Assemble the Raspberry Pi 3 and all the physical connections as per the schematic
+Download [SFD Formatter](https://www.sdcard.org/downloads/formatter_4/) onto your PC or laptop and install this utility for setting up the mini SD Card. Raspberry Pi Operating System installation instructions are located [here.](https://www.raspberrypi.org/documentation/installation/installing-images/)
+Insert the SD card into your PC and format the mini SD Card
+Once complete, leave the SD card in your PC and go to https://www.raspberrypi.org/downloads/ and select a distribution (NOOBs or Raspbian) to download and extract the files from the zip. Copy all the files from the extracted folder to the SD Card
+Eject the SD card from your PC or Laptop and insert into the PI ensuring that you have and HDMI monitor, usb keyboard and mouse connected to your unit. Power up the PI and let the installer setup the Rasbian PI software. FYI – this takes a while and wait for the OK window to pop up to confirm the install was successful. Unit will reboot
+
+Connect network patch cable to the PI unit and setup your timezone, time and date. Click on terminal window >_ and then type the following:
+ 
+
      sudo raspi-config.
      Select Internationalisation Options.
      Select I2 Change Timezone.
      Select your Geographical Area.
      Select your nearest City.
-     Select Finish.
+     Select Finish
      Type Reboot at the terminal window.
+
 
  - You need to setup the serial port on the PI 3. Open the terminal window again and type 
 
