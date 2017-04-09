@@ -46,7 +46,9 @@ Now remove the console from the command line boot file. Type
 
 and remove the text “console=serial0,115200. Press ctrl o and write the file
 
-At the terminal window now type reboot
+At the terminal window now type 
+
+     sudo reboot
 
 Install Minicom to test the serial port. Open a terminal window and type: sudo apt-get install minicom
 
@@ -63,7 +65,7 @@ Now go to https://github.com/gsutil-mirrors/crcmod and either download and trans
 
 Now install the application via the terminal window: sudo python setup.py install
 
-Now install the pyserial application via the terminal windows: sudo apt-get install python-serial . Once completed test – type  
+Now install the pyserial application via the terminal windows: sudo apt-get install python-serial . Once completed type the following to type:  
 
      python -m crcmod.test
 
@@ -75,9 +77,9 @@ When completed type
      sudo apt-get install python-pip
      sudo pip install Flask
 
-Now test the serial connection with minicom to make sure it works
+Now test the serial connection with minicom to make sure it works. Loopback tx to rx in your cable. what you type in minicom will appear on the minicom screen if you serial communication and cable are working.
  
-Open a terminal window and test genmon.py : 
+Next, open a terminal window and test genmon.py : 
 
      sudo python genmon.py
 
@@ -92,20 +94,28 @@ To stop the program from running in the background
 
      sudo pkill –f genmon.py
 
-To use the client to interface with the application: python Clientinterface.py localhost (on the machine)  or if remote python Clientinterface.py <ip address of the raspberry pi> (don’t use DHCP – assign static IP address if using this method)
+To use the client to interface with the application. If running ClientInterface.py on the raspberry pi type: 
+
+     python Clientinterface.py localhost 
+
+or if on a remote system type:
+
+     python Clientinterface.py <ip address of the raspberry pi> 
+
+(don’t use DHCP – assign static IP address if using this method)
 
 Now a script needs to be made that allows all these applications to run together
 
 Open a terminal window to the genmod directory. In the directory type: nano startmon.sh
 Cut and paste this into the script or re-type it:
      
-     \#!/bin/bash
+     #!/bin/bash
      sudo python /home/pi/genmon/genmon.py &
      sleep 10
      sudo python /home/pi/genmon/HTTP/genserv.py &
      Sudo python /home/pi/genmon/OtherApps/genpio.py &
 
-**or if you have arranged all the *py files into a different directory, then you can reference that directory above in the script**
+or if you have arranged all the *py files into a different directory, then you can reference that directory above in the script**
 
 Press Control-X and return to save
 
@@ -117,7 +127,7 @@ Now test by typing
 
      sh startmon.sh 
 
-The script should run and test with clientinterface.py
+The script should run and then test with clientinterface.py
 
 Install Crontab gui: 
 
