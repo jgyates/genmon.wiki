@@ -7,7 +7,7 @@ The software supports the following features:
 * Monitoring of the generator to to detect and report the following:
     * Maintenance, Start / Stop and Alarm Logs (No Maintenance log exist on Nexus)
     * Display Generator Serial Number
-    * Generator warnings and faults (Wiring Error, High Temp on air cooled models, Low Oil Pressure, low coolant on liquid cooled models)
+    * Generator warnings and faults 
     * Generator Status:
         * Engine State
             - Generator Switch State (Auto, On, Off)
