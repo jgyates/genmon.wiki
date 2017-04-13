@@ -61,13 +61,22 @@ This will transfer the files to the PI and create the directory
 
 Edit the .conf files as required and copy them into the /etc directory via the terminal window. Open a terminal window and change directory to /pi/genmod and then copy the .conf files to the /etc directory. Type sudo cp *.conf /etc
 
-Now go to https://github.com/gsutil-mirrors/crcmod and either download and transfer the files to /pi/crcmod directory or use the terminal windows  sudo git clone https://github.com/gsutil-mirrors/crcmod.git
+To install crcmod, go to https://github.com/gsutil-mirrors/crcmod and either download and transfer the files to /pi/crcmod directory or use the terminal windows  sudo git clone https://github.com/gsutil-mirrors/crcmod.git
 
-Now install the application via the terminal window: sudo python setup.py install
+Now install the application via the terminal window. You change directories to the location of the download (unzip the file if you downloaded a zip version). You should see a file named setup.py in the root directory of your download. If you do, then type: "sudo python setup.py install"
 
-Now install the pyserial application via the terminal windows: sudo apt-get install python-serial . Once completed type the following to type:  
+An alternative method for installing crcmod that does not require downloading and unzipping is:
+
+     sudo apt-get install gcc python-dev python-setuptools
+     sudo easy_install -U pip
+     sudo pip uninstall crcmod
+     sudo pip install -U crcmod
+
+Once completed type the following to type:  
 
      python -m crcmod.test
+
+Now install the pyserial application via the terminal window: type "sudo apt-get install python-serial"  
 
 
 
