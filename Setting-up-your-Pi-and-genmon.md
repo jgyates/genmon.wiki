@@ -54,9 +54,7 @@ At the terminal window now type
 
      sudo reboot
 
-To validate your serial port is working properly, install Minicom to test the serial port. Open a terminal window and type: "sudo apt-get install minicom"
-
-Now configure minicom . On a terminal window type "sudo minicom –s on". Change the serial config by highlighting with the arrow keys and edit the serial port to be /dev/serial0 and then save the settings as DFL . (if this fails, make sure you are running with sudo command)
+To validate your serial port is working properly, use the serialtest.py program in this repository. The software wiki [page](https://github.com/jgyates/genmon/wiki/Software#otherappsserialtestpy-optional) describes the usage of serialtest.py.
 
 Go to https://github.com/jgyates/genmon and click the CLONE or download button. You can also just transfer the files via USB after downloading to the pi directory. Create a folder called genmon and paste. The other more efficient way is to click the clipboard icon to copy the link and then open a terminal window and type:
  sudo git clone https://github.com/jgyates/genmon.git
