@@ -69,6 +69,7 @@ If the program 'pip' is not installed on your system, type:
      sudo apt-get install python-pip
 
 To install crcmod type:
+     
      sudo pip install crcmod
 
 Once completed type the following to type:  
