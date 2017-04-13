@@ -79,10 +79,14 @@ Once completed type the following to type:
 
      python -m crcmod.test
 
-Now install the pyserial application via the terminal window: type "sudo apt-get install python-serial". This python module may already be installed on your system.
+Now install the pyserial application via the terminal window: type:
+
+     sudo apt-get install python-serial
+
+This python module may already be installed on your system.
 
 
-When completed type
+When completed type:
 
      sudo pip install Flask
 
