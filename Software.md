@@ -41,6 +41,10 @@ The program uses the file genmon.conf to for configuration data. Edit this file 
 
     crcmod - https://pypi.python.org/pypi/crcmod, used for MODBUS CRC calculation. 
 
+Install via the following command: 
+
+    sudo pip install crcmod
+
 Download the source and follow the instructions at https://github.com/gsutil-mirrors/crcmod
 
     pyserial - https://pypi.python.org/pypi/pyserial/2.7, used for serial 
