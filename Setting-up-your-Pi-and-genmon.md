@@ -37,7 +37,7 @@ and add the following line at the bottom:
 
 and then press ctrl-o to save the file, ctrl-x to exit nano.
 
-Leave the terminal window open and confirm the name of the serial port of ttys0 has the alias serial0. Type ls –l /dev and confirm. 
+Leave the terminal window open and confirm the name of the serial port of ttyAMA0 has the alias serial0. Type ls –l /dev and confirm. 
 
 Disable the console function of the serial port by typing : 
 
