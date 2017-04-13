@@ -69,9 +69,9 @@ Go to https://github.com/jgyates/genmon and click the CLONE or download button. 
  
      sudo git clone https://github.com/jgyates/genmon.git
 
-This will transfer the files to the Pi and create the directory
+This will transfer the files to the Pi and in a directory named "genmon".
 
-Edit the .conf files as required and copy them into the /etc directory via the terminal window. Open a terminal window and change directory to /pi/genmod and then copy the .conf files to the /etc directory. Type: 
+Edit the mymail.conf and genmon.conf files as required and copy them into the /etc directory via the terminal window. Open a terminal window and change directory to /pi/genmod and then copy the .conf files to the /etc directory. Type: 
 
      sudo cp *.conf /etc
 
