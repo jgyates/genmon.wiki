@@ -37,7 +37,16 @@ and add the following line at the bottom:
 
 and then press ctrl-o to save the file, ctrl-x to exit nano.
 
-Leave the terminal window open and confirm the name of the serial port of ttyAMA0 has the alias serial0. Type ls –l /dev and confirm. 
+Leave the terminal window open and confirm the name of the serial port of ttyAMA0 has the alias serial0. Type:
+
+     ls –l /dev/serial*
+
+and confirm that /dev/ttyAMA0 has an alias of /dev/serial0. The output should look like this:
+
+     lrwxrwxrwx 1 root root 7 Apr 12 01:06 /dev/serial0 -> ttyAMA0
+     lrwxrwxrwx 1 root root 5 Apr 12 01:06 /dev/serial1 -> ttyS0
+ 
+If serial0 -> ttyS0 instead of serial0 -> ttyAMA0 then you may have attempted to enable the UART via raspi-config. This may cause interference with the console. The onboard serial port is ttyAMA0 and for compatibility reasons you should typically use the alias. In short, to user the onboard serial port with genmon you must user the alias mapped to ttyAMA0, not ttyS0.
 
 Disable the console function of the serial port by typing : 
 
