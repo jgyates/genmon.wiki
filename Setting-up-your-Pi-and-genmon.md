@@ -1,7 +1,10 @@
 The following is an example setup. Please note that there are often several ways to setup things in Linux (gui vs command line, different distributions, etc).  
 
+If you are new to using a Raspberry Pi and Linux please refer to other sources for coming up to speed with the environment. Having a base knowledge will go a long way. This [site](https://www.raspberrypi.org/help/) is a great place to start if you are new to these topic.
 
-Assemble the Raspberry Pi 3 and all the physical connections as per the schematic
+If you are not familiar with remote login commands for Linux/Unix, two useful commands if you are not using a GUI on your raspberry pi are "ssh" and "scp". These commands allow you to run your Pi without a monitor or user interface. These program allow you to remotely login to your Pi and remotely transfer files to your Pi. This [page](https://linuxacademy.com/blog/linux/ssh-and-scp-howto-tips-tricks/) describes both programs. You can also do a web search on these programs to find other resources on their use.
+
+Assemble the Raspberry Pi 3 and all the physical connections as per the [schematic](https://github.com/jgyates/genmon/blob/master/Diagrams/wiring_schematic.png)
 
 Download [SFD Formatter](https://www.sdcard.org/downloads/formatter_4/) onto your PC or laptop and install this utility for setting up the mini SD Card. Raspberry Pi Operating System installation instructions are located [here.](https://www.raspberrypi.org/documentation/installation/installing-images/)
 
@@ -9,11 +12,10 @@ Insert the SD card into your PC and format the mini SD Card
 
 Once complete, leave the SD card in your PC and go to https://www.raspberrypi.org/downloads/ and select a distribution (NOOBs or Raspbian) to download and extract the files from the zip. Copy all the files from the extracted folder to the SD Card
 
-Eject the SD card from your PC or Laptop and insert into the PI ensuring that you have and HDMI monitor, usb keyboard and mouse connected to your unit. Power up the PI and let the installer setup the Rasbian PI software. FYI – this takes a while and wait for the OK window to pop up to confirm the install was successful. Unit will reboot
+Eject the SD card from your PC or Laptop and insert into the PI ensuring that you have and HDMI monitor, usb keyboard and mouse connected to your unit. Power up the PI and let the installer setup the Raspberry Pi software. FYI – this takes a while and wait for the system to load. If you are using NOOBs then a GUI will be displayed. If you are using Raspbian Lite then a text based login will be displayed. 
 
 Connect network patch cable to the PI unit and setup your timezone, time and date. Click on terminal window >_ and then type the following:
  
-
      sudo raspi-config.
      Select Internationalisation Options.
      Select I2 Change Timezone.
@@ -50,7 +52,7 @@ At the terminal window now type
 
      sudo reboot
 
-Install Minicom to test the serial port. Open a terminal window and type: sudo apt-get install minicom
+To validate your serial port is working properly, install Minicom to test the serial port. Open a terminal window and type: "sudo apt-get install minicom"
 
 Now configure minicom . On a terminal window type "sudo minicom –s on". Change the serial config by highlighting with the arrow keys and edit the serial port to be /dev/serial0 and then save the settings as DFL . (if this fails, make sure you are running with sudo command)
 
@@ -93,7 +95,7 @@ Next, open a terminal window and test genmon.py :
      sudo python genmon.py
 
 
-You can change the genmon.conf file : displayoutput = true and then change displaystatus = true and displaymonitor = true to be able to validate the data coming from the genset Modbus for testing
+You can change the genmon.conf file : displayoutput = true and then change displaystatus = true and displaymonitor = true to be able to validate the data coming from the genset Modbus for testing. After you have validated your setup you can return to the default setting of displayoutput = false as you can use the program ClientInterface.py to display the same information from a remote system or use the web interface supplied by Flask and genserv.py., or just use the email interface alone.
 
 To run the genmon.py in the background and leave it running: 
 
@@ -115,7 +117,7 @@ or if on a remote system type:
 
 Now a script needs to be made that allows all these applications to run together
 
-Open a terminal window to the genmod directory. In the directory type: nano startmon.sh
+Open a terminal window to the genmon directory. In the example script below, genmon.py is required, genserv.py and gengpio.py are optional based on your needs. In the genmon directory type: "nano startmon.sh"
 Cut and paste this into the script or re-type it:
      
      #!/bin/bash
@@ -138,11 +140,11 @@ Now test by typing
 
 The script should run and then test with clientinterface.py
 
-Install Crontab gui: 
+Install Crontab via the GUI if you have a GUI on your Pi: 
 
      sudo-apt get install gnome-schedule
 
-to install the task scheduler gui . This will install a gui based scheduler on your raspberry start programs. Open this application to add the startmon.sh to run every time the unit reboots. You can also skip this step and use the crontab without the gui via command line. 
+to install the task scheduler GUI. This will install a gui based scheduler on your raspberry start programs. Open this application to add the startmon.sh to run every time the unit reboots. You can also skip this step and use the crontab without the gui via command line. 
 
 Or from a terminal window:
 
@@ -150,8 +152,8 @@ First create a logs directory in home/pi called logs. Navigate to home/pi and mk
 
      sudo crontab –e 
 
-From the contab window, add the following to the script
+Note, that "crontab -e" will just open a console based text editor that you can edit the crontab script. The first time you run "crontab -e" you will be prompted to chose the editor. I recommend nano. From the contab window, add the following to the bottom of the crontab script
 
      @reboot sh /home/pi/genmon/startmon.sh >/home/pi/logs/cronlog 2>&1
 
-And save the crontab schedule. 
+And save the crontab schedule. (if using nano type press ctrl-o to save the file, ctrl-x to exit nano)
