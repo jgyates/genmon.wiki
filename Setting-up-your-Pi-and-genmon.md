@@ -63,15 +63,19 @@ At the terminal window now type
 
      sudo reboot
 
-To validate your serial port is working properly, use the serialtest.py program in this repository. The software wiki [page](https://github.com/jgyates/genmon/wiki/Software#otherappsserialtestpy-optional) describes the usage of serialtest.py.
+The next step is to download the genmon project files to your Raspberry Pi. The easiest way to do this is to use the "git" program. Most Raspberry Pi distributions include the git program (except Debian Lite). If your distrubtion does not include git then type:
 
-Go to https://github.com/jgyates/genmon and click the CLONE or download button. You can also just transfer the files via USB or use the program scp (secure copy). Create a folder called genmon and paste. The other more efficient way is to click the clipboard icon to copy the link and then open a terminal window and type:
- 
+     sudo apt-get install git
+
+Once git is installed on your system, make sure you are in the /home/pi directory, then type:
+
      sudo git clone https://github.com/jgyates/genmon.git
 
-This will transfer the files to the Pi and in a directory named "genmon". If your Linux distribution does not have the git program installed type "sudo apt-get install git" to install git.
+The above command will make a directory in /home/pi named genmon and put the project files in this directory.
 
-Edit the mymail.conf and genmon.conf files as required and copy them into the /etc directory via the terminal window. Open a terminal window and change directory to /pi/genmod and then copy the .conf files to the /etc directory. Type: 
+To validate your serial port is working properly, use the serialtest.py program in this repository (in OtherApps directory). The software wiki [page](https://github.com/jgyates/genmon/wiki/Software#otherappsserialtestpy-optional) describes the usage of serialtest.py.
+
+Next, edit the mymail.conf and genmon.conf files as required and copy them into the /etc directory via the terminal window. Open a terminal window and change directory to /pi/genmod and then copy the .conf files to the /etc directory. Type: 
 
      sudo cp *.conf /etc
 
@@ -101,10 +105,9 @@ When completed type:
 
 Now test the serial connection with minicom to make sure it works. Loopback tx to rx in your cable. what you type in minicom will appear on the minicom screen if you serial communication and cable are working.
  
-Next, open a terminal window and test genmon.py : 
+Next, test genmon by typing : 
 
      sudo python genmon.py
-
 
 You can change the genmon.conf file : displayoutput = true and then change displaystatus = true and displaymonitor = true to be able to validate the data coming from the genset Modbus for testing. After you have validated your setup you can return to the default setting of displayoutput = false as you can use the program ClientInterface.py to display the same information from a remote system or use the web interface supplied by Flask and genserv.py., or just use the email interface alone.
 
@@ -126,45 +129,35 @@ or if on a remote system type:
 
 (don’t use DHCP – assign static IP address if using this method)
 
-Now a script needs to be made that allows all these applications to run together
 
-Open a terminal window to the genmon directory. In the example script below, genmon.py is required, genserv.py and gengpio.py are optional based on your needs. In the genmon directory type: "nano startmon.sh"
-Cut and paste this into the script or re-type it:
-     
-     #!/bin/bash
-     sudo python /home/pi/genmon/genmon.py &
-     sleep 10
-     sudo python /home/pi/genmon/HTTP/genserv.py &
-     Sudo python /home/pi/genmon/OtherApps/genpio.py &
-
-or if you have arranged all the *py files into a different directory, then you can reference that directory above in the script. To use the above script, a copy of myclient.py and mylog.py must be in both the HTTP directory and the OtherApps directory. Alternatively you can put everything on one directory and modify the script accordingly.
-
-Press Control-X and return to save
-
-Now make the script execute-able : 
+Open a terminal window to the genmon directory. The project file startgenmon.sh is a script that will start and stop genmon and genserv. First we need to make the script executable:
 
      chmod 775 startmon.sh
 
+To start genmon and genserv type:
+
+     ./startgenmon.sh start
+
+To stop genmon and genserv type:
+
+     ./startgenmon.sh stop
+
+Note: the startgenmon.sh script assumes that the project files are located in /home/pi/genmon.
+
 Now test by typing 
 
-     sh startmon.sh 
+     ./startgenmon.sh start 
 
-The script should run and then test with clientinterface.py
+In another terminal windows you can run ClientInterface.py to test genmon.
 
-Install Crontab via the GUI if you have a GUI on your Pi: 
+     python ClientInterface.py localhost
 
-     sudo-apt get install gnome-schedule
-
-to install the task scheduler GUI. This will install a gui based scheduler on your raspberry start programs. Open this application to add the startmon.sh to run every time the unit reboots. You can also skip this step and use the crontab without the gui via command line. 
-
-Or from a terminal window:
-
-First create a logs directory in home/pi called logs. Navigate to home/pi and mkdir logs, now type: 
+To make genmon run on boot type
 
      sudo crontab –e 
 
 Note, that "crontab -e" will just open a console based text editor that you can edit the crontab script. The first time you run "crontab -e" you will be prompted to chose the editor. I recommend nano. From the contab window, add the following to the bottom of the crontab script
 
-     @reboot sh /home/pi/genmon/startmon.sh >/home/pi/logs/cronlog 2>&1
+     @reboot sh /home/pi/genmon/startgenmon.sh start
 
-And save the crontab schedule. (if using nano type press ctrl-o to save the file, ctrl-x to exit nano)
+And save the crontab schedule. (if using nano type press ctrl-o to save the file, ctrl-x to exit nano). Now, every time your system is booted genmon will start.
