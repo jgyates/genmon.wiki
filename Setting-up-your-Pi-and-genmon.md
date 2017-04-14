@@ -99,7 +99,7 @@ Now install the pyserial application via the terminal window: type:
 This python module may already be installed on your system.
 
 
-When completed type:
+When completed type (Flask is if you are using the web interface supplied by genserv.py):
 
      sudo pip install Flask
 
