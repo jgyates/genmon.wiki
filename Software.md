@@ -272,3 +272,16 @@ To test a USB based serial port type:
      python serialtest.py /dev/ttyUSB0
 
 The program will output success or failure depending on the results of the serial test.
+
+## startgenmon.sh
+
+startgenmon.sh is a Linux script that is designed to be called at system boot from a crontab job. This script can also be called to manually start or stop genmon and genserv. This script assumes that the project files are located in the /home/pi/genmon directory. To start genmon and genserv use the following command:
+
+     /home/pi/genmon/startgenmon.sh start
+
+To stop genmon and genserv use:
+
+     /home/pi/genmon/startgenmon.sh stop
+
+Note that this file may be edited to change the file system location and it may be edited to make other supplied programs start or stop (i.e. gengpio.py and gengpioin.py).
+
