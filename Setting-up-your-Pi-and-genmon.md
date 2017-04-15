@@ -69,7 +69,7 @@ The next step is to download the genmon project files to your Raspberry Pi. The 
 
 Once git is installed on your system, make sure you are in the /home/pi directory, then type:
 
-     sudo git clone https://github.com/jgyates/genmon.git
+     git clone https://github.com/jgyates/genmon.git
 
 The above command will make a directory in /home/pi named genmon and put the project files in this directory.
 
@@ -132,7 +132,7 @@ or if on a remote system type:
 
 Open a terminal window to the genmon directory. The project file startgenmon.sh is a script that will start and stop genmon and genserv. First we need to make the script executable:
 
-     chmod 775 startmon.sh
+     sudo chmod 775 startmon.sh
 
 To start genmon and genserv type:
 
