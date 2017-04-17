@@ -132,7 +132,7 @@ or if on a remote system type:
 
 Open a terminal window to the genmon directory. The project file startgenmon.sh is a script that will start and stop genmon and genserv. First we need to make the script executable:
 
-     sudo chmod 775 startmon.sh
+     sudo chmod 775 startgenmon.sh
 
 To start genmon and genserv type:
 
