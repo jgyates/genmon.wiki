@@ -167,6 +167,11 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # Nexus Controller.
     #evolutioncontroller = True
 
+    # This parameter is only valid for liquid cooled Evolution generators, ignored for others.
+    # True if your generator uses diesel or gasoline, false if you use propane or natural gas
+    # (optional) default True
+    #petroleumfuel = True
+
 # Configuring mymail.py
 
 The following is a description of the options contained in mymail.conf, which is used to configure the mail support in mymail.py.
