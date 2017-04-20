@@ -42,4 +42,7 @@ This is the part number of the connector on the controller (receptacle). This is
 I used a molex connector on my enclosure and routed the two wires to a break-out box that a DB-9 (see link above) however there are endless ways to make the connection to your enclosure on the Pi.
 
 
+## Creating a Cable
+
+See the [project wiki](https://github.com/jgyates/genmon/wiki/Making-a-Cable) for info on creating a cable.
 
