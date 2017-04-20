@@ -14,6 +14,8 @@ Schematic:
 
 Note that depending on your generator model and your controller type, the position of the molex connector on the back of your generator will vary. The following is a picture of the connector. It will be an eight pin connector and it may have a sticker over it. There are a separate models of the Nexus and Evolution Controllers for liquid cooled and air cooled generators and the placement of the connector is different for each model. The connector should be the only eight pin connector on the back of your generator controller.
 
+The length of your cable is also specific to your generator model and type.
+
 Controller Connection:
 ![Controller Connection](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/Controller_connection(Nexus).jpg)
 
