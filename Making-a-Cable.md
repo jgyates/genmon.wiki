@@ -4,6 +4,7 @@ The [Hardware Wiki Page](https://github.com/jgyates/genmon/wiki/Hardware) includ
 
 This is a video on how to [Crimp Molex Connectors](https://www.youtube.com/watch?v=ofh998RCBY0&t=150s)
 
+All diagrams are available in the [Diagrams](https://github.com/jgyates/genmon/tree/master/Diagrams) folder in the project repository.
 
 Wiring Diagram:
 ![Wiring Diagram](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/Cable_Connections.jpg)
