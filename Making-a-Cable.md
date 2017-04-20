@@ -5,4 +5,11 @@ The [Hardware Wiki Page](https://github.com/jgyates/genmon/wiki/Hardware) includ
 This is a video on how to [Crimp Molex Connectors](https://www.youtube.com/watch?v=ofh998RCBY0&t=150s)
 
 
+Wiring Diagram:
 ![Wiring Diagram](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/Cable_Connections.jpg)
+
+Schematic:
+![Wiring Schematic](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/wiring_schematic.png)
+
+Note that depending on your generator model and your controller type, the position of the molex connector on the back of your generator will vary. The following is a picture 
+
