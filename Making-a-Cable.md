@@ -1,10 +1,10 @@
 
 ## Creating a Cable
-The [Hardware Wiki Page](https://github.com/jgyates/genmon/wiki/Hardware) includes part numbers for the Molex connector and a link for the Molex crimp tool which are both needed to create a cable to interface to the Evolution / Nexus Controller. If you are new to using crimp tools to create cable connectors, I would suggest YouTube.com as a resource. There are many "How To" videos that should help with any learning curve. I searched on "Molex Crimping Tool" and found a few.
+To make a cable to connect your raspberry pi to your generator controller you will need a raspberry pi, a TTL to RS-232 level converter to change the serial port signals from the Pi from 3.3V to RS-232 voltage levels, wire, a molex connector, at least 2 molex pins and a crimping tool. The [Hardware Wiki Page](https://github.com/jgyates/genmon/wiki/Hardware) includes part numbers all of these items. If you are new to using crimp tools to create cable connectors, I would suggest [YouTube](YouTube.com) as a resource. There are many "How To" videos that should help with any learning curve. I searched on "Molex Crimping Tool" and found a few.
 
 This is a video on how to [Crimp Molex Connectors](https://www.youtube.com/watch?v=ofh998RCBY0&t=150s)
 
-All diagrams are available in the [Diagrams](https://github.com/jgyates/genmon/tree/master/Diagrams) folder in the project repository.
+All diagrams shown are available in the [Diagrams](https://github.com/jgyates/genmon/tree/master/Diagrams) folder in the project repository.
 
 Wiring Diagram:
 ![Wiring Diagram](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/Cable_Connections.jpg)
