@@ -33,7 +33,7 @@ This is the power supply I used, which allows the Pi to be powered from the gene
 
 This is the part number of the connector that you will use on your cable (plug). This is required.
    * Receptacle = WM3703-DN - [DigiKey Link](https://www.digikey.com/product-detail/en/molex-llc/39-01-2080/WM3703-ND/61382)
-   * Female pin = WM3279CT-DN
+   * Female pin = WM3279CT-DN - [DigiKey Link](https://www.digikey.com/products/en?keywords=WM3279CT)
 
 This is the part number of the connector on the controller (receptacle). This is for informational purposes and is not required.
    * Plug = WM3603-ND
