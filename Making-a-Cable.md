@@ -17,7 +17,7 @@ Schematic:
 
 Evolution and Nexus Aux Port Pinout:
 
-    Pin 7  - Received to the Controller, connect to Receive on the Pi
+    Pin 7  - Received to the Controller, connect to Transmit on the Pi
     Pin 8  - Transmit from Controller, connect to Receive on the Pi
     Pin 1  - 5V. This is an optional method for powering your Pi
     Pin 2  - Ground. 
