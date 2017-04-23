@@ -12,6 +12,16 @@ Wiring Diagram:
 Schematic:
 ![Wiring Schematic](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/wiring_schematic.png)
 
+Evolution and Nexus Aux Port Pinout:
+
+    Pin 7  - Received to the Controller, connect to Receive on the Pi
+    Pin 8  - Transmit from Controller, connect to Receive on the Pi
+    Pin 1  - 5V. This is an optional method for powering your Pi
+    Pin 2  - Ground. 
+
+Unless you Pi power supply ground is common to the generator battery ground you will need to connect ground to your serial ground on your Pi.
+
+
 Note that depending on your generator model and your controller type, the position of the molex connector on the back of your generator will vary. The following is a picture of the connector. It will be an eight pin connector and it may have a sticker over it. There are a separate models of the Nexus and Evolution Controllers for liquid cooled and air cooled generators and the placement of the connector is different for each model. The connector should be the only eight pin connector on the back of your generator controller.
 
 The length of your cable is also specific to your generator model and type.
