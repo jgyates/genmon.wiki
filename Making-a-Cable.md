@@ -9,6 +9,9 @@ All diagrams shown are available in the [Diagrams](https://github.com/jgyates/ge
 Wiring Diagram:
 ![Wiring Diagram](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/Cable_Connections.jpg)
 
+Molex Pinout (Digikey P/N WM3703-DN):
+![Molex Pinout](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/Molex_Pinout.png)
+
 Schematic:
 ![Wiring Schematic](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/wiring_schematic.png)
 
