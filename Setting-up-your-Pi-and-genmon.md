@@ -162,6 +162,6 @@ Note, that "crontab -e" will just open a console based text editor that you can 
 
 And save the crontab schedule. (if using nano type press ctrl-o to save the file, ctrl-x to exit nano). Now, every time your system is booted genmon will start.
 
-If you see any timeout errors when starting, try adding a delay of 30 seconds to the start of the scrip after boot, like this:
+If you see any timeout errors in the log file when starting, try adding a delay of 30 seconds to the start of the script after boot, like this:
 
      @reboot sleep 30 && sh /home/pi/genmon/startgenmon.sh start
