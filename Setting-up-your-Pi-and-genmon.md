@@ -88,7 +88,7 @@ To install crcmod type:
      
      sudo pip install crcmod
 
-Once completed type the following to type:  
+Once completed type the following to test:  
 
      python -m crcmod.test
 
