@@ -103,7 +103,7 @@ When completed type (Flask is if you are using the web interface supplied by gen
 
      sudo pip install Flask
 
-Now test the serial connection with minicom to make sure it works. Loopback tx to rx in your cable. what you type in minicom will appear on the minicom screen if you serial communication and cable are working.
+Now test the serial connection with testserial.py to make sure it works. For the test make sure to loopback tx to rx in your cable.
  
 Next, test genmon by typing : 
 
