@@ -103,6 +103,14 @@ When completed type (Flask is if you are using the web interface supplied by gen
 
      sudo pip install Flask
 
+Please note that Flask version 0.12 or higher is recommended. You can validate your version of Flask by the following command:
+
+     pip freeze | grep Flask
+
+The output should show Flask==0.12.0 or higher. If your version of flask is not at least 0.12.0 then update your Flask with the following command:
+
+     sudo pip install Flask -U
+ 
 Now test the serial connection with testserial.py to make sure it works. For the test make sure to loopback tx to rx in your cable.
  
 Next, test genmon by typing : 
