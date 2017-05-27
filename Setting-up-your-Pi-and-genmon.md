@@ -75,7 +75,7 @@ The above command will make a directory in /home/pi named genmon and put the pro
 
 To validate your serial port is working properly, use the serialtest.py program in this repository (in OtherApps directory). The software wiki [page](https://github.com/jgyates/genmon/wiki/Software#otherappsserialtestpy-optional) describes the usage of serialtest.py.
 
-Next, edit the mymail.conf and genmon.conf files as required and copy them into the /etc directory via the terminal window. Open a terminal window and change directory to /pi/genmod and then copy the .conf files to the /etc directory. Type: 
+Next, edit the mymail.conf and genmon.conf files as required and copy them into the /etc directory via the terminal window. Open a terminal window and change directory to home/pi/genmon and then copy the .conf files to the /etc directory. Type: 
 
      sudo cp *.conf /etc
 
