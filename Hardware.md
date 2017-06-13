@@ -15,7 +15,7 @@ Below is a list of hardware that I used. Since your generator may be different a
     This may be to large for some smaller air-cooled generators.
 * [Adhesive Magnets from Hobby Lobby](http://www.hobbylobby.com/Crafts-Hobbies/Basic-Crafts/Magnets/1%22---8-Pieces-Square-Magnets-with-Foam-Adhesive/p/25089) (used to attach enclosure to generator). I attached the
     enclosure to the inside of my generator housing but your generator may be different.
-* [Wire (for cable)](https://smile.amazon.com/gp/product/B00INVEWJ8/ref=oh_aui_detailpage_o04_s00?ie=UTF8&psc=1)
+* [18 or 20 AWG Wire (for cable)](https://smile.amazon.com/gp/product/B00N51OT6C/ref=oh_aui_search_detailpage?ie=UTF8&psc=1)
 * [Tubing for cable](https://smile.amazon.com/gp/product/B00542XWXG/ref=oh_aui_detailpage_o04_s00?ie=UTF8&psc=1)  (not recommended, possibly use a smaller diameter tube)
     
 
