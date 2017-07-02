@@ -6,7 +6,7 @@ If you are not familiar with remote login commands for Linux/Unix, two useful co
 
 The Raspberry Pi organization has documentation on installing an operating system on your Raspberry Pi. It is located [here](https://www.raspberrypi.org/documentation/installation/installing-images/README.md).
 
-Assemble the Raspberry Pi 3 and all the physical connections as per the [schematic](https://github.com/jgyates/genmon/blob/master/Diagrams/wiring_schematic.png)
+Assemble the Raspberry Pi and all the physical connections as per the [schematic](https://github.com/jgyates/genmon/blob/master/Diagrams/wiring_schematic.png)
 
 Download [SFD Formatter](https://www.sdcard.org/downloads/formatter_4/) onto your PC or laptop and install this utility for setting up the mini SD Card. Raspberry Pi Operating System installation instructions are located [here.](https://www.raspberrypi.org/documentation/installation/installing-images/)
 
