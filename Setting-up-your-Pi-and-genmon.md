@@ -35,7 +35,11 @@ and add the following line at the bottom:
      
      enable_uart=1 
 
-and then press ctrl-o to save the file, ctrl-x to exit nano.
+In some cases you may need to disable Bluetooth also, depending on your firmware revision in your Pi. To disable Bluetooth add the following to the bottom of /boot/config.txt:
+
+    dtoverlay=pi3-disable-bt
+
+and then press ctrl-o to save the /boot/config.txt file, ctrl-x to exit nano.
 
 Leave the terminal window open and confirm the name of the serial port of ttyAMA0 has the alias serial0. Type:
 
