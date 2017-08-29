@@ -4,6 +4,15 @@ To make a cable to connect your raspberry pi to your generator controller you wi
 
 This is a video on how to [Crimp Molex Connectors](https://www.youtube.com/watch?v=ofh998RCBY0&t=150s)
 
+### RS-232 Pinout
+
+Depending on the type of TTL to RS-232 converter you use, your converter may have a male or female DB-9 connector. If you use a male connector this is typically a DTE interface and pin 2 is receive (input) and pin 3 is transmit (output). A female interface is typically a DCE interface and pin 3 is receive (input) and pin 2 is transmit (output). In most wiring diagrams the DTE list the actual name of the signal (e.g. Tx or Rx) and on DCE interfaces list what you should connect the far end to. This allows DTE and DCE connections to be directly connected via a straight cable. Since we are connecting to a molex connector with a custom cable you must be aware of the type of connector you use. The following links describe the differences between DTE and DCE connectors:
+
+[Differences between DTE and DCE](http://ltxfaq.custhelp.com/app/answers/detail/a_id/1216/~/rs232---dte-and-dce-connectors)
+
+[RS-232 Pinout](http://www.bb-elec.com/Learning-Center/All-White-Papers/Serial/FAQ-RS-232-Connections-That-Work.aspx)
+
+ 
 All diagrams shown are available in the [Diagrams](https://github.com/jgyates/genmon/tree/master/Diagrams) folder in the project repository.
 
 Wiring Diagram:
