@@ -16,10 +16,13 @@ Depending on the type of TTL to RS-232 converter you use, your converter may hav
 All diagrams shown are available in the [Diagrams](https://github.com/jgyates/genmon/tree/master/Diagrams) folder in the project repository.
 
 Wiring Diagram with Female (DCE) connector:
+
 ![Wiring Diagram](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/Cable_Connections.jpg)
 
 Molex Pinout (Digikey P/N WM3703-ND):
+
 ![Molex Pinout](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/Molex_Pinout.png)
+
 
 Schematic:
 ![Wiring Schematic](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/wiring_schematic.png)
