@@ -15,7 +15,7 @@ Depending on the type of TTL to RS-232 converter you use, your converter may hav
  
 All diagrams shown are available in the [Diagrams](https://github.com/jgyates/genmon/tree/master/Diagrams) folder in the project repository.
 
-Wiring Diagram with Female (DCE) connector:
+Wiring Diagram with Female (DCE) or Male (DTE) connector:
 
 ![Wiring Diagram](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/Cable_Connections.jpg)
 
