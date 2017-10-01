@@ -17,8 +17,7 @@ Below is a list of hardware that I used. Since your generator may be different a
     enclosure to the inside of my generator housing but your generator may be different.
 * [18 or 20 AWG Wire (for cable)](https://smile.amazon.com/gp/product/B00N51OT6C/ref=oh_aui_search_detailpage?ie=UTF8&psc=1)
 * [Tubing for cable](https://smile.amazon.com/gp/product/B00542XWXG/ref=oh_aui_detailpage_o04_s00?ie=UTF8&psc=1)  (not recommended, possibly use a smaller diameter tube)
-* [Alternate cable Tubing](https://www.amazon.com/gp/product/B06VYFGKKY/ref=crt_ewc_title_huc_11?ie=UTF8&psc=1&smid=A38Z015AJ7I755)
-* [Another cable tubing choice](https://www.amazon.com/gp/product/B071WF5K2X/ref=crt_ewc_title_dp_1?ie=UTF8&psc=1&smid=A2N7NRZ9X3BHHN)
+* An alternate method for the cable sleeve is to have an [inner shield for EMI protection](https://www.amazon.com/gp/product/B06VYFGKKY/ref=crt_ewc_title_huc_11?ie=UTF8&psc=1&smid=A38Z015AJ7I755) and an [outter layer for environmental protection](https://www.amazon.com/gp/product/B071WF5K2X/ref=crt_ewc_title_dp_1?ie=UTF8&psc=1&smid=A2N7NRZ9X3BHHN).
 
 
     The cable I used connects the Molex connector on the Generator Controller to a DB-9 break-out
