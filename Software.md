@@ -210,6 +210,16 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # (e.g. "sudo rm /home/pi/genmon/outage.txt" )
     outagelog = /home/pi/genmon/outage.txt
 
+    # (optional) This parameter will sync the generator time to the system time
+    # if there is a change in Daylight Savings Time. This does not change the system
+    # time, only the generator time.
+    #syncdst = True
+
+    # (optional) This parameter will sync the generator time to the system time
+    # once every hour. This does not change the system time, only the generator
+    # time.
+    #synctime = True
+
 # Configuring mymail.py
 
 The following is a description of the options contained in mymail.conf, which is used to configure the mail support in mymail.py.
