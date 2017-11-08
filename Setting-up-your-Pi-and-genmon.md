@@ -96,6 +96,10 @@ Once completed type the following to test:
 
      python -m crcmod.test
 
+Next install the timezone library (pytz):
+
+     sudo pip install pytz
+
 Now install the pyserial application via the terminal window: type:
 
      sudo apt-get install python-serial
