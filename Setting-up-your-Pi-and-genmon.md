@@ -102,7 +102,7 @@ Next install the timezone library (pytz):
 
 Next install configparser. To install type the following command:
 
- sudo pip install configparser
+     sudo pip install configparser
 
 Note: Python 2.7 includes the ConfigParser (mixed case) library, however for better python 3.x compatibility this project uses the configparser (lower case) library.
 
