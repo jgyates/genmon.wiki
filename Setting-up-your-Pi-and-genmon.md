@@ -100,6 +100,12 @@ Next install the timezone library (pytz):
 
      sudo pip install pytz
 
+Next install configparser. To install type the following command:
+
+ sudo pip install configparser
+
+Note: Python 2.7 includes the ConfigParser (mixed case) library, however for better python 3.x compatibility this project uses the configparser (lower case) library.
+
 Now install the pyserial application via the terminal window: type:
 
      sudo apt-get install python-serial
