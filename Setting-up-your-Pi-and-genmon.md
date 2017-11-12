@@ -143,11 +143,11 @@ To stop the program from running in the background
 
 To use the client to interface with the application. Make sure that ClientInterface.py, myclient.py and mylog.py are located in the same directory that you are executing ClientInterface.py. If running ClientInterface.py on the raspberry pi type: 
 
-     python Clientinterface.py localhost 
+     python ClientInterface.py localhost 
 
 or if on a remote system type:
 
-     python Clientinterface.py <ip address of the raspberry pi> 
+     python ClientInterface.py <ip address of the raspberry pi> 
 
 (don’t use DHCP – assign static IP address if using this method)
 
