@@ -24,7 +24,7 @@ The software supports the following features:
             - Current Utility Voltage
             - Min and Max Utility Voltage since program started
         * Maintenance Information
-            - Weekly Exercise time, day
+            - Weekly Exercise time, day (biweekly and monthly if supported by your generator)
             - Hours till next scheduled service
             - Total Run Hours
             - Firmware and Hardware versions
