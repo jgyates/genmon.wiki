@@ -443,3 +443,17 @@ Modify the startgenmon.sh script to uncomment the following lines to start the a
 Modify the startgenmon.sh script to uncomment the following line to stop the app:
 
     sudo pkill -f genpushover.py
+
+## gensyslog.py (Optional)
+
+The gensyslog.py module will send generator notifications to the system log (syslog).
+
+Copy gensyslog.py to the directory where all your other genmon files are since this modules uses other support modules in the genmon project.
+
+Modify the startgenmon.sh script to uncomment the following lines to start the app:
+
+    sudo python /home/pi/genmon/gensyslog.py &
+
+Modify the startgenmon.sh script to uncomment the following line to stop the app:
+
+    sudo pkill -f gensyslog.py
