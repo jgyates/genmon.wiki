@@ -36,6 +36,8 @@ The software supports the following features:
     - Critical or Warning messages from the generator
 - Web based application for viewing status of the generator 
 - SMS notifications of Generator state (via Twilio SMS API)
+- Push notifications (via pushover.net)
+- syslog logging of generator events
 - Command Line application (all the functionality of email). 
 - Ability to set exercise time 
 - Ability to set generator time
