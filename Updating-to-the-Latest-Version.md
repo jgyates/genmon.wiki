@@ -32,3 +32,16 @@ In the above directory ./ is the home directory of the pi user on your system wi
 
 In my opinion the first option is the easiest, but it is good to know the second one as it comes in handy sometimes.
 
+
+## Errors that Can Occur When Updating
+
+Once the update is complete and you restart genmon, if you see any errors when loading the program it may be caused by needing to install an python library. The following commands add python libraries that were added in subsequent revisions of genmon.
+
+     sudo pip install pytz
+
+And
+
+     sudo pip install configparser
+
+
+These two modules (pytz and configparser) were added with new features around November 2017 (version 1.4).
