@@ -66,6 +66,14 @@ This can be installed via the following command:
 
 Note: Python 2.7 includes the ConfigParser (mixed case) library, however for better python 3.x compatibility this project uses the configparser (lower case) library.
  
+If you use the optional functionality of HTTPS (secure web) in the web interface, you will need to install the following:
+
+* [python-openssl](https://pypi.python.org/pypi/pyOpenSSL) - Python wrapper module around the OpenSSL library
+
+This can be installed via the following command: 
+
+     sudo apt-get install python-openssl
+
 In addition the the external dependencies there are additional python modules included in this project that are used:
 
 * mymail.py - This module provides support for sending email and monitoring an IMAP email folder for incoming mail. The mail module can be configured by modifying the mymail.conf file and placing it in the /etc directory.
