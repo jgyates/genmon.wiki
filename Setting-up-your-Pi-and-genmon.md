@@ -164,7 +164,10 @@ To stop genmon and genserv type:
 
      ./startgenmon.sh stop
 
-Note: the startgenmon.sh script assumes that the project files are located in /home/pi/genmon.
+To restart genmon and genserv type:
+
+     ./startgenmon.sh restart
+
 
 Now test by typing 
 
