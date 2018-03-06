@@ -237,7 +237,7 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # to be installed
     #usehttps = True
 
-    # optional) This parameter is used with usehttps. If 
+    # (optional) This parameter is used with usehttps. If 
     # userhttps is true, then this option will signal the type of certificate 
     # to use. If this option is true  a self signed certificate (supplied by 
     # Flask library) will be used. If false, then the a key file (key.pem) and 
