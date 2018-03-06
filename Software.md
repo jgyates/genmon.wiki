@@ -232,7 +232,7 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
 
     # (Optional) This parameter, if true will enable the use of HTTPS 
     # (secure HTTP) in the Flask web app or user name and password
-    # authentication, depending on the otpions below. This option is only 
+    # authentication, depending on the options below. This option is only 
     # applicable to the web app. This option requires python-openssl library 
     # to be installed
     #usehttps = True
