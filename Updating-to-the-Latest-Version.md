@@ -46,3 +46,5 @@ And
 
 
 These two modules (pytz and configparser) were added with new features around November 2017 (version 1.4).
+
+You will need to refresh your browser to view the updated web pages. Some users have reported need to clear their browsing history, however I have not seen this to be the case in my experience.
