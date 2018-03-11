@@ -378,13 +378,13 @@ This program requires myclient.py and mylog.py. This program can be executed rem
 
 In addition the the above mentioned ClientInterface.py application, genmon.py supports communicating via the socket interface so the application and generator can be monitored by network monitoring tools like Nagios. The program check_monitor_system.py can be used with as a Nagios Plugin to monitor genmon.py. See https://www.nagios.org/ for Nagios details. check_monitor_system.py is the name of the supplied nagios plug-in.
     
-## genserv.py (optional)
+## genserv.py (Web Application)(optional)
 
 genserv.py is a python application that uses the Flask library/framework (http://flask.pocoo.org/). This approach allows a quick and simple python socket interface to be translated to a javascript based web interface. The genserv.py app, when executed, will serve up a simple web page that will display the status of the generator. Both the genserv.py app and the genmon.py app can be hosted on a single Raspberry Pi although you should be able to move the genserv.py program to another system with little modification. The web application provides most of the information supplied by genmon.py. The setup for flask is detailed at http://flask.pocoo.org/. I did not used a virtual environment since this is a single purpose and low traffic web app (i.e. I do not expose the web app to the internet, only my local network). If you want expose the web app to the internet I would recommend adding authentication, using virtual environment and possibly a full web server to actually serve up the web pages since security concerns would be heightened on a public web server. To install Flask type:
 
      pip install Flask
 
-The genserv.py program uses the mylog.py and myclient.py modules so they must be in the same directory as genserv.py when it is executed. Genserv.py also uses the same configuration file /etc/genmon.py. The file /var/log/genserv.log is used for logging errors. The program genserv.py has one optional command line argument of the IP address of the system genserv.py is hosted. The default value is localhost, so if no command line argument is supplied the program assumes that genmon.py and genserv.py are on the same system. The flask library serve up static HTML, CSS and javascript files which are stored in a directory below the genserv.py app named static. 
+The genserv.py program uses the mylog.py and myclient.py modules so they must be in the same directory as genserv.py when it is executed. Genserv.py also uses the same configuration files (/etc/genmon.py and /etc/mymail.conf). The file /var/log/genserv.log is used for logging errors. The program genserv.py has one optional command line argument of the IP address of the system genserv.py is hosted. The default value is localhost, so if no command line argument is supplied the program assumes that genmon.py and genserv.py are on the same system. The flask library serve up static HTML, CSS and javascript files which are stored in a directory below the genserv.py app named static. 
 
 The default settings provide for hosting the web app on port 8000 however you can change the port number via the settings. Once genmon.py and genserv.py are running, from your internet browser use the following format for the web address:
 
@@ -431,15 +431,23 @@ To restart genmon and genserv use:
 
 Note that this file may be edited to change to make other supplied programs start or stop (i.e. gengpio.py and gengpioin.py).
 
-## updategenmon.sh
+## genmonmaint.sh
 
-updategenmon.sh is a Linux script that is designed to be called by a user to update genmon.sh to the lastest version. The first time you use this script you must change the permissions of the file to make it executable with the following command:
+updategenmon.sh is a Linux bash script that is designed aid in the maintenance of genmon. This has the following functionality:
+ * update - Update the software to the latest version at GitHub
+ * install - Install the required libraries needed to run genmon
+
+The first time you use this script you must change the permissions of the file to make it executable with the following command:
 
      sudo chmod 775 updategenmon.sh
 
 To update to the latest version of genmon, from the directory where genmon was downloaded via the "git" command, type:
   
-    ./updategenmon.sh
+    ./genmonmaint.sh update
+
+To install the required libraries type:
+
+    ./genmonmaint.sh install
 
 ## gensms.py (optional)
 
