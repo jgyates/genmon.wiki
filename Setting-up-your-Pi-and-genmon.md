@@ -1,4 +1,4 @@
-This page descrbes how to setup your Pi and Genmon. This setup utilizes a setup script. The instructions, if you want to setup your system manually are located [here](https://github.com/jgyates/genmon/wiki/Manually-Setting-genmon-(not-using-the-setup-script)).
+This page describes how to setup your Pi and Genmon. This setup utilizes a setup script. The instructions, if you want to setup your system manually are located [here](https://github.com/jgyates/genmon/wiki/Manually-Setting-genmon-(not-using-the-setup-script)).
 
 The first step is to setup your Raspberry Pi to enable the serial port. This is covered in this [wiki page](https://github.com/jgyates/genmon/wiki/Setting-Up-Your-Pi-and-Serial-Port)
 
