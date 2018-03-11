@@ -18,6 +18,7 @@ you will be prompted for the username of the pi user on your pi. Then change dir
 
 This will update to the latest, or, if you have modified any files and want to overwrite them then type:
 
+    git fetch origin
     git reset --hard origin/master
 
 This command will update your entire repository to the latest. It will not overwrite your /etc/genmon.conf file. You will need to change the If you want to use any new options you will need to update your file manually. If you do a "git reset" you will need to type "sudo chmod 755 ./startgenmon.sh" to change the permissions again like you did during install. Once your files are updated you can restart genmon via the ./startgenmon.sh scripts, or just reboot your system (sudo reboot now)
