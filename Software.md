@@ -449,6 +449,8 @@ To install the required libraries type:
 
     ./genmonmaint.sh install
 
+The "install" option will optionally modify your crontab scripts to have genmon run at boot time and optionally copy your configuration files to the /etc directory.
+
 ## gensms.py (optional)
 
 The program gensms.py is a program that will send mobile text (SMS) messages when the generator changes state. If you only want simple message notifications from genmon you can use this option and disable email in [mymail.conf](https://github.com/jgyates/genmon/wiki/Software#configuring-mymailpy). gensms.py takes only one command line option but also has a configuration file that must reside in the /etc directory. The name of the configuration file is gensms.conf. This program requires the myclient.py, mylog.py and mynotify.py python modules to be in the same directory as gensms.py.
