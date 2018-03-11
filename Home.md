@@ -85,6 +85,8 @@ One important step is to validate your serial port is working properly. You can 
 
 # [Hardware](https://github.com/jgyates/genmon/wiki/Hardware)
 
+# [Setting Up your Pi and GenMon](https://github.com/jgyates/genmon/wiki/Setting-up-your-Pi-and-genmon)
+
 # [Design](https://github.com/jgyates/genmon/wiki/Design)
 
 # [Modbus Registers](https://github.com/jgyates/genmon/wiki/Modbus-Registers)
