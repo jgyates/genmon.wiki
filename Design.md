@@ -14,5 +14,6 @@ The design of genmon.py is fairly simple. The application has a main python clas
    * MyMail class - Handles transmitting and receiving mail (contained in the file mymail.py)
       - Email Command Thread - Used for polling the specified IMAP mail box folder for incoming main with commands in the subject field.
    * MyLog python module - Sets up logging for all other classes (contained in the file mylog.py)
+   * MyThread python module - Helper functions for thread handling (contained in mythread.py)
    * crcmod - external python module for calculating the Modbus CRC
    
