@@ -20,6 +20,8 @@ This script requires internet access and will take a few minutes to download the
 
 Now test the serial connection with [serialtest.py](https://github.com/jgyates/genmon/wiki/Software#otherappsserialtestpy-optional) to make sure it works. For the test make sure to loopback tx to rx in your cable.
 
-Now you can reboot your system. Once the system as rebooted you can access the web interface at http://IPaddressOfYouPi:8000. From there you can further modify your settings.
+If the serial test passed you can power down your pi.Then connect your pi to your generator with your [cable](https://github.com/jgyates/genmon/wiki/Making-a-Cable).
+
+Once the system is connected and powered up you can access the web interface at http://IPaddressOfYouPi:8000. From there you can further modify your settings.
 
 
