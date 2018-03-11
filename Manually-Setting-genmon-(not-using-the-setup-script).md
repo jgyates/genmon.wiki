@@ -1,3 +1,6 @@
+This page describes the way to setup genmon without using the supplied setup script. If you want to use the script refer to this [page](https://github.com/jgyates/genmon/wiki/Setting-up-your-Pi-and-genmon).
+
+The first step is to setup your Raspberry Pi to enable the serial port. This is covered in this [wiki page](https://github.com/jgyates/genmon/wiki/Setting-Up-Your-Pi-and-Serial-Port)
 
 The next step is to download the genmon project files to your Raspberry Pi. The easiest way to do this is to use the "git" program. Most Raspberry Pi distributions include the git program (except Debian Lite). If your distribution does not include git then type:
 
