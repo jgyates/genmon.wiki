@@ -87,4 +87,6 @@ This script requires internet access and will take a few minutes to download the
 
 Now test the serial connection with [serialtest.py](https://github.com/jgyates/genmon/wiki/Software#otherappsserialtestpy-optional) to make sure it works. For the test make sure to loopback tx to rx in your cable.
 
-Now you can reboot your system. Once the system as rebooted you can access the web interface at http://IPaddressOfYouPu:8000. From there you can further modify your settings.
+Now you can reboot your system. Once the system as rebooted you can access the web interface at http://IPaddressOfYouPi:8000. From there you can further modify your settings.
+
+
