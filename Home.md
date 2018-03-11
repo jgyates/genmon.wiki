@@ -80,13 +80,13 @@ Since there are several version of the raspberry Pi out and also several options
 [An updated serial port setup instructions based on the Raspberry Pi 3](http://spellfoundry.com/2016/05/29/configuring-gpio-serial-port-raspbian-jessie-including-pi-3/) 
 
 One important step is to validate your serial port is working properly. You can validate the serial port is working properly by using the program serialtest.py in this repository. To validate your serial port connect the RS-232 transmit to RS-232 receive and follow the instructions in the software section on serialtest.py. Also, you can validate your cable by connecting your cable to your serial port and connecting transmit to receive at the far end of the cable so you will be looping back through your cable, then repeat the serialtest.py test.
+The project [wiki](https://github.com/jgyates/genmon/wiki/Setting-up-your-Pi-and-genmon) also has a description of setting up the Pi with genmon.py.
 
-# [Software](https://github.com/jgyates/genmon/wiki/Software)
-
-# [Hardware](https://github.com/jgyates/genmon/wiki/Hardware)
-
-# [Setting Up your Pi and GenMon](https://github.com/jgyates/genmon/wiki/Setting-up-your-Pi-and-genmon)
-
-# [Design](https://github.com/jgyates/genmon/wiki/Design)
-
-# [Modbus Registers](https://github.com/jgyates/genmon/wiki/Modbus-Registers)
+# Documentation
+* [Genmon Introduction](https://github.com/jgyates/genmon/wiki)
+* [Software Overview](https://github.com/jgyates/genmon/wiki/Software)
+* [Hardware Needed](https://github.com/jgyates/genmon/wiki/Hardware)
+* [Making a Cable](https://github.com/jgyates/genmon/wiki/Making-a-Cable)
+* [Setting Up Your Pi and Genmon](https://github.com/jgyates/genmon/wiki/Setting-up-your-Pi-and-genmon)
+* [Updating Genmon to the Latest Version](https://github.com/jgyates/genmon/wiki/Updating-to-the-Latest-Version)
+* [Software Design](https://github.com/jgyates/genmon/wiki/Design)
