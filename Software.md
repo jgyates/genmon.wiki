@@ -74,7 +74,7 @@ This can be installed via the following command:
 
      sudo apt-get install python-openssl
 
-In addition the the external dependencies there are additional python modules included in this project that are used:
+In addition the the external dependencies there are additional python modules and files included in this project that are used by the software. These files must reside in the same directory as genmon.py
 
 * mymail.py - This module provides support for sending email and monitoring an IMAP email folder for incoming mail. The mail module can be configured by modifying the mymail.conf file and placing it in the /etc directory.
 * mylog.py - This modules provides logging support to the other modules.
@@ -133,9 +133,6 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
 
     # location of log files (required)
     loglocation = /var/log/
-
-    # location of the text file containing descriptions of alarm codes (required)
-    alarmfile = /home/pi/genmon/ALARMS.txt
 
     # enable genmon.py to output to the console if True. If this is false the other
     # display* commands below are ignored (optional, default False)
