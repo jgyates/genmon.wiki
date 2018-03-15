@@ -31,10 +31,6 @@ Once completed type the following to test:
 
      python -m crcmod.test
 
-Next install the timezone library (pytz):
-
-     sudo pip install pytz
-
 Next install configparser. To install type the following command:
 
      sudo pip install configparser
