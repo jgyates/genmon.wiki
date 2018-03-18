@@ -181,7 +181,7 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # to activate so in most cases this will not be needed. If you software is reading 
     # zero volts for the utility voltage and you are getting false emails regarding an
     # outage then enable this setting.
-    #disableoutagecheck = False
+    disableoutagecheck = False
 
     # (optional) True if monitoring a liquid cooled generator, False if air cooled. 
     # This option is for monitoring active relays in the controller, which are different 
@@ -199,7 +199,7 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # or gasoline, false if you use  propane or natural gas. This value is used
     # to change how some register values are interpreted and displayed based on
     # the fuel type
-    #petroleumfuel = True
+    petroleumfuel = True
 
     # (optional). This parameter will specify the full path of a file that will log
     # power outages. An outage is defined by the utility voltage dropping below the
@@ -215,24 +215,24 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # (optional) This parameter will sync the generator time to the system time
     # if there is a change in Daylight Savings Time. This does not change the system
     # time, only the generator time.
-    #syncdst = True
+    syncdst = False
 
     # (optional) This parameter will sync the generator time to the system time
     # once every hour. This does not change the system time, only the generator
     # time.
-    #synctime = True
+    synctime = False
 
     # (optional) This parameter will enable the functionality to support biweekly
     # and monthly exercise times (weekly is the default). Note, your generator
     # controller  must support this functionality before enabling this option.
-    enhancedexercise = True
+    enhancedexercise = False
 
     # (Optional) This parameter, if true will enable the use of HTTPS 
     # (secure HTTP) in the Flask web app or user name and password
     # authentication, depending on the options below. This option is only 
     # applicable to the web app. This option requires python-openssl library 
     # to be installed
-    #usehttps = True
+    usehttps = False
 
     # (optional) This parameter is used with usehttps. If 
     # userhttps is true, then this option will signal the type of certificate 
@@ -243,29 +243,37 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # For information on how to create your own 
     # certificate please see this site: 
     #     https://workaround.org/ispmail/jessie/create-certificate 
-    #useselfsignedcert = True
+    useselfsignedcert = True
 
     # (Optional) These parameters are used if useselfsignedcert is False. They 
     # specify the path and name of the key file and certificate file.
-    #keyfile = /home/pi/genmon/key.pem
-    #certfile = /home/pi/genmon/cert.pem
+    # example keyfile = /home/pi/genmon/cert.pem
+    #         certfile = /home/pi/genmon/cert.pem
+    keyfile =
+    certfile =
 
     # (Optional) This parameter will allow a simple authentication to be used
     # and it sets the username of the simple authentication. usehttps must
     # be True to use this feature.
     # This option is only applicable to the web app.
-    #http_user = admin
+    http_user =
 
     # (Optional) This parameter will allow a simple authentication to be used
     # and it sets the password of the simple authentication. usehttps must
     # be True to use this feature.
     # This option is only applicable to the web app.
-    #http_pass = password
+    http_pass = 
     
     # (Optional) This parameter will allow the HTTP port to be set by the web 
     # interface. The default is 8000, but this setting will override that 
     # value. This option is only applicable to the web app.
-    #http_port = 80
+    http_port = 8000
+
+   # (Optional) This parameter will allow the favicon on the http website to be
+   # set. Default is favicon.ico included with the project.
+   # examples   favicon=http://www.generac.com/favicon.ico
+   #            favicon=http://www.google.com/favicon.ico
+   favicon = 
 
 # Configuring mymail.py
 
