@@ -268,12 +268,12 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # interface. The default is 8000, but this setting will override that 
     # value. This option is only applicable to the web app.
     http_port = 8000
-
-   # (Optional) This parameter will allow the favicon on the http website to be
-   # set. Default is favicon.ico included with the project.
-   # examples   favicon=http://www.generac.com/favicon.ico
-   #            favicon=http://www.google.com/favicon.ico
-   favicon = 
+    
+    # (Optional) This parameter will allow the favicon on the http website to be
+    # set. Default is favicon.ico included with the project.
+    # examples   favicon=http://www.generac.com/favicon.ico
+    #            favicon=http://www.google.com/favicon.ico
+    favicon = 
 
 # Configuring mymail.py
 
