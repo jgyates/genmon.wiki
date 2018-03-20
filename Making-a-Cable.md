@@ -6,7 +6,7 @@ This is a video on how to [Crimp Molex Connectors](https://www.youtube.com/watch
 
 An alternative, and possibly easier method for creating a cable is to purchase the following two items and splice them together:
 
-* [Cable Connector for interfacing to generator](https://www.amazon.com/gp/product/B000M802RG)
+* Cable Connector for interfacing to generator. Available at [amazon](https://www.amazon.com/gp/product/B000M802RG) or [ebay.com](https://www.ebay.com/itm/8-8-pin-12V-Power-Extension-Cable-Male-to-Female-EPS-P4-ATX-Motherboard-CPU/282799189968?hash=item41d8252fd0:g:ftEAAOSw9NBaUHOz)
 * [Interface for DB-9 serial](https://www.amazon.com/gp/product/B01C2V2E8U)
 
 Depending on the length of cable you need you may need to buy multiple cable connector and connect them together.
