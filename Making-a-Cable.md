@@ -11,6 +11,8 @@ An alternative, and possibly easier method for creating a cable is to purchase t
 
 Depending on the length of cable you need you may need to buy multiple cable connector and connect them together.
 
+Another thing to consider when making a cable: Make sure your connections to the molex are secure. Depending on your generator and the mounting of your equipment, vibrations could cause loose molex pins to introduce serial data errors that are only appear when the generator is running.
+
 ### RS-232 Pinout
 
 Depending on the type of TTL to RS-232 converter you use, your converter may have a male or female DB-9 connector. If you use a male connector this is typically a DTE interface and pin 2 is receive (input) and pin 3 is transmit (output). A female interface is typically a DCE interface and pin 3 is receive (input) and pin 2 is transmit (output). In most wiring diagrams the DTE list the actual name of the signal (e.g. Tx or Rx) and on DCE interfaces list what you should connect the far end to. This allows DTE and DCE connections to be directly connected via a straight cable. Since we are connecting to a molex connector with a custom cable you must be aware of the type of connector you use. The following links describe the differences between DTE and DCE connectors:
