@@ -276,6 +276,13 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # examples   favicon=http://www.generac.com/favicon.ico
     #            favicon=http://www.google.com/favicon.ico
     favicon = 
+    
+    # The following entries are written by genmon.py based on the generator 
+    # settings, serial number and a one time lookup on the internet of the 
+    # serial number. If you are not connected to the internet default 
+    # settings will be used based values read from the generator. Some 
+    # of these settings are editable via the web interface.
+    #    fueltype, model, nominalRPM, nominalKW, nominalFreq
 
 # Configuring mymail.py
 
