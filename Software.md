@@ -279,7 +279,7 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # power is kept by genmon. The default file is named kwlog.txt and resides
     # in the same directory as genmon.py. To disable the log uncomment this entry
     # and leave the entry blank. To change the path and filename, uncomment and
-    provide a full path and filename.
+    # provide a full path and filename.
     # kwlog=
 
     # The maximum size of the kwlog in megabytes. The default value is 15MB. Uncomment and
