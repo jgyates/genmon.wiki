@@ -444,19 +444,21 @@ startgenmon.sh is a Linux script that is designed to be called at system boot fr
 
      sudo chmod 775 startgenmon.sh
 
-To start genmon and genserv use the following command:
+To start genmon and genserv use the following command (all examples assume you are in the /pi/genmon directory:
 
-     /home/pi/genmon/startgenmon.sh start
+     ./startgenmon.sh start
 
 To stop genmon and genserv use:
 
-     /home/pi/genmon/startgenmon.sh stop
+     ./startgenmon.sh stop
 
 To restart genmon and genserv use:
 
-     /home/pi/genmon/startgenmon.sh restart
+     ./startgenmon.sh restart
 
-Note that this file may be edited to change to make other supplied programs start or stop (i.e. gengpio.py and gengpioin.py).
+Note that this file may be edited to change to make other supplied programs start or stop (i.e. gengpio.py and gengpioin.py). Also, if you do not wish to change the file permissions you can run the program like this:
+
+     bash ./startgenmon.sh restart
 
 ## genmonmaint.sh
 
