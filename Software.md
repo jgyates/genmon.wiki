@@ -293,7 +293,10 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # serial number. If you are not connected to the internet default 
     # settings will be used based values read from the generator. Some 
     # of these settings are editable via the web interface.
-    #    fueltype, model, nominalRPM, nominalKW, nominalFreq,version
+    #    fueltype, model, nominalRPM, nominalKW, nominalFreq
+
+    # The following entries are written and maintained by genmon some of 
+    # these are editable in via the web interface: version, autofeedback
 
 # Configuring mymail.py
 
