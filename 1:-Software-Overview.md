@@ -134,22 +134,6 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # location of log files (required)
     loglocation = /var/log/
 
-    # enable genmon.py to output to the console if True. If this is false the other
-    # display* commands below are ignored (optional, default False)
-    displayoutput = False
-
-    # display information about genmon.py to the console (optional, default False)
-    displaymonitor = False
-
-    # display controller register contents to the console (optional, default False)
-    displayregisters = False
-
-    # display generator status to the console (optional, default False)
-    displaystatus = False
-
-    # display maintenance information to the console (optional, default False)
-    displaymaintenance = False
-
     # enable enable code to support reverse engineering of registers. This option,
     # when True creates a thread that will monitor registers in the controller and
     # send notifications of changed registers. Not used in normal operation (optional,
