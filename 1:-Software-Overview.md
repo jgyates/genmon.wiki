@@ -178,13 +178,6 @@ Also, if you generator has as radiator then it is liquid cooled, otherwise it is
     # Nexus Controller.
     #evolutioncontroller = True
 
-    # (optional) default True. This parameter is only valid for liquid cooled
-    # Evolution generators, ignored for others. True if your generator uses diesel 
-    # or gasoline, false if you use  propane or natural gas. This value is used
-    # to change how some register values are interpreted and displayed based on
-    # the fuel type
-    petroleumfuel = True
-
     # (optional). This parameter will specify the full path of a file that will log
     # power outages. An outage is defined by the utility voltage dropping below the
     # generator's programmed threshold voltage. Typically the generator has a hold
