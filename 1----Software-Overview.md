@@ -545,3 +545,26 @@ Modify the startgenmon.sh script to uncomment the following lines to start the a
 Modify the startgenmon.sh script to uncomment the following line to stop the app:
 
     sudo pkill -f gensyslog.py
+
+## kwlog2csv.py (Optional)
+
+This python program will extract the power log (if current output is supported by
+your controller) and store it as a CSV (comma separated value) format file. CSV 
+format files can be opened with a spread sheet application like Excel. This will 
+allow you to view and graph your kilowatt output in a spreadsheet. The program 
+has the following usage:
+
+     python kwlog2csv.py -a <IP Address or localhost> -f <outputfile>
+
+Example: 
+
+     python kwlog2csv.py -a 192.168.1.100 -f Output.csv
+
+Command Line Arguments:
+
+    -a  Address of system with genmon (omit for localhost)"
+    -f  Filename to output the kW log in CSV format"
+
+This program can be executed on the same system running genmon or on a PC system that
+has python installed. This program does require modules form the genmonlib directory 
+included with the project.
