@@ -5,11 +5,14 @@ In development and testing I used the Raspberry Pi3 with built in WiFi. Dependin
 Below is a list of hardware that I used. Since your generator may be different and your network will be different you will need to validate these for your setup.
 
 * Raspberry PI 3 and SD Card
-* [Battery to USB Power Supply](https://smile.amazon.com/gp/product/B01DYE54LI/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1)
-      
-     Power supply for the Raspberry Pi is attached to battery on the generator. Note, this is needed to ensure the raspberry Pi and the generator controller share a common ground. If you use a two prong wall adapter to power your pi you will likely see CRC errors unless you connect ground from the controller through your cable insuring your Pi and Controller share a common ground. I opted for USB power connected to the battery, at the time I started the project I did not know the pinout for power and ground on the controller connector so this option worked best for me. An alternate way to power your Pi is to take 5V and ground from the generator controller connector and power your Pi via the power and ground connections on the GPIO connector. The wiki page on [making a cable](https://github.com/jgyates/genmon/wiki/3.1:-Making-a-Cable) has additional details on the controller pinout.
-
+* Powering your Pi
+    * Option 1: [Generator Battery to USB Power Supply](https://smile.amazon.com/gp/product/B01DYE54LI/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1) - Power supply for the Raspberry Pi is attached to battery on the generator. 
+    * Option 2 - If you use Ethernet instead of Wifi you can power your pi via PoE with [this](https://www.amazon.com/gp/product/B01MDLUSE7/) adapter, assuming you have a PoE injector or PoE Switch.
+    * Option 3 - Power your Pi from the controller connector via the GPIO connector.The wiki page on [making a cable](https://github.com/jgyates/genmon/wiki/3.1:-Making-a-Cable) has additional details on the controller pinout.
+  
 NOTE: Some people have reported undervoltage errors on the Pi 3 (not the Pi Zero) when powering through the controller connector. While this has not been reported to prevent the application from running it may not be an ideal way to power the Pi. See [this](https://github.com/jgyates/genmon/issues/106) issue for more details.
+  
+Regardless of the method you use to power your pi, you must ensure that you your pi and the generator controller are sharing a common ground. If you use a two prong wall adapter to power your pi you will likely see CRC errors unless you connect ground from the controller through your cable insuring your Pi and Controller share a common ground. I opted for USB power connected to the battery. 
 
 * [This is the enclosure that is used.](https://smile.amazon.com/gp/product/B005UPAN0W/ref=oh_aui_detailpage_o01_s00?ie=UTF8&psc=1)
     This may be to large for some smaller air-cooled generators:
