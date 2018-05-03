@@ -7,6 +7,6 @@
 
 4) For Evolution Controllers, some functionality, like active relays and sensors are only available on the Liquid Cooled models.
 
-5) The software has the ability to read the a value from the Evolution Controller that we believe can be used to determine the current being produced by the generator. Once current is determined power (kW) can also be  derived. While best efforts have been made to test this we have not been able to get testing data on all supported generator models. If the default values used are not working for your generator please let us know. You can override the value used to divide the register value with the 'currentdivider' parameter in genmon.conf
+5) The software has the ability to read the a value from the Evolution Controller that we believe can be used to determine the current being produced by the generator. Once current is determined power (kW) can also be  derived. While best efforts have been made to test this we have not been able to get testing data on all supported generator models. If the default values used are not working for your generator please let us know. You can override the value used to divide the register value, on Evolution Air Cooled Models, with the 'currentdivider' parameter in genmon.conf
 
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.
