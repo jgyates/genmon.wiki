@@ -272,6 +272,17 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # This parameter is optional.
     # currentdivider = 44.0
 
+    # This is a value to add or subtract from the value used to calculate current
+    # evolution Air Cooled units. This value is expressed in floating point.
+    # This value can be positive or negative. This parameter is typically only
+    # needed if your generator was not calibrated during the install of your
+    # generator.
+    # currentoffset = -123.0
+
+    # Uncomment this line to prevent the software from reporting Raspberry Pi
+    # specific data such as CPU temp.
+    # disablepispecific = True
+
     # The following entries are written by genmon.py based on the generator 
     # settings, serial number and a one time lookup on the internet of the 
     # serial number. If you are not connected to the internet default 
