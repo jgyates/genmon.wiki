@@ -9,4 +9,6 @@
 
 5) The software has the ability to read the a value from the Evolution Controller that we believe can be used to determine the current being produced by the generator. Once current is determined power (kW) can also be  derived. While best efforts have been made to test this we have not been able to get testing data on all supported generator models. If the default values used are not working for your generator please let us know. You can override the value used to divide the register value, on Evolution Air Cooled Models, with the 'currentdivider' parameter in genmon.conf. If overriding this value makes your Current Output value more accurate please provide feedback in the issues forum so we can make the value of the divider for your specific model the default for your model within the software.
 
+6) Some models from around 2008 have a controller that looks a lot like a Nexus controller, except they do not have the word "Nexus" on the front. Testing has shown that these controllers do not respond over the serial link as a controller with "Nexus" printed on the front panel and we have not been able to get these early model controllers to respond to the software. 
+
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.
