@@ -17,3 +17,6 @@ The following repository items are examples of how to interface to Genmon:
 * [ClientInterface.py](https://github.com/jgyates/genmon/blob/master/ClientInterface.py) - This command line application uses the myclient.py python module to make socket calls. See the genmon documentation for use.
 * [ClientInterface.java](https://github.com/jgyates/genmon/blob/master/OtherApps/ClientInterface.java) - This java module is the java equivalent of myclient.py. It has had minimal testing but is provided as an example of interfacing to genmon via java
 If there are any questions regarding how to interface to genmon, feel free to open a thread in the issues section of this project.
+
+
+The Generator Monitor can display end user data on the Monitor data. Data is imported into the Generator Monitor by storing JSON formatted data in a file named "userdefined.json" in the genmon directory.
