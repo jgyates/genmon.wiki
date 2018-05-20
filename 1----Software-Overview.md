@@ -279,9 +279,9 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # generator.
     # currentoffset = -123.0
 
-    # Uncomment this line to prevent the software from reporting Raspberry Pi
+    # Uncomment this line to prevent the software from reporting platform
     # specific data such as CPU temp.
-    # disablepispecific = True
+    # disableplatformstats = True
 
     # The following entries are written by genmon.py based on the generator 
     # settings, serial number and a one time lookup on the internet of the 
