@@ -318,7 +318,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # these are editable in via the web interface: version, autofeedback
 
 
-Note: # Weather information relies on the pyowm (Python Open Weather Map) python library. If you installed the Generator Monitor Software before version 1.9.6 and are upgrading you must run this command:
+***Note:*** Weather information relies on the pyowm (Python Open Weather Map) python library. If you installed the Generator Monitor Software before version 1.9.6 and are upgrading you must run this command:
 
     sudo pip install pyowm
 
