@@ -285,7 +285,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
 
     # Weather information relies on the pyowm (Python Open Weather Map) python
     # library. If you installed the Generator Monitor Software before
-    # version 1.9.5 and are upgrading you must run this command:
+    # version 1.9.6 and are upgrading you must run this command:
     # "sudo pip install pyowm" from the console before the weather features will
     # be functional
 
