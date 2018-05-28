@@ -317,6 +317,13 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # The following entries are written and maintained by genmon some of 
     # these are editable in via the web interface: version, autofeedback
 
+
+Note: # Weather information relies on the pyowm (Python Open Weather Map) python library. If you installed the Generator Monitor Software before version 1.9.6 and are upgrading you must run this command:
+
+    sudo pip install pyowm
+
+If you installed version 1.9.6 or later then this library installation is included in install script and instructions.
+
 # Configuring mymail.py
 
 Gmail IMAP has been tested with this application. It should be easy to test this other email providers. All mail processing is contained in mymail.py and mymail.conf.
