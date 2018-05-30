@@ -343,11 +343,14 @@ The following is a description of the options contained in mymail.conf, which is
     
     # address that email are sent to
     email_recipient = myrecipent@gmail.com
+
+    # the email from which the emails are sent (sender email address)
+    sender_account = mysender@gmail.com
     
-    # the SMTP mail server used for sending email, leave emtpy to disable SMTP, i.e. "smtp_server ="
+    # the SMTP mail server used for sending email, leave empty to disable SMTP, i.e. "smtp_server ="
     smtp_server = smtp.gmail.com
     
-    # the IMAP server address used for receiving email, leave emtpy to disable IMAP, i.e. "imap_server ="
+    # the IMAP server address used for receiving email, leave empty to disable IMAP, i.e. "imap_server ="
     imap_server = imap.gmail.com
     
     # the SMTP port used on the SMTP server for sending email
