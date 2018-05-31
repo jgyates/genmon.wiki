@@ -528,6 +528,7 @@ The program will send a short text message when the generator enters the followi
 
 To install the Twilio support library type:
 
+     sudo pip install -U pyopenssl
      sudo pip install twilio
      
 The following entries must be present in the gensms.conf file:
