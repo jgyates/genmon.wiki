@@ -623,3 +623,27 @@ Command Line Arguments:
 This program can be executed on the same system running genmon or on a PC system that
 has python installed. This program does require modules form the genmonlib directory 
 included with the project.
+
+
+## serialconfig.py (Optional)
+
+The program serialconfig.py will check or set the needed serial port setting for a Raspberry Pi. To check your settings type:
+
+     sudo python seriaconfig.py -c
+
+Usage: 
+python serialconfig.py [-r -e -c]
+
+Command line options
+* -e  Enable serial port
+* -r  Restore modified files
+* -c  Check status of serial port
+       
+Example: 
+
+    sudo python serialconfig.py -e
+                       
+    sudo python serialconfig.py -c
+
+This program is intended to supplement the install process. Full details on the serial port setup process can be found in the project wiki. 
+ 
