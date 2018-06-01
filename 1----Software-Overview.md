@@ -645,5 +645,5 @@ Example:
                        
     sudo python serialconfig.py -c
 
-This program is intended to supplement the install process. Full details on the serial port setup process can be found in the project wiki. 
+This program is intended to supplement the install process. Full details on the serial port setup process can be found in the project wiki. This program must be run with "root" privileges (e.g. sudo). 
  
