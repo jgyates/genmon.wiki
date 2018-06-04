@@ -11,4 +11,6 @@
 
 6) ***Some 2008 and Earlier Models***- Some models from around 2008 have a controller that looks a lot like a Nexus controller, except they do not have the word "Nexus" on the front. Testing has shown that these controllers do not respond over the serial link as a controller with "Nexus" printed on the front panel and we have not been able to get these early model controllers to respond to the software. 
 
+7) ***Duplicate emails on Settings Change*** - When settings are updated in the web interface, they software has to be restarted for the settings to take affect. This will generate and email stating the software is starting and another email with the initial status of the generator. There is a known issue with the Flask library where, when reloading, the Flask library will not release the web socket resource correctly, which cause and error on the reload. The software detects this condition and forces a second restart, which will generate a 2nd email when restarting for the 2nd time due to this condition. 
+
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.
