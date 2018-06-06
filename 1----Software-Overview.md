@@ -625,7 +625,7 @@ has python installed. This program does require modules form the genmonlib direc
 included with the project.
 
 
-## serialconfig.py (Optional)
+## /OtherApps/serialconfig.py (Optional)
 
 The program serialconfig.py will check or set the needed serial port setting for a Raspberry Pi. To check your settings type:
 
