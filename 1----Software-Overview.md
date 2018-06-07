@@ -292,6 +292,9 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # version 1.9.6 and are upgrading you must run this command:
     # "sudo pip install pyowm" from the console before the weather features will
     # be functional
+    
+    # if true, weather functionality will be disabled
+    disableweather = False
 
     # to enable weather reporting in the UI you must have a weather API key from
     # www.openweathermap.org and weatherlocation must be filled in. An API key
@@ -337,8 +340,14 @@ The following is a description of the options contained in mymail.conf, which is
     [MyMail]
     
     # optionally disable email use by the program. set to true to disable all email functionality
-    #disableemail = false
+    disableemail = false
     
+    # optionally disable receiving mail 
+    disableimap = false
+
+    # optionally disable sending mail
+    disablesmtp = false
+
     # The password for the email account used for sending and receiving email
     email_pw = mypassword
     
