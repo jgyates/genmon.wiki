@@ -41,7 +41,9 @@ If this test fails and your are using the internal serial port, but the first lo
 
 If this test fails and the first two test pass the you have an issue with your cable. 
 
-If this test passes but you still can not receive data with the Generator Monitor, then try swapping your transmit and receive connections in your cable (not the converter board).
+If this test passes but you still can not receive data with the Generator Monitor, then try swapping your transmit and receive connections in your cable (not the converter board). Another thing that could be wrong if you fail this test is a back connection in your molex connector. 
+
+If you have timeout errors in /var/log/mymodbus.log but no serial errors in /var/log/myserial.log when running genmon.py then you may have a bad connection on the transmit line of your cable.
 
 ## Other Issues
 If you tests pass but your are seeing communications errors or not communication, check the log file /var/log/myserial.log or /var/log/mymodbus.log for errors related to serial communications and modbus traffic. If you see this message in your /var/log/myserial.log:
