@@ -48,6 +48,7 @@ This is the DigiKey part number of the connector on the controller (receptacle).
 
 I used a molex connector on my enclosure and routed the two wires to a break-out box that a DB-9 (see link above) however there are endless ways to make the connection to your enclosure on the Pi.
 
+***NOTE:*** I have since created a new cable using a few of [these](https://www.amazon.com/gp/product/B000M802RG) plugged together. It works great and you do not need to purchase and crimp your own molex plugs. You can just cut one end off and screw it into the DB9 modular adapter. This method is less prone for mistakes in making your cable.
 
 ## Creating a Cable
 
