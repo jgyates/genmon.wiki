@@ -14,4 +14,5 @@ The default configuration of the software supports the Evolution and Nexus contr
 
 ***Serial configuration*** - The software expects to communicate with the controller as the Modbus master, the controller is the slave. The software communicates at 9600 baud, no parity, 8 data bits and 1 stop bis. Typical use would utilize the RS-232 connection on the front of the controller.
 
-    
+ ***Other Parameters*** - All other H-100 specific parameters are set from the web interface Settings page.
+   
