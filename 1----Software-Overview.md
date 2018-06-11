@@ -572,6 +572,7 @@ The program will send a short text message when the generator enters the followi
 
 To install the Twilio support library type:
 
+     apt-get install build-essential libssl-dev libffi-dev python-dev
      sudo pip install -U pyopenssl
      sudo pip install twilio
      
