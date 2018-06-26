@@ -301,6 +301,10 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # (settime, setexercise, setremote, etc.). The default is False 
     readonlyemailcommands = False
 
+    # If True, the software will make slight optimizations for slower CPUs.
+    # This is a design trade off for responsiveness vs CPU utilization
+    optimizeforslowercpu = False
+
     # Weather information relies on the pyowm (Python Open Weather Map) python
     # library. If you installed the Generator Monitor Software before
     # version 1.9.6 and are upgrading you must run this command:
