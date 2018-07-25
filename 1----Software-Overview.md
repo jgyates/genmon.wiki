@@ -325,6 +325,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     weatherlocation =
 
     # Display metric units for weather information if True. Default is False
+    # This also enables other units to be displayed as metric.
     metricweather = False
 
     # If set to True, the minimum information regarding the weather will be
@@ -332,8 +333,8 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # displayed. The default is True
     minimumweatherinfo = True
 
-    # fuel tank size in gallons. This is used to estimate the fuel remaining
-    # the tank.
+    # fuel tank size in gallons (default) or liters, if metric units are enabled. 
+    # This is used to estimate the fuel remaining the tank.
     tanksize = 
 
     #### BEGIN H-100 Specific Settings, Ignored for Nexus / Evolution #######
