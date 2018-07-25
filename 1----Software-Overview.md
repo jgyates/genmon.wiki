@@ -332,6 +332,10 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # displayed. The default is True
     minimumweatherinfo = True
 
+    # fuel tank size in gallons. This is used to estimate the fuel remaining
+    # the tank.
+    tanksize = 
+
     #### BEGIN H-100 Specific Settings, Ignored for Nexus / Evolution #######
     # set this value to h_100 to enable H-100 mode. Blank or omitted the software
     # will default to Evolution / Nexus mode
