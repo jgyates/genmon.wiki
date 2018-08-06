@@ -20,3 +20,5 @@ If there are any questions regarding how to interface to genmon, feel free to op
 
 
 The Generator Monitor can display end user data on the Monitor data. Data is imported into the Generator Monitor by storing JSON formatted data in a file named "userdefined.json" in the genmon directory.
+
+There are a few folks who have integrated Genmon with some home automation software like NodeLink and Home Assistant. For more info search the issues in this project for the "automation" label.
