@@ -655,7 +655,7 @@ Modify the startgenmon.sh script to uncomment the following line to stop the app
 
     sudo pkill -f gensyslog.py
 
-## genmqtt.py (required)
+## genmqtt.py (optional)
 
 genmqtt.py is a python program that allow genmon data to be imported into a MQTT broker server. MQTT is a messaging standard frequently used in Home Automation application like Home Assistant and others. The program is configured by copying the file genmqtt.conf into the /etc/ directory and modifying the file to match your system and mqtt server settings. The genmqtt.conf file has the following parameters.
 
@@ -704,6 +704,11 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     blacklist = Log,System Uptime,Packet Count,Run Time,Monitor Time,Generator Time,External Data
 
 The program takes no command line parameters. The file startgenmon.sh can be modified to load and unload the genmqtt.py script.
+
+The genmqtt.py program requires the paho-mqtt python library. To install this library run the following command:
+
+    sudo pip install paho-mqtt
+
 
 ## kwlog2csv.py (Optional)
 
