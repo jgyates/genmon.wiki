@@ -418,6 +418,10 @@ The following is a description of the options contained in mymail.conf, which is
     # use SSL encryption to send emails
     ssl_enabled = false
 
+    # use BCC instead of To for sending mail
+    usebcc = False 
+
+
 
 Please note that if you use IMAP to receive email (i.e. allow genmon to receive commands via email) you will need to also set the incoming_mail_folder and processed_mail_folder options in genmon.conf.
 
