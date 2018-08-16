@@ -21,4 +21,5 @@ If there are any questions regarding how to interface to genmon, feel free to op
 
 The Generator Monitor can display end user data on the Monitor data. Data is imported into the Generator Monitor by storing JSON formatted data in a file named "userdefined.json" in the genmon directory.
 
-There are a few folks who have integrated Genmon with some home automation software like NodeLink and Home Assistant. For more info search the issues in this project for the "automation" label.
+There are a few folks who have integrated Genmon with some home automation software like NodeLink and Home Assistant. For more info search the issues in this project for the "automation" label. To better integrate with home automation software, the program [genmqtt.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmqttpy-optional) was created to import genmon data into a MQTT broker. MQTT is a transport protocol that is used in "Internet of Things" (IoT) and Home Automation applications.
+
