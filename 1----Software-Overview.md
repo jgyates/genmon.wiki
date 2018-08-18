@@ -180,6 +180,21 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # Nexus Controller.
     #evolutioncontroller = True
 
+    # (optional). If you controller has been replaced the serial number is not
+    # present in replacement controllers. This option allows you to override a
+    # missing serial number. This is a numeric value that must be ten digits.
+    # Pad leading zeros if you serial number is less than 10 digits.
+    #serailnumberifmissing =
+
+    # (optional). Nexus controllers do not have the ability to set the run hours.
+    # If your controller has been replaced you can use this parameter to add hours
+    # to the Run Hours reported by the controller. Note: The Evolution controller
+    # has this functionality built into the dealer menu. Note: if this option is
+    # used it will only modify the run hours displayed in the web interface.
+    # modifying this value will not affect the controllers internal maintenance
+    # counters. This value must be a numeric value.
+    #additionalrunhours =
+
     # (optional). This parameter will specify the full path of a file that will log
     # power outages. An outage is defined by the utility voltage dropping below the
     # generator's programmed threshold voltage. Typically the generator has a hold
