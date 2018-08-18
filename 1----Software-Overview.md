@@ -708,6 +708,11 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     # point number.
     # poll_interval =
 
+    # Optional.  Flush Interval is the time in seconds where even unchanged values
+    # will be published to their MQTT topic.  Default is a very large number that
+    # effectively turns off flushing of unchanged values
+    #flush_interval = 60
+
     # Optional. This value will be added to the begining of the MQTT path. The
     # default path used is 'generator/' however you could add set root_topic=Home
     # to make the path be Home/generator.
