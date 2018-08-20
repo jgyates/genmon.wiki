@@ -1,6 +1,6 @@
 ## Serial Troubleshooting
 
-If you have followed the directions on (this)[https://github.com/jgyates/genmon/wiki/3.2--Setup-Your-Pi-and-Serial-Port] page and are experiencing problems, this document is a guide for troubleshooting serial issues.
+If you have followed the directions on [this](https://github.com/jgyates/genmon/wiki/3.2--Setup-Your-Pi-and-Serial-Port) page and are experiencing problems, this document is a guide for troubleshooting serial issues.
 
 ### Make Sure You Have the Correct Hardware
 The RS-232 converter board needs to support 3.3Vs and the board should be powered from the 3.3V (pin 1 on the Pi connector) supply on the Raspberry Pi. 
