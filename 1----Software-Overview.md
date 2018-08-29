@@ -169,15 +169,16 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # outage then enable this setting.
     disableoutagecheck = False
 
-    # (optional) True if monitoring a liquid cooled generator, False if air cooled. 
-    # This option is for monitoring active relays in the controller, which are different 
-    # for liquid vs air cooled generators. The software will auto-detect the type of 
-    # generator cooling
+    # (optional) The software will auto-detect the cooling type. This option
+    # is not needed unless you want to override to auto-detect feature. The
+    # auto-detect can be overridden with this setting. True if monitoring a
+    # liquid cooled generator, False if air cooled.
     #liquidcooled = True
 
-    # (optional). The software will auto-detect the controller type. The auto-detect
-    # can be overridden with this setting. True for Evolution controller, False for
-    # Nexus Controller.
+    # (optional). The software will auto-detect the controller type. This option
+    # is not needed unless you want to override to auto-detect feature. The
+    # auto-detect can be overridden with this setting. True for Evolution
+    # controller, False for Nexus Controller.
     #evolutioncontroller = True
 
     # (optional). If you controller has been replaced the serial number is not
