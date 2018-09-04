@@ -72,7 +72,10 @@ If you use the optional functionality of HTTPS (secure web) in the web interface
 
 This can be installed via the following command: 
 
-     sudo apt-get install python-openssl
+    sudo apt-get install python-pip
+    sudo apt-get install build-essential libssl-dev libffi-dev python-dev
+    sudo pip install -U cryptography     
+    sudo pip install pyopenssl
 
 In addition the the external dependencies there are additional python modules and files included in this project that are used by the software. The *.py files must reside in the genmonlib directory below the location of genmon.py
 
