@@ -600,7 +600,7 @@ The "install" option will optionally modify your crontab scripts to have genmon 
 
 ## gensms.py (optional)
 
-The program gensms.py is a program that will send mobile text (SMS) messages when the generator changes state. If you only want simple message notifications from genmon you can use this option and disable email in [mymail.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-mymailpy). gensms.py takes only one command line option but also has a configuration file that must reside in the /etc directory. The name of the configuration file is gensms.conf. The application requires modules in the genmonlib directory. 
+The program gensms.py is a program that will send mobile text (SMS) messages when the generator changes state.  With gensms.py, messages are sent via the service [Twilio](www.twilio.com). If you only want simple message notifications from genmon you can use this option and disable email in [mymail.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-mymailpy). gensms.py takes only one command line option but also has a configuration file that must reside in the /etc directory. The name of the configuration file is gensms.conf. The application requires modules in the genmonlib directory. 
 
 The SMS implementation utilizes a [Twilio](www.twilio.com) account for sending SMS messages. A free trial account is available and pricing for a non-trial account information is on the Twilio site. 
 
