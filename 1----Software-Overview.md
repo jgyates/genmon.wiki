@@ -650,6 +650,9 @@ The program gensms_modem.py is a program that will send mobile text (SMS) messag
 The SMS implementation utilizes an expansion board or HAT for the Raspberry Pi to send SMS messages via a cellular modem. The expansion board is the [LTE Pi Hat](http://wiki.seeedstudio.com/LTE_Cat_1_Pi_HAT/).  Please note that there are three versions of this expansion board (European, Verizon, or AT&T). The AT&T version will work on other GSM cellular networks like T-Mobile.
 
 A [SIM card](https://en.wikipedia.org/wiki/Subscriber_identity_module) is also required to be installed in the expansion board. The SIM card must be programmed and provisioned by a cellular service provider (AT&T, T-Mobile, etc.)
+
+If you are using the expansion card to send SMS messages, the card will use the built in serial port of the pi, therefore you must use a USB serial port for the generator monitor software.
+
 The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE. Changes in the utility power status will also be reported vis SMS.
 
 
