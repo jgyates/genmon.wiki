@@ -643,6 +643,53 @@ To stop gensms.py type:
      
 Any errors will be logged to /etc/gensms.log
 
+## gensms_modem.py (optional)
+
+The program gensms_modem.py is a program that will send mobile text (SMS) messages when the generator changes state. With gensms.py, messages are sent via and attached expansion board with a cellular modem and SIM card. If you only want simple message notifications from genmon you can use this option and disable email in [mymail.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-mymailpy). gensms_modem.py takes only one command line option but also has a configuration file that must reside in the /etc directory. The name of the configuration file is mymodem.conf, and this file must be copied into the /etc directory. This application requires modules in the genmonlib directory.
+
+The SMS implementation utilizes an expansion board or HAT for the Raspberry Pi to send SMS messages via a cellular modem. The expansion board is the [LTE Pi Hat](http://wiki.seeedstudio.com/LTE_Cat_1_Pi_HAT/).  Please note that there are three versions of this expansion board (European, Verizon, or AT&T). The AT&T version will work on other GSM cellular networks like T-Mobile.
+
+A [SIM card](https://en.wikipedia.org/wiki/Subscriber_identity_module) is also required to be installed in the expansion board. The SIM card must be programmed and provisioned by a cellular service provider (AT&T, T-Mobile, etc.)
+The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE. Changes in the utility power status will also be reported vis SMS.
+
+
+The following entries must be present in the /etc/mymodem.conf file:
+
+    [MyModem]
+    # (required) Mobile number to send SMS message. This can be any mobile
+    #  number.
+    recipient = 5551234567
+
+    # (Optional) set to true to log at commands to a file
+    log_at_commands = True
+
+    # modem type - select the type of modem used.
+    # For future use. Presently "LTEPiHat" is the only option
+    modem_type = LTEPiHat
+
+    # port , serial port used. This is the serial device to send AT commands to
+    # the modem. This *must* be different from the serial port used by the
+    # generator monitor software.
+    port = /dev/ttyAMA0
+
+    # port baud rate. This is the data rate of the serial port.
+    rate = 115200
+
+    # message level. Currently all SMS messages are the same level. This option
+    # is not used.
+    message_level = error
+
+To run gensms_modem.py as a background application type:
+
+     python gensms_modem.py <IP Address or localhost> &
+
+To stop gensms_modem.py type:
+
+     sudo pkill -f gensms_modem.py
+
+Any errors will be logged to /etc/gensms_modem.log
+
+
 ## genpushover.py (Optional)
 
 The genpushover.py module, provided by @sjbader, will send push notifications via the Pushover Application Framework to a mobile device with the Pushover Application installed. To use this module:
