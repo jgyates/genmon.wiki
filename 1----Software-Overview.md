@@ -114,6 +114,7 @@ The configuration file genmon.conf is used to set options for the genmon.py prog
 These options are used for configuration and enabling debugging. genmon.conf has the following options:
 
     [GenMon]
+
     # name of the site, used in the web interface and email output (required)
     sitename = SiteName
 
@@ -129,11 +130,12 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # this mailbox folder (required)
     processed_mail_folder = Generator/Processed
 
-    # The TCP port used for communicating with the other apps like ClientInterface.py
-    # and the web interface (required)
+    # The TCP port used for communicating with the other apps like
+    # ClientInterface.py and the web interface (required)
     server_port = 9082
 
-    # the Modbus slave address. This *should* not need to be changed from 9d (required)
+    # the Modbus slave address. This *should* not need to be changed from 9d
+    # (required)
     address = 9d
 
     # location of log files (required)
@@ -141,35 +143,36 @@ These options are used for configuration and enabling debugging. genmon.conf has
 
     # enable enable code to support reverse engineering of registers. This option,
     # when True creates a thread that will monitor registers in the controller and
-    # send notifications of changed registers. Not used in normal operation (optional,
-    # default False)
+    # send notifications of changed registers. Not used in normal operation
+    # (optional, default False)
     enabledebug = False
 
-    # This option will display the contents of additional registers that appear to be
-    # associated with sensors of some type, for example one register outputs almost
-    # half of the frequency. I assume this is used internally by the controller. 
-    # (optional, default False)
+    # This option will display the contents of additional registers that appear to
+    # be associated with sensors of some type, for example one register outputs
+    # almost half of the frequency. I assume this is used internally by the
+    # controller. (optional, default False)
     displayunknown = False
 
-    # (optional) This option enables (when True) using and alternate method for writing
-    # the exercise time. Some version of the Evolution firmware only support the legacy
-    # method of writing the exercise time. The legacy method is a bit more convoluted
-    # and the current implementation may result in the exercise time being off by one
-    # or two minutes from the request set value. (optional, default False).  Note
-    # this option is forced True if a Nexus controller is detected or selected.
-    # (e.g. use legacy exercise write if using a Nexus controller). When using this
-    # method the exercise time must be at least three minutes or more from the current
-    # generator time.
-    #uselegacysetexercise = False
+    # (optional) This option enables (when True) using and alternate method for
+    # writing the exercise time. Some version of the Evolution firmware only
+    # support the legacy method of writing the exercise time. The legacy method
+    # is a bit more convoluted and the current implementation may result in the
+    # exercise time being off by one or two minutes from the request set value.
+    # (optional, default False).  Note this option is forced True if a Nexus
+    # controller is detected or selected. (e.g. use legacy exercise write if
+    # using a Nexus controller). When using this method the exercise time must
+    # be at least three minutes or more from the current generator time.
+    uselegacysetexercise = False
 
-    # (optional) Disable the monitoring of the utility line voltage for detecting 
-    # power outages. This will disable the sending of emails when a power outage is 
-    # detected. If you have a Transfer Switch that monitors the utility line and starts 
-    # your generator you may need to set this to true. Most transfer switches requires 
-    # the generator controller to monitor the utility line voltage and notify the switch
-    # to activate so in most cases this will not be needed. If you software is reading 
-    # zero volts for the utility voltage and you are getting false emails regarding an
-    # outage then enable this setting.
+    # (optional) Disable the monitoring of the utility line voltage for detecting
+    # power outages. This will disable the sending of emails when a power outage
+    # is detected. If you have a Transfer Switch that monitors the utility line
+    # and starts your generator you may need to set this to true. Most transfer
+    # switches requires the generator controller to monitor the utility line
+    # voltage and notify the switch to activate so in most cases this will not
+    # be needed. If you software is reading zero volts for the utility voltage
+    # and you are getting false emails regarding an outage then enable this
+    # setting.
     disableoutagecheck = False
 
     # (optional) The software will auto-detect the cooling type. This option
@@ -225,25 +228,25 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # controller  must support this functionality before enabling this option.
     enhancedexercise = False
 
-    # (Optional) This parameter, if true will enable the use of HTTPS 
+    # (Optional) This parameter, if true will enable the use of HTTPS
     # (secure HTTP) in the Flask web app or user name and password
-    # authentication, depending on the options below. This option is only 
-    # applicable to the web app. This option requires python-openssl library 
+    # authentication, depending on the options below. This option is only
+    # applicable to the web app. This option requires python-openssl library
     # to be installed
     usehttps = False
 
-    # (optional) This parameter is used with usehttps. If 
-    # userhttps is true, then this option will signal the type of certificate 
-    # to use. If this option is true  a self signed certificate (supplied by 
-    # Flask library) will be used. If false, then the a key file (key.pem) and 
-    # a certificate file (cert.pem) must be created and specified in the 
+    # (Optional) This parameter is used with usehttps. If
+    # userhttps is true, then this option will signal the type of certificate
+    # to use. If this option is true  a self signed certificate (supplied by
+    # Flask library) will be used. If false, then the a key file (key.pem) and
+    # a certificate file (cert.pem) must be created and specified in the
     # following entries (keyfile, certfile) below.
-    # For information on how to create your own 
-    # certificate please see this site: 
-    #     https://workaround.org/ispmail/jessie/create-certificate 
+    # For information on how to create your own
+    # certificate please see this site:
+    #     https://workaround.org/ispmail/jessie/create-certificate
     useselfsignedcert = True
 
-    # (Optional) These parameters are used if useselfsignedcert is False. They 
+    # (Optional) These parameters are used if useselfsignedcert is False. They
     # specify the path and name of the key file and certificate file.
     # example keyfile = /home/pi/genmon/cert.pem
     #         certfile = /home/pi/genmon/cert.pem
@@ -260,8 +263,8 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # and it sets the password of the simple authentication. usehttps must
     # be True to use this feature.
     # This option is only applicable to the web app.
-    http_pass = 
-    
+    http_pass =
+
     # (Optional) This parameter will allow a simple authentication to be used
     # and it sets the username of the simple authentication for a limited rights
     # user. usehttps, https_user and https_pass must used before the limited user
@@ -271,16 +274,16 @@ These options are used for configuration and enabling debugging. genmon.conf has
 
     # (Optional) This parameter will allow a simple authentication to be used
     # and it sets the password of the simple authentication for a limited rights
-    # user. usehttps, https_user and https_pass must used before the limited user 
+    # user. usehttps, https_user and https_pass must used before the limited user
     # functionality is enabled.
     # This option is only applicable to the web app.
     http_pass_ro =
 
-    # (Optional) This parameter will allow the HTTP port to be set by the web 
-    # interface. The default is 8000, but this setting will override that 
+    # (Optional) This parameter will allow the HTTP port to be set by the web
+    # interface. The default is 8000, but this setting will override that
     # value. This option is only applicable to the web app.
     http_port = 8000
-    
+
     # (optional) This parameter will override the default port for HTTPS, which is
     # 443. Uncomment and change this value to use a non-standard port for HTTPS
     #https_port = 443
@@ -298,15 +301,15 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # provide a full path and filename.
     # kwlog=
 
-    # The maximum size of the kwlog in megabytes. The default value is 15MB. Uncomment and
-    # modify this value to override the maximum log file size. An email notification will
-    # be sent when the log file is 80% of the maximum. All log entries will be removed
-    # once the log limit is reached.
+    # The maximum size of the kwlog in megabytes. The default value is 15MB.
+    # Uncomment and modify this value to override the maximum log file size. An
+    # email notification will be sent when the log file is 80% of the maximum.
+    # All log entries will be removed once the log limit is reached.
     # kwlogmax = 15
-    
+
     # This is a value to override the divisor used to calculate the current for
     # evolution Air Cooled units. This value is expressed in floating point.
-    # This parameter is optional.
+    # This parameter is optional. This value must be greater than zero.
     # currentdivider = 44.0
 
     # This is a value to add or subtract from the value used to calculate current
@@ -321,7 +324,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # disableplatformstats = True
 
     # If True, email commands that write to the controller will be disabled
-    # (settime, setexercise, setremote, etc.). The default is False 
+    # (settime, setexercise, setremote, etc.). The default is False
     readonlyemailcommands = False
 
     # If True, the software will make slight optimizations for slower CPUs.
@@ -333,7 +336,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # version 1.9.6 and are upgrading you must run this command:
     # "sudo pip install pyowm" from the console before the weather features will
     # be functional
-    
+
     # if true, weather functionality will be disabled
     disableweather = False
 
@@ -382,14 +385,14 @@ These options are used for configuration and enabling debugging. genmon.conf has
 
     #### END H-100 Specific Settings #######
 
-    # The following entries are written by genmon.py based on the generator 
-    # settings, serial number and a one time lookup on the internet of the 
-    # serial number. If you are not connected to the internet default 
-    # settings will be used based values read from the generator. Some 
+    # The following entries are written by genmon.py based on the generator
+    # settings, serial number and a one time lookup on the internet of the
+    # serial number. If you are not connected to the internet default
+    # settings will be used based values read from the generator. Some
     # of these settings are editable via the web interface.
     #    fueltype, model, nominalRPM, nominalKW, nominalFreq
 
-    # The following entries are written and maintained by genmon some of 
+    # The following entries are written and maintained by genmon some of
     # these are editable in via the web interface: version, autofeedback
 
 
