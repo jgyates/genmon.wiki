@@ -656,6 +656,8 @@ A [SIM card](https://en.wikipedia.org/wiki/Subscriber_identity_module) is also r
 
 ***If you are using the expansion card to send SMS messages, the Hat card will use the built in serial port of the pi, therefore you must use a USB serial port for the generator monitor software.***
 
+***NOTE***: To use the modem you must install the rpirtscts program located [here](https://github.com/mholling/rpirtscts). This program source files must be downloaded and built however the process is straightforward and is described on the rpirtscts project page.
+ 
 The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE. Changes in the utility power status will also be reported vis SMS.
 
 
