@@ -580,6 +580,39 @@ Note that this file may be edited to change to make other supplied programs star
 
      bash ./startgenmon.sh restart
 
+## genloader.py (optional)
+
+The genloader.py program is used to start and stop genmon and the supporting programs. genloader.py is typically called from the script file startgenmon.sh when the system boots. genloader.sh has the following command line arguments: 
+
+     -x - Exit all genmon programs 
+     -r - Restart. Stop and start all genmon programs 
+     -s - Start. Start all genmon programs 
+     -z - Force all genmon programs to exit immediately (use with caution)
+
+The genloader.py program uses a configuration file to determine which program to load. The conf file has the following syntax:
+
+    module - python module name with no path (assumed to be the same directory as genloader.py)
+    enable - True or false, True will load the module, false will ignore the module
+    hardstop - Use with caution, does not wait for the process to end gracefully before stopping
+    conffile - config file name with no path (assumed to be /etc)
+    args - command line arguments
+    priority - load priority, no value is loaded last. Valid range is 0 - 100
+    postloaddelay - Number of seconds to delay after loading before loading another module
+
+For example:
+
+   [genmon]
+   module = genmon.py
+   enable = True
+   hardstop = False
+   conffile = genmon.conf
+   args =
+   priority = 0
+   postloaddelay = 4
+
+Multiple sections are allowed so multiple programs can be loaded. Errors for genloader.py will be logged to /var/log/genloader.log
+
+
 ## genmonmaint.sh
 
 updategenmon.sh is a Linux bash script that is designed aid in the maintenance of genmon. This has the following functionality:
