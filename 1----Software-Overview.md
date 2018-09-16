@@ -580,6 +580,8 @@ Note that this file may be edited to change to make other supplied programs star
 
      bash ./startgenmon.sh restart
 
+***NOTE*** - The startgenmon.sh program was originally written to start and stop the programs directly, however the file is overwritten every time the software is updated. To resolve this issue the startgenmon.sh script now calls genloader.py (see below) to start and stop each program.
+
 ## genloader.py (optional)
 
 The genloader.py program is used to start and stop genmon and the supporting programs. genloader.py is typically called from the script file [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh) when the system boots. 
