@@ -582,12 +582,7 @@ Note that this file may be edited to change to make other supplied programs star
 
 ## genloader.py (optional)
 
-The genloader.py program is used to start and stop genmon and the supporting programs. genloader.py is typically called from the script file startgenmon.sh when the system boots. genloader.sh has the following command line arguments: 
-
-     -x - Exit all genmon programs 
-     -r - Restart. Stop and start all genmon programs 
-     -s - Start. Start all genmon programs 
-     -z - Force all genmon programs to exit immediately (use with caution)
+The genloader.py program is used to start and stop genmon and the supporting programs. genloader.py is typically called from the script file [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh) when the system boots. 
 
 The genloader.py program uses a configuration file to determine which program to load. The conf file has the following syntax:
 
@@ -612,6 +607,16 @@ For example:
 
 Multiple sections are allowed so multiple programs can be loaded. Errors for genloader.py will be logged to /var/log/genloader.log
 
+genloader.py has the following command line arguments: 
+
+     -x  Exit all genmon programs 
+     -r  Restart. Stop and start all genmon programs 
+     -s  Start. Start all genmon programs 
+     -z  Force all genmon programs to exit immediately (use with caution)
+
+For example, to restart all programs specified in conf file type:
+
+     python genloader.py -r
 
 ## genmonmaint.sh
 
