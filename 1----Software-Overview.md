@@ -50,7 +50,7 @@ Install via the following command:
 
 This can be installed via the following command:
 
-     sudo apt-get install python-serial
+     sudo pip install pyserial
 
 * [pytz](https://pypi.python.org/pypi/pytz) - Helper library for timezone parsing, which is used for determining Daylight Savings Time. 
 
