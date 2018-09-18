@@ -2,6 +2,8 @@ This project has been developed and tested with a Raspberry Pi 3 as the base pla
 
 In development and testing I used the Raspberry Pi3 with built in WiFi. Depending on your WiFi signal and your generator proximity to the access point your results may vary.
 
+You can build your own hardware, however some people has asked for pre-assembled units. These are [available on e-bay](https://www.ebay.com/itm/263943699203) from @liltux.
+
 Below is a list of hardware that I used. Since your generator may be different and your network will be different you will need to validate these for your setup.
 
 * Raspberry PI 3 and SD Card. A Class 10 SD card is recommended. Speeds below a class 10 will effect performance in file system reads and writes and you may experience timeouts on the web interface with a slower card.
