@@ -766,6 +766,26 @@ Modify the startgenmon.sh script to uncomment the following line to stop the app
 
     sudo pkill -f genpushover.py
 
+## genslack.py (Optional)
+
+The genslack.py module, provided by @naterenbarger, will send notifications via the [Slack](www.slack.com) Application Framework. 
+
+The application requires modules in the genmonlib directory. 
+
+Copy genslack.conf to /etc and configure as following:
+
+  * webhook_url - Slack Webhook URL, retrieve from Slack custom integration configuration. Format is https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX
+
+  * channel - channel name. Format is #channel-name
+  
+  * username - This is your slack user name
+
+  *icon_emoji - Emoji that appears as the icon of the user who sent the message i.e. ":red_circle"
+
+  *title_link =  Use this to make the title of the message a link i.e. link to the genmon web interface, http://URL.of.genmon:8000
+
+To launch on boot, modify the /etc/genloader.conf file to enable the program to be stared by genloader.py
+
 ## gensyslog.py (Optional)
 
 The gensyslog.py module will send generator notifications to the system log (syslog). The application requires modules in the genmonlib directory. 
