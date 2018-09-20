@@ -774,7 +774,7 @@ The application requires modules in the genmonlib directory.
 
 Copy genslack.conf to /etc and configure as following:
 
-  * webhook_url - Slack Webhook URL, retrieve from Slack custom integration configuration. Format is https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX
+  * webhook_url - Slack Webhook URL, retrieve from Slack custom integration configuration. 
 
   * channel - channel name. Format is #channel-name
   
@@ -782,7 +782,9 @@ Copy genslack.conf to /etc and configure as following:
 
   *icon_emoji - Emoji that appears as the icon of the user who sent the message i.e. ":red_circle"
 
-  *title_link =  Use this to make the title of the message a link i.e. link to the genmon web interface, http://URL.of.genmon:8000
+  *title_link =  Use this to make the title of the message a link i.e. link to the genmon web interface. 
+
+See /etc/genslack.conf for additional formatting details.
 
 To launch on boot, modify the /etc/genloader.conf file to enable the program to be stared by genloader.py
 
