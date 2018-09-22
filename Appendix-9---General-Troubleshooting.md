@@ -3,6 +3,9 @@
 
 If you have followed the directions on [this](https://github.com/jgyates/genmon/wiki/3.2--Setup-Your-Pi-and-Serial-Port) page and are experiencing problems, this document is a guide for troubleshooting general issues.
 
+### Known Issues
+As a first step in troubleshooting problems, please review the [list of known issues](https://github.com/jgyates/genmon/wiki/Appendix-4-Known-Issues).
+
 ### Serial Communications
 If you are having issues communicating with the generator controller, see [this page](https://github.com/jgyates/genmon/wiki/Appendix-6---Serial-Troubleshooting) for serial troubleshooting steps.
 
