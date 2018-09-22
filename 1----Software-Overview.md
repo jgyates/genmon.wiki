@@ -625,6 +625,7 @@ For example, to restart all programs specified in conf file type:
 updategenmon.sh is a Linux bash script that is designed aid in the maintenance of genmon. This has the following functionality:
  * update - Update the software to the latest version at GitHub
  * install - Install the required libraries needed to run genmon
+ * updatelibs - Update installed libraries to the latest version
 
 The first time you use this script you must change the permissions of the file to make it executable with the following command:
 
