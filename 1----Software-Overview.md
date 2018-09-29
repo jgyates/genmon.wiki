@@ -558,6 +558,18 @@ To test a USB based serial port type:
 
 The program will output success or failure depending on the results of the serial test.
 
+## /OtherApps/sockettest.py (optional)
+
+The program sockettest.py is an simple loopback test for serial over TCP/IP using TCP sockets. The application transmits test data out to the TCP socket on the serial server and attempts to read the same data back from the socket server (loopback test). This test can be used to test the serial server and cable. The application takes two command line arguments of the serial server IP address and server socket port.
+
+    python sockettest.py -a SERAIL_SERVER_IP -p SERIAL_SERVER_PORT
+
+Replace SERAIL_SERVER_IP with and actual IP address and SERIAL_SERVER_PORT with the port number, for example:
+
+    python sockettest.py -a 192.168.1.20 -p 8899
+
+The program will output success or failure depending on the results of the serial test.
+
 ## startgenmon.sh
 
 startgenmon.sh is a Linux script that is designed to be called at system boot from a crontab job. This script can also be called to manually start or stop genmon and genserv. The first time you use this script you must change the permissions of the file to make it executable with the following command:
