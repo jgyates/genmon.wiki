@@ -122,6 +122,19 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # /dev/ttyAMA0 for onboard Raspberry Pi Serial ports (required)
     port = /dev/serial0
 
+    # Set to true to enable Serial over TCP. A hardware serial to TCP converter is
+    # required and must be setup for 9600,N,8,1. The software will only make
+    # a TCP socket connection, it will not setup the port. The software expects
+    # the TCP connection to be a passthrough (i.e. not process modbus protocol).
+    # The project software will process the modbus protocol.
+    use_serial_tcp = False
+
+    # if use_serial_tcp is enabled, this parameter sets the IP address used.
+    serial_tcp_address =
+
+    # if use_serial_tcp is enabled, this parameter sets the IP port used.
+    serial_tcp_port =
+
     # the name of the folder in the mailbox for searching for incoming email
     # commands (required)
     incoming_mail_folder = Generator
