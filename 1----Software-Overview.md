@@ -191,7 +191,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # present in replacement controllers. This option allows you to override a
     # missing serial number. This is a numeric value that must be ten digits.
     # Pad leading zeros if you serial number is less than 10 digits.
-    #serailnumberifmissing =
+    #serialnumberifmissing =
 
     # (optional). Nexus controllers do not have the ability to set the run hours.
     # If your controller has been replaced you can use this parameter to add hours
@@ -562,9 +562,9 @@ The program will output success or failure depending on the results of the seria
 
 The program sockettest.py is an simple loopback test for serial over TCP/IP using TCP sockets. The application transmits test data out to the TCP socket on the serial server and attempts to read the same data back from the socket server (loopback test). This test can be used to test the serial server and cable. The application takes two command line arguments of the serial server IP address and server socket port.
 
-    python sockettest.py -a SERAIL_SERVER_IP -p SERIAL_SERVER_PORT
+    python sockettest.py -a SERIAL_SERVER_IP -p SERIAL_SERVER_PORT
 
-Replace SERAIL_SERVER_IP with and actual IP address and SERIAL_SERVER_PORT with the port number, for example:
+Replace SERIAL_SERVER_IP with and actual IP address and SERIAL_SERVER_PORT with the port number, for example:
 
     python sockettest.py -a 192.168.1.20 -p 8899
 
