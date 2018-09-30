@@ -1,7 +1,9 @@
 ## Serial communications over TCP/IP
 
-If you are using the Serial over TCP/IP feature you must have a device that is connected to the serial port that will transfer TCP/IP socket data to and from the serial port. Many companies make these devices. The deice use in testing is the [USR-W610](https://www.usriot.com/products/serial-to-wifi-converter.html). This device is inexpensive and does work however the documentation and web based setup is a bit lacking due to the language translation to English from Chinese.
+If you want to use the Serial over TCP/IP feature you must have a device that is connected to the serial port that will transfer TCP/IP socket data to and from the serial port. Many companies make these devices. The deice use in testing is the [USR-W610](https://www.usriot.com/products/serial-to-wifi-converter.html). This device is inexpensive and does work however the documentation and web based setup is a bit lacking due to the language translation to English from Chinese.
 
+The entries required for enabling serial over IP are in the [/etc/genmon.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-genmonpy) file. These entries can be updated in the file or via the web interface.
+ 
 The following are the requirements for a Serial to IP device needed to be used by the software.
 
 * The device must support TCP sockets (most support both TCP and UDP)
