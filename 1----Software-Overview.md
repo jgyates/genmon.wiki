@@ -111,7 +111,7 @@ The configuration file genmon.conf is used to set options for the genmon.py prog
 
 [Nexus Controller Front Panel](https://github.com/jgyates/genmon/blob/master/Diagrams/Nexus_Controller.jpg)
 
-***These options documented here, however most settings can be modified via the web interface. The web interface is the recommended method to update the configuration file.***
+***These options documented here and the file /etc/genmon.conf can be edited directly, however most settings can be modified via the web interface. The web interface is the recommended method to update the configuration file.***
 
 These options are used for configuration and enabling debugging. genmon.conf has the following options:
 
