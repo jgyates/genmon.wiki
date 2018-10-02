@@ -904,7 +904,7 @@ included with the project.
 
 The program serialconfig.py will check or set the needed serial port setting for a Raspberry Pi. To check your settings type:
 
-     sudo python seriaconfig.py -c
+     sudo python serialconfig.py -c
 
 Usage: 
 python serialconfig.py [-r -e -c]
