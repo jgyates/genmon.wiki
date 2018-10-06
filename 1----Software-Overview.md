@@ -573,6 +573,8 @@ To test a USB based serial port type:
 
 The program will output success or failure depending on the results of the serial test.
 
+***NOTE*** - The serialtest.py program uses the serial port and so does the monitor software. To use the serialtest.py program you must stop the monitor software (bash ./startgenmon.sh stop).
+
 ## /OtherApps/sockettest.py (optional)
 
 The program sockettest.py is an simple loopback test for serial over TCP/IP using TCP sockets. The application transmits test data out to the TCP socket on the serial server and attempts to read the same data back from the socket server (loopback test). This test can be used to test the serial server and cable. The application takes two command line arguments of the serial server IP address and server socket port.
