@@ -883,7 +883,7 @@ The genmqtt.py program requires the paho-mqtt python library. To install this li
     sudo pip install paho-mqtt
 
 
-## kwlog2csv.py (Optional)
+## /OtherApps/kwlog2csv.py (Optional)
 
 This python program will extract the power log (if current output is supported by
 your controller) and store it as a CSV (comma separated value) format file. CSV 
