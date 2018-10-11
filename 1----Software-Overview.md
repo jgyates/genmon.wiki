@@ -86,11 +86,11 @@ In addition the the external dependencies there are additional python modules an
 * ./genmonlib/mycommon.py - This module provides common functions for all modules
 * ./genmonlib/mymodbus.py - Provides modbus protocol support
 * ./genmonlib/myserial.py - Provides serial communications support
-* ALARMS.txt - This text file contains generator error codes with descriptions and potential solutions. It is used by the program to supply additional details when error conditions are detected by the generator monitor. This file must be located in the same directory as genmon.py
+* ./data/ALARMS.txt - This text file contains generator error codes with descriptions and potential solutions. It is used by the program to supply additional details when error conditions are detected by the generator monitor. 
 
 Due to the location of log files and conf files, root privileges are needed to execute the program. Other than these files, there are no requirements of root privileges.
 
-Installation of genmon.py is simple. The program is designed to run in the directory structure that exist in the github repository. All config files (*.conf) go in /etc. Edit the *.conf files so they are specific to your installation (email user name and password, etc). You can launch the program as a background application if needed, i.e. "python genmon.py &". Also I use crontab to load the application as a background process on boot by launching a bash script via crontab. The script loads the app via the "python genmon.py &" command.
+Installation of genmon.py is simple. The program is designed to run in the directory structure that exist in the github repository. All config files (./conf/*.conf) go in /etc. Edit the *.conf files so they are specific to your installation (email user name and password, etc). You can launch the program as a background application if needed, i.e. "python genmon.py &". Also I use crontab to load the application as a background process on boot by launching a bash script via crontab. The script loads the app via the "python genmon.py &" command.
 
 To run genmon.py as a foreground application:
    
