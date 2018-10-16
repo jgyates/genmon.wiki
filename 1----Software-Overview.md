@@ -862,7 +862,7 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     # effectively turns off flushing of unchanged values
     #flush_interval = 60
 
-    # Optional. This value will be added to the begining of the MQTT path. The
+    # Optional. This value will be added to the beginning of the MQTT path. The
     # default path used is 'generator/' however you could add set root_topic=Home
     # to make the path be Home/generator.
     # root_topic =
