@@ -135,12 +135,12 @@ These options are used for configuration and enabling debugging. genmon.conf has
     serial_tcp_address =
 
     # if use_serial_tcp is enabled, this parameter sets the IP port used.
-    serial_tcp_port =
+    serial_tcp_port = 8899
 
     # If this option is set to true, weekly exercise time and remote start / stop
     # commands will be handled by the transfer switch and not the generator
     # controller. As a result these options will not be supported by the software.
-    smart_transfer_switch = False 
+    smart_transfer_switch = False
 
     # the name of the folder in the mailbox for searching for incoming email
     # commands (required)
@@ -157,6 +157,10 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # the Modbus slave address. This *should* not need to be changed from 9d
     # (required)
     address = 9d
+
+    # Optional. This floating point value represents the additional seconds to add
+    # to the modbus timeout value
+    additional_modbus_timeout = 0.0
 
     # location of log files (required)
     loglocation = /var/log/
@@ -210,8 +214,9 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # (optional). If you controller has been replaced the serial number is not
     # present in replacement controllers. This option allows you to override a
     # missing serial number. This is a numeric value that must be ten digits.
-    # Pad leading zeros if you serial number is less than 10 digits.
-    #serialnumberifmissing =
+    # Pad leading zeros if you serial number is less than 10 digits. This
+    # value must be ten numeric digits (Evolution, Nexus only)
+    serialnumberifmissing =
 
     # (optional). Nexus controllers do not have the ability to set the run hours.
     # If your controller has been replaced you can use this parameter to add hours
@@ -220,7 +225,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # used it will only modify the run hours displayed in the web interface.
     # modifying this value will not affect the controllers internal maintenance
     # counters. This value must be a numeric value.
-    #additionalrunhours =
+    additionalrunhours = 0.0
 
     # (optional). This parameter will specify the full path of a file that will log
     # power outages. An outage is defined by the utility voltage dropping below the
@@ -306,7 +311,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
 
     # (optional) This parameter will override the default port for HTTPS, which is
     # 443. Uncomment and change this value to use a non-standard port for HTTPS
-    #https_port = 443
+    https_port = 443
 
     # (Optional) This parameter will allow the favicon on the http website to be
     # set. Default is favicon.ico included with the project.
@@ -321,27 +326,30 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # provide a full path and filename.
     # kwlog=
 
+    # Enable to disable the power meter / current readings
+    disablepowerlog = False
+
     # The maximum size of the kwlog in megabytes. The default value is 15MB.
     # Uncomment and modify this value to override the maximum log file size. An
     # email notification will be sent when the log file is 80% of the maximum.
     # All log entries will be removed once the log limit is reached.
-    # kwlogmax = 15
+    kwlogmax = 15
 
     # This is a value to override the divisor used to calculate the current for
     # evolution Air Cooled units. This value is expressed in floating point.
     # This parameter is optional. This value must be greater than zero.
-    # currentdivider = 44.0
+    currentdivider =
 
     # This is a value to add or subtract from the value used to calculate current
     # evolution Air Cooled units. This value is expressed in floating point.
     # This value can be positive or negative. This parameter is typically only
     # needed if your generator was not calibrated during the install of your
     # generator.
-    # currentoffset = -123.0
+    currentoffset =
 
-    # Uncomment this line to prevent the software from reporting platform
+    # Set this to True prevent the software from reporting platform
     # specific data such as CPU temp.
-    # disableplatformstats = True
+    disableplatformstats = False
 
     # If True, email commands that write to the controller will be disabled
     # (settime, setexercise, setremote, etc.). The default is False
@@ -358,7 +366,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # be functional
 
     # if true, weather functionality will be disabled
-    disableweather = False
+    disableweather = True
 
     # to enable weather reporting in the UI you must have a weather API key from
     # www.openweathermap.org and weatherlocation must be filled in. An API key
@@ -410,7 +418,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # serial number. If you are not connected to the internet default
     # settings will be used based values read from the generator. Some
     # of these settings are editable via the web interface.
-    #    fueltype, model, nominalRPM, nominalKW, nominalFreq
+    #    fueltype, model, nominalrpm, nominalkw, nominalFreq
 
     # The following entries are written and maintained by genmon some of
     # these are editable in via the web interface: version, autofeedback
