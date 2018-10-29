@@ -1,0 +1,19 @@
+
+## Generac H-100 and G-Panel Controller Support
+
+The default configuration of the software supports the Evolution and Nexus controllers. To enable support for the H-100 or G-Panel Controller modify your /etc/genmon.conf file in the following way. Note that you can modify these parameters on the advanced page (click the icon in the upper right corner of the web interface twice for the advanced page).
+
+***Change the Modbus address used*** - The modbus address used by the software can be changed in the /etc/genmon.conf file or on the advanced page. The default value is the address used by the Evolution and Nexus controllers so this parameter will need to be changed. The H-100 has a configurable modbus slave address, the default is 100 decimal ( 64 hex). Change the following entry in the configuration file:
+
+    address = 64
+
+***Enable the H-100 support*** - To enable the support for the H-100 controller, modify the following entry to your /etc/genmon.conf file or change this value from the advanced page in the web interface.
+
+    controllertype = h_100
+
+***The software supports both H-Panel and G-Panel generators. Use the "controllertype = h_100" setting for both types of generators.*** The software will detect the attached controller once "h_100" is selected.
+
+***Serial configuration*** - The software expects to communicate with the controller as the Modbus master, the controller is the slave. The software communicates at 9600 baud, no parity, 8 data bits and 1 stop bis. Typical use would utilize the RS-232 connection on the front of the controller.
+
+ ***Other Parameters*** - All other H-100 specific parameters are set from the web interface Settings page.
+   
