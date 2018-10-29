@@ -347,6 +347,11 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # generator.
     currentoffset =
 
+    # This value will enable the current readings absolute value applied to the
+    # value read from the Current Transformer. If you hav a negative CT reading,
+    # thy this first
+    currentabs =
+
     # Set this to True prevent the software from reporting platform
     # specific data such as CPU temp.
     disableplatformstats = False
