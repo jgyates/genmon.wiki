@@ -227,6 +227,11 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # counters. This value must be a numeric value.
     additionalrunhours = 0.0
 
+    # (optional) - Use fuel level sensor for fuel gauge. This option if for
+    # Evolution Liquid Cooled Diesel Units only. If enabled this option will use
+    # the fuel level sensor for the web interface fuel gauge.
+    usesensorforfuelgauge = True
+
     # (optional). This parameter will specify the full path of a file that will log
     # power outages. An outage is defined by the utility voltage dropping below the
     # generator's programmed threshold voltage. Typically the generator has a hold
