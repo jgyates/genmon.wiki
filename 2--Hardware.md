@@ -2,7 +2,7 @@ This project has been developed and tested with a Raspberry Pi 3 as the base pla
 
 In development and testing I used the Raspberry Pi3 with built in WiFi. Depending on your WiFi signal and your generator proximity to the access point your results may vary.
 
-You can build your own hardware, however some people has asked for pre-assembled units. These are [available on e-bay](https://www.ebay.com/itm/263943699203) from @liltux.
+You can build your own hardware, however some people has asked for pre-assembled units. These are [available on e-bay](https://github.com/jgyates/genmon/wiki#pre-assembled-hardware).
 
 Below is a list of hardware that I used. Since your generator may be different and your network will be different you will need to validate these for your setup.
 
