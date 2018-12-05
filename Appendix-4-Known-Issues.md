@@ -18,4 +18,6 @@
 
 7) The outage log is supported for Evolution and Nexus controllers. This is implemented by monitoring the utility voltage in the software. The software will look for the outage start and stop times and once the outage is complete the outage log will be updated. If the software or hardware is restarted during an outage the start time of the outage will be lost since the outlog is only updated after the outage is over. 
 
+8) The web interface has been tested on most popular browsers, however not all features are known to work on Internet Explorer 11. Chrome, Firefox, Edge and Safari are know to work well with the web interface.
+
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.
