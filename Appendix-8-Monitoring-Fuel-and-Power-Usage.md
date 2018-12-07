@@ -14,4 +14,4 @@ Fuel consumption is not supported if Natural Gas is selected as the fuel type.
 
 On the advanced settings page (click the icon in the upper left twice for advanced settings) you can set the "Subtract Fuel" parameter to subtract from the fuel level reported in the tank to allow for estimating fuel levels on tank was that was not full when the software was initially setup.
  
-***NOTE*** Evolution Liquid Cooled Units have a fuel sensor that can be used for the Fuel Gauge. To enable this see the settings page.
+***NOTE*** Evolution Liquid Cooled Diesel Units have a fuel sensor that can be used for the Fuel Gauge. To enable this see the settings page.
