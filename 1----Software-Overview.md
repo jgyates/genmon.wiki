@@ -887,7 +887,7 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     # values. This applies to items in on the Status page only.
     numeric_json = False
 
-     # Optional. By default the program will attempt to export all text data that 
+    # Optional. By default the program will attempt to export all text data that 
     # is exported by genmon (see the web interface for details). The blacklist
     # entry is a way to skip some values that are updated frequently that may not
     # be useful in your MQTT based system. For example the modbus packet count
@@ -897,7 +897,7 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     blacklist = Monitor,Run Time,Monitor Time,Generator Time,External Data
 
     # Optional. Full path to Certificate Authority file. Leave empty to not 
-    # use SSL/TLS
+    # use SSL/TLS. If used port will be forced to 8883.
     cert_authority_path =
 
     # Optional. TLS version. Specify the TLS version used. Default is 1. 
