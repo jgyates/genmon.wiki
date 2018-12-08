@@ -896,6 +896,13 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     # Multiple entries are separated by commas.
     blacklist = Log,System Uptime,Packet Count,Run Time,Monitor Time,Generator Time,External Data
 
+    # (Optional) Full path to Certificate Authority file. Leave empty to not use SSL/TLS
+    cert_authority_path =
+
+    # (Optional) TLS version. Specify the TLS version used. Default is 1. This is ignored
+    # a CA cert file is used. 
+    tls_version = 1
+
 The program takes no command line parameters. Modify the /etc/genloader.conf file to start and start the app.
 
 The genmqtt.py program requires the paho-mqtt python library. To install this library run the following command:
