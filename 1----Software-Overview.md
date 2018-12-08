@@ -901,8 +901,8 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     cert_authority_path =
 
     # Optional. TLS version. Specify the TLS version used. Default is 1. 
-    # This is ignored a CA cert file is used.
-    tls_version = 1
+    # Must be 1.0, 1.1, or 1.2. This is ignored a CA cert file is used.
+    tls_version = 1.0
 
 The program takes no command line parameters. Modify the /etc/genloader.conf file to start and start the app.
 
