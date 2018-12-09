@@ -904,6 +904,12 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     # Must be 1.0, 1.1, or 1.2. This is ignored a CA cert file is used.
     tls_version = 1.0
 
+    # Optional. Defines the certificate requirements that the client imposes
+    # on the broker. Used if Certificate Authority file is used. None,Optional, 
+    # and Required are the valid options
+    cert_reqs = None
+
+
 The program takes no command line parameters. Modify the /etc/genloader.conf file to start and start the app.
 
 The genmqtt.py program requires the paho-mqtt python library. To install this library run the following command:
