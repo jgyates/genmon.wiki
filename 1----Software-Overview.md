@@ -906,7 +906,7 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
 
     # Optional. Defines the certificate requirements that the client imposes
     # on the broker. Used if Certificate Authority file is used. None,Optional, 
-    # and Required are the valid options
+    # and Required are the valid options. Required is the default.
     cert_reqs = None
 
 
