@@ -11,7 +11,8 @@
 
  * For the Evolution Air Cooled controllers, the software calculates current with this formula: Current Output = (Modbus Register Values + currentoffset) / currentdivider . The default value of curretoffset is zero. The default value of currentdivider is model specific. You can override both in the genmon.conf file. The software will take the absolute value of the results to compensate for this. The modbus register is the combined value of register 003a and 003b. It has been reported that not all Evolution Air Cooled units have Current Transformers, however it is my understanding that most models do have them installed.
 
- * For Evolution Liquid Cooled controllers, the software will modifies the calculation slightly. Current Output = (Modbus Register Values / currentdivider) + currentoffset). The default values of current divider is 0.44 and the default value of current offset is -323.16. These values may need to be changed depending on your generator. The default values were calculated using a 48kW generator. The modbus register is 0058.
+ * For Evolution Liquid Cooled controllers, the software will modifies the calculation slightly. Current Output = (Modbus Register Values / currentdivider) + currentoffset). The default values of current divider is 0.425
+ and the default value of current offset is -323.31. These values may need to be changed depending on your generator. The default values were calculated using a 48kW generator. The modbus register is 0058.
 
 
 6) ***Some 2008 and Earlier Residential Models***- Some models from around 2008 have a controller that looks a lot like a Nexus controller, except they do not have the word "Nexus" on the front. Testing has shown that these controllers do not respond over the serial link as a controller with "Nexus" printed on the front panel and we have not been able to get these early model controllers to respond to the software. 
