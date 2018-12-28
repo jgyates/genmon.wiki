@@ -542,6 +542,15 @@ To execute gengpioin.py type:
 
     python gengpioin.py <IP Address of your Pi running genmon.py or omit for localhost>
 
+The program uses an option configuration file. If the file /etc/gengpioin.conf is present it will use the following to set options:
+
+    [gengpioin]
+    # Trigger GPIO on rising or falling edge. Valid values are : rising, falling, both
+    trigger=falling
+
+    # Pull up/down resistor config for inputs : valid values are : up, down, off
+    resistorpull=up
+
 [Example GPIO input circuit](http://elinux.org/RPi_GPIO_Interface_Circuits). Note: external pull up resistor is not needed as it is handled by the chipset.
 
 ## genlog.py (optional)
