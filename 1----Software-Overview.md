@@ -551,6 +551,18 @@ The program uses an option configuration file. If the file /etc/gengpioin.conf i
     # Pull up/down resistor config for inputs : valid values are : up, down, off
     resistorpull=up
 
+    # Use library callbacks if false, use event based thread if true
+    uselibcallbacks=False
+
+    # software debounce, integer value for length of software debounce in
+    #  milliseconds
+    bounce = 200
+
+    # Optional . Set to True to use GPIO lib callbacks. Set to False to use 
+    # gengpioin.py callbacks.
+    uselibcallbacks=True
+
+
 [Example GPIO input circuit](http://elinux.org/RPi_GPIO_Interface_Circuits). Note: external pull up resistor is not needed as it is handled by the chipset.
 
 ## genlog.py (optional)
