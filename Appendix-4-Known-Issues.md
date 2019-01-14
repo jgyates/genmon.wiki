@@ -21,6 +21,6 @@
 
 8) The web interface has been tested on most popular browsers, however not all features are known to work on Internet Explorer 11. Chrome, Firefox, Edge and Safari are know to work well with the web interface.
 
-9) Evolution models have a "Reset Alarm" button on the Maintenance Page of the web interface. This has been tested on Evolution Liquid Cooled units and very limited testing on Evolution Air Cooled units. The limited results for the Air Cooled units has been mixed so I don't have enough information to know if this feature is fully supported on Evolution Air Cooled units. It may be limited to resetting warnings or resetting errors that are not persistent. Any feedback on the usage is appreciated.
+9) Evolution models have a "Reset Alarm" button on the Maintenance Page of the web interface. This has been tested on Evolution Liquid Cooled units and very limited testing on Evolution Air Cooled units. The limited results for the Air Cooled units have been mixed so I don't have enough information to know if this feature is (fully?) supported on Evolution Air Cooled units. It may be limited to resetting warnings or resetting errors that are not persistent. Any feedback on the usage is appreciated.
 
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.
