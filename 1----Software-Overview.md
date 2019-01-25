@@ -487,6 +487,11 @@ The following is a description of the options contained in mymail.conf, which is
     # use SSL encryption to send emails
     ssl_enabled = false
 
+    # do not use TLS encryption if true, the default value is false (use TLS). 
+    # This is parameter ignored if ssl_enable is true. Enabling this and disabling
+    # SSL encryption will result in no SMTP encryption.
+    tls_disable = false
+
     # use BCC instead of To for sending mail
     usebcc = False 
 
