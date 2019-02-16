@@ -67,7 +67,7 @@ This project is free to use under the posted license agreement. It was written a
 ## Pre-Assembled Hardware
 This project is open source and ideal for those who like to tinker, however pre-assembled hardware and cables are available for anyone interested on via ebay.com from this source:
 
-* [Pre-Assembled Pi and Cable](https://www.ebay.com/itm/Generac-Generator-Monitor-Device-Powered-by-GenMon-github-by-jgyates/263944254074?hash=item3d744db27a:g:xvAAAOSw8H1boD0R:rk:1:pf:0)
+* [Pre-Assembled Pi and Cable](https://www.ebay.com/itm/264200240940)
 
 ## Testing
 This software was written by one person with full time access to one generator. The primary model used for testing and development is a liquid cooled model with an evolution controller. The software was written with every intention of working on liquid and air-cooled models with the Evolution or Nexus controller however the author has not tested all scenarios. Testing has been performed with both Evolution and Nexus Controllers (air cooled and liquid cooled) with help of the community, however not all firmware versions and models have been tested.
