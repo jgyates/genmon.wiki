@@ -473,6 +473,9 @@ The following is a description of the options contained in mymail.conf, which is
     # the email from which the emails are sent (sender email address)
     sender_account = mysender@gmail.com
     
+    # optional, name of the sender, i.e. Genmon or John Doe
+    sender_name = Genmon
+
     # the SMTP mail server used for sending email, leave empty to disable SMTP, i.e. "smtp_server ="
     smtp_server = smtp.gmail.com
     
