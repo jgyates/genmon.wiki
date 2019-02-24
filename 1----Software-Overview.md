@@ -526,6 +526,8 @@ The program gengpio.py is a console python application that will communicate wit
 * Generator EXERCISING GPIO 8 (pin 24)
 * Generator RUNNING GPIO 7 (pin 26) (Running in Manual or Auto)
 * Generator OFF GPIO 9 (pin 21)   (Off with Switch Off or Manual) 
+* Genmon Health GPIO 2 (pin3) (Off when system OK)
+* Internet Connection GPIO 3 (pin 5) (Off when internet connection OK)
 
 The following GPIO will be activated on Evolution Controllers:
 
