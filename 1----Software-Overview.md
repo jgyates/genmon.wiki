@@ -844,7 +844,7 @@ Copy genpushover.conf to /etc and configure as following:
 
   * pushsound - This is the custom sound field. I want my genmon to sound different than other alerts, so I don't choose the default. There is a link to the list of options in the .conf file.
 
-Modify the /etc/genloader.conf file to start and start the app.
+Modify the /etc/genloader.conf file to start and stop the app.
 
 ## genslack.py (Optional)
 
@@ -872,7 +872,7 @@ To launch on boot, modify the /etc/genloader.conf file to enable the program to 
 
 The gensyslog.py module will send generator notifications to the system log (syslog). The application requires modules in the genmonlib directory. 
 
-Modify the /etc/genloader.conf file to start and start the app.
+Modify the /etc/genloader.conf file to start and stop the app.
 
 ## genmqtt.py (optional)
 
@@ -946,7 +946,7 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     cert_reqs = None
 
 
-The program takes no command line parameters. Modify the /etc/genloader.conf file to start and start the app.
+The program takes no command line parameters. Modify the /etc/genloader.conf file to start and stop the app.
 
 The genmqtt.py program requires the paho-mqtt python library. To install this library run the following command:
 
