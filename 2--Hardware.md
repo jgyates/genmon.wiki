@@ -6,7 +6,7 @@ You can build your own hardware, however some people has asked for pre-assembled
 
 Below is a list of hardware that I used. Since your generator may be different and your network will be different you will need to validate these for your setup.
 
-* Raspberry PI 3 and SD Card. A Class 10 SD card is recommended. Speeds below a class 10 will effect performance in file system reads and writes and you may experience timeouts on the web interface with a slower card.
+* Raspberry PI 3 and SD Card. A Class 10 SD card is recommended. Speeds below a class 10 will affect performance in file system reads and writes and you may experience timeouts on the web interface with a slower card.
 * Powering your Pi
     * Option 1: [Generator Battery to USB Power Supply](https://smile.amazon.com/gp/product/B01DYE54LI/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1) - Power supply for the Raspberry Pi is attached to battery on the generator. 
     * Option 2 - If you use Ethernet instead of Wifi you can power your pi via PoE with [this](https://www.amazon.com/gp/product/B01MDLUSE7/) adapter, assuming you have a PoE injector or PoE Switch.
