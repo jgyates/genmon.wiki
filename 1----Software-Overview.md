@@ -1003,6 +1003,9 @@ genexercise.py is a python program that allow generators with Evolution Controll
     # The default value is Monthly
     exercise_frequency = Monthly
 
+    # Set to true to use the generator time, otherwise use the system time
+    use_gen_time = False
+
 The program takes no command line parameters. Modify the /etc/genloader.conf file to start and stop the app.
 
 The genexercise program will not replace the existing exercise functionality built into the controller, but it will add an additional exercise cycle. The additional exercise cycle can also exercise the transfer swithc, have a warm up period and more variation in the exercise duration.
