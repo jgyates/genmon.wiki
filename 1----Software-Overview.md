@@ -1008,7 +1008,7 @@ genexercise.py is a python program that allow generators with Evolution Controll
 
 The program takes no command line parameters. Modify the /etc/genloader.conf file to start and stop the app.
 
-The genexercise program will not replace the existing exercise functionality built into the controller, but it will add an additional exercise cycle. The additional exercise cycle can also exercise the transfer swithc, have a warm up period and more variation in the exercise duration.
+The genexercise program will not replace the existing exercise functionality built into the controller, but it will add an additional exercise cycle. The additional exercise cycle can also exercise the transfer switch, have a warm up period and more variation in the exercise duration.
 
 **NOTE**: The exercise functions provided by genexercise.py are implemented via modbus calls hosted on the raspberry pi. If you pi is shutdown properly with the "shutdown" command the exercise cycle will stop. If you pi unexpectedly loses power (i.e. unplugged) you will need to manually stop the exercise cycle if it is currently running.
 
