@@ -425,6 +425,10 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # Set to either 12 or 24 depending if your generator has 1 or 2 batteries
     nominalbattery = 24
 
+    # Set to true if you use a HTS/MTS/STS transfer  switch to enable readiing
+    # additional data from the switch 
+    hts_transfer_switch = False
+
     #### END H-100 Specific Settings #######
 
     # The following entries are written by genmon.py based on the generator
