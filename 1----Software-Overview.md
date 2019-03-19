@@ -331,6 +331,10 @@ These options are used for configuration and enabling debugging. genmon.conf has
     #            favicon=http://www.google.com/favicon.ico
     favicon =
 
+    # A user defined URL link to include in status emails sent from the 
+    # software when the generator status changes
+    user_url = 
+
     # Optional. kwlog. If kW Output is supported for your controller, a log of the
     # power is kept by genmon. The default file is named kwlog.txt and resides
     # in the same directory as genmon.py. To disable the log uncomment this entry
