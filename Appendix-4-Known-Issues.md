@@ -15,7 +15,7 @@
  and the default value of current offset is -323.31. These values may need to be changed depending on your generator. The default values were calculated using a 48kW generator. The modbus register is 0058.
 
 
-6) ***Some 2008 and Earlier Residential Models***- Some models from around 2008 have a controller that looks a lot like a Nexus controller, except they do not have the word "Nexus" on the front. Testing has shown that these controllers do not respond over the serial link as a controller with "Nexus" printed on the front panel and we have not been able to get these early model controllers to respond to the software. 
+6) ***Some 2008 and Earlier Residential Models***- Some models from around 2008 have a controller that looks a lot like a Nexus controller, except they do not have the word "Nexus" on the front. [This picture](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/2008-PreNexusController.jpg) shows the controller. Testing has shown that these controllers respond over the serial link in a non-modbus compatible way. To support these controllers you must set "Modbus slave transmit address" on the advanced setting page in the web interface (or response_address in /etc/genmon.conf).
 
 7) The outage log is supported for Evolution and Nexus controllers. This is implemented by monitoring the utility voltage in the software. The software will look for the outage start and stop times and once the outage is complete the outage log will be updated. If the software or hardware is restarted during an outage the start time of the outage will be lost since the outlog is only updated after the outage is over. 
 
