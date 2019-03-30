@@ -28,7 +28,7 @@ The software supports the following features:
             - Generator Controller Time
             - Line State
                 - Utility Voltage Level
-                - Transfer Switch State (Evolution liquid cooled models only)
+                - Transfer Switch State (Evolution liquid cooled model and Industrial Gens with HTS/MTS/STS Transfer Switches models only)
         * Outage Information
             - Time since last outage
             - Current Utility Voltage
