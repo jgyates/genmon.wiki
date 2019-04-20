@@ -1020,6 +1020,21 @@ The genexercise program will not replace the existing exercise functionality bui
 
 **NOTE**: The exercise functions provided by genexercise.py are implemented via modbus calls hosted on the raspberry pi. If you pi is shutdown properly with the "shutdown" command the exercise cycle will stop. If you pi unexpectedly loses power (i.e. unplugged) you will need to manually stop the exercise cycle if it is currently running.
 
+## genemail2sms.py (optional)
+
+genemail2sms.py is a python program that will send short messages when the generator status changes. This can be used to send SMS via a carrier supplied email to SMS gateway. The program is configured by copying the file genemail2sms.conf into the /etc/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genemail2sms.conf file has the following parameters.
+
+    [genemail2sms]
+    # email to SMS email recipient. Must be a valid email address
+    # see this page for your mobile carrier address formats:
+    # https://support.teamunify.com/en/articles/227
+    # For example :
+    #      (555) 555-5555 mobile number would send to 555555555@txt.att.net
+
+    destination =
+
+The program takes no command line parameters. Modify the /etc/genloader.conf file to start and stop the app.
+
 ## /OtherApps/kwlog2csv.py (Optional)
 
 This python program will extract the power log (if current output is supported by
