@@ -1022,7 +1022,7 @@ The genexercise program will not replace the existing exercise functionality bui
 
 ## genemail2sms.py (optional)
 
-genemail2sms.py is a python program that will send short messages when the generator status changes. This can be used to send SMS via a carrier supplied email to SMS gateway. Another use of the program is to send generator status via email but with less details than the built in notifications. ***Note that this program uses the existing mail settings in /etc/mymail.conf for sending the email***. The program is configured by copying the file genemail2sms.conf into the /etc/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genemail2sms.conf file has the following parameters.
+genemail2sms.py is a python program that will send short messages when the generator status changes. This can be used to send SMS via a carrier supplied email to SMS gateway. Another use of the program is to send generator status via email but with less details than the built in notifications. ***Note that this program uses the existing mail settings in /etc/mymail.conf for sending the email***. Outbound email must be setup via the Settings page in the web interface or by directly editing the /etc/mymail.conf file. The program is configured by copying the file genemail2sms.conf into the /etc/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genemail2sms.conf file has the following parameters.
 
     [genemail2sms]
     # email to SMS email recipient. Must be a valid email address
