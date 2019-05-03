@@ -23,4 +23,6 @@
 
 9) Evolution models have a "Reset Alarm" button on the Maintenance Page of the web interface. This has been tested on Evolution Liquid Cooled units and very limited testing on Evolution Air Cooled units. The limited results for the Air Cooled units have been mixed so I don't have enough information to know if this feature is (fully?) supported on Evolution Air Cooled units. It may be limited to resetting warnings or resetting errors that are not persistent. Any feedback on the usage is appreciated.
 
+10) The [Palemoon Browser](https://www.palemoon.org/) does not work as expected with the update software feature.
+
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.
