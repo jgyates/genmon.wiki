@@ -14,11 +14,11 @@ Once setup the genmon.py program will send an email when your generator does int
           logs        - display all alarm, on/off, and maintenance logs
           registers   - display contents of registers being monitored
           settime     - set generator time to system time
-          setexercise - set the exercise time of the generator. 
+          setexercise - set the exercise time of the generator 
                           i.e. setexercise=Monday,13:30,Weekly
-          setquiet    - enable or disable exercise quiet mode, 
+          setquiet    - enable or disable exercise quiet mode,
                           i.e.  setquiet=on or setquiet=off
-          setremote   - issue remote command. format is setremote=command, 
+          setremote   - issue remote command. format is setremote=command,
                          where command is start, stop, starttransfer,
                          startexercise. i.e. setremote=start
           help        - Display help on commands
@@ -29,7 +29,7 @@ Example email subject lines:
 
     generator: setexercise=Tuesday,23:45,Weekly setquiet=on
 
-A few notes about commands: 
+A few notes about commands:
 
 The setremote command issues commands directly to the controller. Start and stop commands should be back to back, i.e. is is not recommended to issue start followed by starttransfer, you should have a stop after each start command. Also, when the starttransfer command is used, once a stop command is issued the controller will set the transfer switch back to "utility" but the generator will continue to run in "cool down" mode for few minutes. This is normal and the behavior is controlled by the controller.
 
@@ -39,20 +39,20 @@ The settime command will set the generator time to the time of the Raspberry Pi.
 
 The program uses the file genmon.conf to for configuration data. Edit this file place it in the /etc directory before running the program. genmon.py uses the following modules so they are external dependencies of the program and they will need to be installed before running the program:
 
-* [crcmod](https://pypi.python.org/pypi/crcmod) - used for MODBUS CRC calculation. 
+* [crcmod](https://pypi.python.org/pypi/crcmod) - used for MODBUS CRC calculation.
 
-Install via the following command: 
+Install via the following command:
 
     sudo pip install crcmod
 
 
-* [pyserial](https://pypi.python.org/pypi/pyserial/2.7) - used for serial communication. 
+* [pyserial](https://pypi.python.org/pypi/pyserial/2.7) - used for serial communication.
 
 This can be installed via the following command:
 
      sudo pip install pyserial
 
-* [pytz](https://pypi.python.org/pypi/pytz) - Helper library for timezone parsing, which is used for determining Daylight Savings Time. 
+* [pytz](https://pypi.python.org/pypi/pytz) - Helper library for timezone parsing, which is used for determining Daylight Savings Time.
 
 This can installed via the following command:
 
@@ -60,17 +60,17 @@ This can installed via the following command:
 
 * [configparser](https://docs.python.org/3/library/configparser.html) - used for parsing configuration file
 
-This can be installed via the following command: 
+This can be installed via the following command:
 
      sudo pip install configparser
 
 Note: Python 2.7 includes the ConfigParser (mixed case) library, however for better python 3.x compatibility this project uses the configparser (lower case) library.
- 
+
 If you use the optional functionality of HTTPS (secure web) in the web interface, you will need to install the following:
 
 * [python-openssl](https://pypi.python.org/pypi/pyOpenSSL) - Python wrapper module around the OpenSSL library
 
-This can be installed via the following command: 
+This can be installed via the following command:
 
     sudo apt-get install python-pip
     sudo apt-get install build-essential libssl-dev libffi-dev python-dev
@@ -86,20 +86,20 @@ In addition the the external dependencies there are additional python modules an
 * ./genmonlib/mycommon.py - This module provides common functions for all modules
 * ./genmonlib/mymodbus.py - Provides modbus protocol support
 * ./genmonlib/myserial.py - Provides serial communications support
-* ./data/ALARMS.txt - This text file contains generator error codes with descriptions and potential solutions. It is used by the program to supply additional details when error conditions are detected by the generator monitor. 
+* ./data/ALARMS.txt - This text file contains generator error codes with descriptions and potential solutions. It is used by the program to supply additional details when error conditions are detected by the generator monitor.
 
 Due to the location of log files and conf files, root privileges are needed to execute the program. Other than these files, there are no requirements of root privileges.
 
 Installation of genmon.py is simple. The program is designed to run in the directory structure that exist in the github repository. All config files (./conf/*.conf) go in /etc. Edit the *.conf files so they are specific to your installation (email user name and password, etc). You can launch the program as a background application if needed, i.e. "python genmon.py &". Also I use crontab to load the application as a background process on boot by launching a bash script via crontab. The script loads the app via the "python genmon.py &" command.
 
 To run genmon.py as a foreground application:
-   
+
     sudo python genmon.py
-   
+
 To run as a background app:
 
     sudo python genmon.py &
-   
+
 To stop genmon.py as a foreground application type Ctrl+C. The following command will stop the running instance of genmon.py:
 
     sudo pkill -f genmon.py
@@ -189,7 +189,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     uselegacysetexercise = False
 
     # (optional) Disable the monitoring of the utility line voltage for detecting
-    # power outages. This will disable the sending of emails and logging to the 
+    # power outages. This will disable the sending of emails and logging to the
     # outage log when a power outage is detected by the software. For Evolution
     # and Nexus Controllers this option is typically false, unless you have
     # a "smart" transfer switch. With "smart" transfer switches, the transfer
@@ -331,9 +331,9 @@ These options are used for configuration and enabling debugging. genmon.conf has
     #            favicon=http://www.google.com/favicon.ico
     favicon =
 
-    # A user defined URL link to include in status emails sent from the 
+    # A user defined URL link to include in status emails sent from the
     # software when the generator status changes
-    user_url = 
+    user_url =
 
     # Optional. kwlog. If kW Output is supported for your controller, a log of the
     # power is kept by genmon. The default file is named kwlog.txt and resides
@@ -430,7 +430,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     nominalbattery = 24
 
     # Set to true if you use a HTS/MTS/STS transfer  switch to enable readiing
-    # additional data from the switch 
+    # additional data from the switch
     hts_transfer_switch = False
 
     #### END H-100 Specific Settings #######
@@ -459,11 +459,11 @@ Gmail IMAP has been tested with this application. It should be easy to test this
 The following is a description of the options contained in mymail.conf, which is used to configure the mail support in mymail.py.
 
     [MyMail]
-    
+
     # optionally disable email use by the program. set to true to disable all email functionality
     disableemail = false
-    
-    # optionally disable receiving mail 
+
+    # optionally disable receiving mail
     disableimap = false
 
     # optionally disable sending mail
@@ -471,40 +471,40 @@ The following is a description of the options contained in mymail.conf, which is
 
     # The password for the email account used for sending and receiving email
     email_pw = mypassword
-    
+
     # the email account email address (sender email address)
     email_account = mysender@gmail.com
-    
+
     # address that email are sent to
     email_recipient = myrecipent@gmail.com
 
     # the email from which the emails are sent (sender email address)
     sender_account = mysender@gmail.com
-    
+
     # optional, name of the sender, i.e. Genmon or John Doe
     sender_name = Genmon
 
     # the SMTP mail server used for sending email, leave empty to disable SMTP, i.e. "smtp_server ="
     smtp_server = smtp.gmail.com
-    
+
     # the IMAP server address used for receiving email, leave empty to disable IMAP, i.e. "imap_server ="
     imap_server = imap.gmail.com
-    
+
     # the SMTP port used on the SMTP server for sending email
-    # Note about ports and email security: typically port 587 is used for 
+    # Note about ports and email security: typically port 587 is used for
     #  TLS and port 465 is used for SSL
     smtp_port = 587
-    
+
     # use SSL encryption to send emails
     ssl_enabled = false
 
-    # do not use TLS encryption if true, the default value is false (use TLS). 
+    # do not use TLS encryption if true, the default value is false (use TLS).
     # This is parameter ignored if ssl_enable is true. Enabling this and disabling
     # SSL encryption will result in no SMTP encryption.
     tls_disable = false
 
     # use BCC instead of To for sending mail
-    usebcc = False 
+    usebcc = False
 
 
 
@@ -520,20 +520,20 @@ The program ClientInterface.py is a test application for communicating with genm
 
             python ClientInterface.py 192.168.11.100
 
-Once the app is executed you should be faced with a prompt ">". From this prompt you can send commands to genmon.py. Commands are prefaced with "generator:". For example to issue the command "status" you would enter the "generator: status" at the ">" prompt when running ClientInterface.py. The commands accepted are listed in the genmon.py section and they match the email based commands. 
+Once the app is executed you should be faced with a prompt ">". From this prompt you can send commands to genmon.py. Commands are prefaced with "generator:". For example to issue the command "status" you would enter the "generator: status" at the ">" prompt when running ClientInterface.py. The commands accepted are listed in the genmon.py section and they match the email based commands.
 
 ClientInterface.py logs errors to client.log in the current directory.
 
 ## gengpio.py (optional)
 
-The program gengpio.py is a console python application that will communicate with genmon.py and set or reset GPIO pins on the Raspberry Pi. The application requires modules in the genmonlib directory. The program takes one command line argument of the IP address of the system that genmon.py is running (localhost is default). 
+The program gengpio.py is a console python application that will communicate with genmon.py and set or reset GPIO pins on the Raspberry Pi. The application requires modules in the genmonlib directory. The program takes one command line argument of the IP address of the system that genmon.py is running (localhost is default).
 
 * Generator READY GPIO 23 (pin 16)
 * Generator ALARM GPIO 24 (pin 18)
 * Generator SERVICE DUE GPIO 25 (pin 22)
 * Generator EXERCISING GPIO 8 (pin 24)
 * Generator RUNNING GPIO 7 (pin 26) (Running in Manual or Auto)
-* Generator OFF GPIO 9 (pin 21)   (Off with Switch Off or Manual) 
+* Generator OFF GPIO 9 (pin 21)   (Off with Switch Off or Manual)
 * Genmon Health GPIO 2 (pin3) (Off when system OK)
 * Internet Connection GPIO 3 (pin 5) (Off when internet connection OK)
 
@@ -557,7 +557,7 @@ All outputs are high when active.
 
 ## gengpioin.py (optional)
 
-The program gengpioin.py is a console python application that will communicate with genmon.py and issue remote commands based on Raspberry Pi GPIO input pin. The application requires modules in the genmonlib directory. The program takes one command line argument of the IP address of the system that genmon.py is running (localhost is default). The program uses the internal pull up resistors in the Broadcom chipset on the Raspberry Pi. The program also uses the python module RPI.GPIO which comes already installed on most raspberry Pi distributions. 
+The program gengpioin.py is a console python application that will communicate with genmon.py and issue remote commands based on Raspberry Pi GPIO input pin. The application requires modules in the genmonlib directory. The program takes one command line argument of the IP address of the system that genmon.py is running (localhost is default). The program uses the internal pull up resistors in the Broadcom chipset on the Raspberry Pi. The program also uses the python module RPI.GPIO which comes already installed on most raspberry Pi distributions.
 
 * If GPIO 17 (header pin 11) makes a high to low transition, the remote stop command is issued
 * If GPIO 27 (header pin 13) makes a high to low transition, the remote start command is issued
@@ -583,7 +583,7 @@ The program uses an option configuration file. If the file /etc/gengpioin.conf i
     #  milliseconds
     bounce = 200
 
-    # Optional . Set to True to use GPIO lib callbacks. Set to False to use 
+    # Optional . Set to True to use GPIO lib callbacks. Set to False to use
     # gengpioin.py callbacks.
     uselibcallbacks=True
 
@@ -605,14 +605,14 @@ The application requires modules in the genmonlib directory. This program can be
 ## /OtherApps/check_monitor_system.py
 
 In addition the the above mentioned ClientInterface.py application, genmon.py supports communicating via the socket interface so the application and generator can be monitored by network monitoring tools like Nagios. The program check_monitor_system.py can be used with as a Nagios Plugin to monitor genmon.py. See https://www.nagios.org/ for Nagios details. check_monitor_system.py is the name of the supplied nagios plug-in.
-    
+
 ## genserv.py (Web Application)(optional)
 
 genserv.py is a python application that uses the Flask library/framework (http://flask.pocoo.org/). This approach allows a quick and simple python socket interface to be translated to a javascript based web interface. The genserv.py app, when executed, will serve up a simple web page that will display the status of the generator. Both the genserv.py app and the genmon.py app can be hosted on a single Raspberry Pi although you should be able to move the genserv.py program to another system with little modification. The web application provides most of the information supplied by genmon.py. The setup for flask is detailed at http://flask.pocoo.org/. I did not used a virtual environment since this is a single purpose and low traffic web app (i.e. I do not expose the web app to the internet, only my local network). If you want expose the web app to the internet I would recommend adding authentication, using virtual environment and possibly a full web server to actually serve up the web pages since security concerns would be heightened on a public web server. To install Flask type:
 
      pip install Flask
 
-The application requires modules in the genmonlib directory. Genserv.py also uses the same configuration files (/etc/genmon.py and /etc/mymail.conf). The file /var/log/genserv.log is used for logging errors. The program genserv.py has one optional command line argument of the IP address of the system genserv.py is hosted. The default value is localhost, so if no command line argument is supplied the program assumes that genmon.py and genserv.py are on the same system. The flask library serve up static HTML, CSS and javascript files which are stored in a directory below the genserv.py app named static. 
+The application requires modules in the genmonlib directory. Genserv.py also uses the same configuration files (/etc/genmon.py and /etc/mymail.conf). The file /var/log/genserv.log is used for logging errors. The program genserv.py has one optional command line argument of the IP address of the system genserv.py is hosted. The default value is localhost, so if no command line argument is supplied the program assumes that genmon.py and genserv.py are on the same system. The flask library serve up static HTML, CSS and javascript files which are stored in a directory below the genserv.py app named static.
 
 The default settings provide for hosting the web app on port 8000 however you can change the port number via the settings. Once genmon.py and genserv.py are running, from your internet browser use the following format for the web address:
 
@@ -679,7 +679,7 @@ Note that this file may be edited to change to make other supplied programs star
 
 ## genloader.py (optional)
 
-The genloader.py program is used to start and stop genmon and the supporting programs. genloader.py is typically called from the script file [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh) when the system boots. 
+The genloader.py program is used to start and stop genmon and the supporting programs. genloader.py is typically called from the script file [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh) when the system boots.
 
 The genloader.py program uses a configuration file to determine which program to load. The conf file has the following syntax:
 
@@ -704,11 +704,11 @@ For example:
 
 Multiple sections are allowed so multiple programs can be loaded. Errors for genloader.py will be logged to /var/log/genloader.log
 
-genloader.py has the following command line arguments: 
+genloader.py has the following command line arguments:
 
-     -x  Exit all genmon programs 
-     -r  Restart. Stop and start all genmon programs 
-     -s  Start. Start all genmon programs 
+     -x  Exit all genmon programs
+     -r  Restart. Stop and start all genmon programs
+     -s  Start. Start all genmon programs
      -z  Force all genmon programs to exit immediately (use with caution)
 
 For example, to restart all programs specified in conf file type:
@@ -727,7 +727,7 @@ The first time you use this script you must change the permissions of the file t
      sudo chmod 775 updategenmon.sh
 
 To update to the latest version of genmon, from the directory where genmon was downloaded via the "git" command, type:
-  
+
     ./genmonmaint.sh update
 
 To install the required libraries type:
@@ -740,9 +740,9 @@ The "install" option will optionally modify your crontab scripts to have genmon 
 
 ## gensms.py (optional)
 
-The program gensms.py is a program that will send mobile text (SMS) messages when the generator changes state.  With gensms.py, messages are sent via the service [Twilio](www.twilio.com). If you only want simple message notifications from genmon you can use this option and disable email in [mymail.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-mymailpy). gensms.py takes only one command line option but also has a configuration file that must reside in the /etc directory. The name of the configuration file is gensms.conf. The application requires modules in the genmonlib directory. 
+The program gensms.py is a program that will send mobile text (SMS) messages when the generator changes state.  With gensms.py, messages are sent via the service [Twilio](www.twilio.com). If you only want simple message notifications from genmon you can use this option and disable email in [mymail.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-mymailpy). gensms.py takes only one command line option but also has a configuration file that must reside in the /etc directory. The name of the configuration file is gensms.conf. The application requires modules in the genmonlib directory.
 
-The SMS implementation utilizes a [Twilio](www.twilio.com) account for sending SMS messages. A free trial account is available and pricing for a non-trial account information is on the Twilio site. 
+The SMS implementation utilizes a [Twilio](www.twilio.com) account for sending SMS messages. A free trial account is available and pricing for a non-trial account information is on the Twilio site.
 
 The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE.
 
@@ -751,7 +751,7 @@ To install the Twilio support library type:
      apt-get install build-essential libssl-dev libffi-dev python-dev
      sudo pip install -U pyopenssl
      sudo pip install twilio
-     
+
 The following entries must be present in the gensms.conf file:
 
 
@@ -771,15 +771,15 @@ The following entries must be present in the gensms.conf file:
      # Number to send SMS message from. This should be a twilio phone
      #  number
      from_number = +1555XXXXXXX
-     
+
 To run gensms.py as a background application type:
 
      python gensms.py <IP Address or localhost> &
-     
+
 To stop gensms.py type:
 
      sudo pkill -f gensms.py
-     
+
 Any errors will be logged to /etc/gensms.log
 
 ## gensms_modem.py (optional)
@@ -793,7 +793,7 @@ A [SIM card](https://en.wikipedia.org/wiki/Subscriber_identity_module) is also r
 ***If you are using the expansion card to send SMS messages, the Hat card will use the built in serial port of the pi, therefore you must use a USB serial port for the generator monitor software.***
 
 ***NOTE***: To use the modem you must install the rpirtscts program located [here](https://github.com/mholling/rpirtscts). This program source files must be downloaded and built however the process is straightforward and is described on the rpirtscts project page. Starting with version 1.10.3 the command "bash ./genmonmaint.sh install" will install all required libraries including rpirtscts.
- 
+
 The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE. Changes in the utility power status will also be reported vis SMS.
 
 
@@ -844,7 +844,7 @@ Install chump on your raspberry pi:
 
     sudo pip install chump
 
-The application requires modules in the genmonlib directory. 
+The application requires modules in the genmonlib directory.
 
 Copy genpushover.conf to /etc and configure as following:
 
@@ -858,21 +858,21 @@ Modify the /etc/genloader.conf file to start and stop the app.
 
 ## genslack.py (Optional)
 
-The genslack.py module, provided by @naterenbarger, will send notifications via the [Slack](www.slack.com) Application Framework. 
+The genslack.py module, provided by @naterenbarger, will send notifications via the [Slack](www.slack.com) Application Framework.
 
-The application requires modules in the genmonlib directory. 
+The application requires modules in the genmonlib directory.
 
 Copy genslack.conf to /etc and configure as following:
 
-  * webhook_url - Slack Webhook URL, retrieve from Slack custom integration configuration. 
+  * webhook_url - Slack Webhook URL, retrieve from Slack custom integration configuration.
 
   * channel - channel name. Format is #channel-name
-  
+
   * username - This is your slack user name
 
   *icon_emoji - Emoji that appears as the icon of the user who sent the message i.e. ":red_circle"
 
-  *title_link =  Use this to make the title of the message a link i.e. link to the genmon web interface. 
+  *title_link =  Use this to make the title of the message a link i.e. link to the genmon web interface.
 
 See /etc/genslack.conf for additional formatting details.
 
@@ -880,7 +880,7 @@ To launch on boot, modify the /etc/genloader.conf file to enable the program to 
 
 ## gensyslog.py (Optional)
 
-The gensyslog.py module will send generator notifications to the system log (syslog). The application requires modules in the genmonlib directory. 
+The gensyslog.py module will send generator notifications to the system log (syslog). The application requires modules in the genmonlib directory.
 
 Modify the /etc/genloader.conf file to start and stop the app.
 
@@ -933,7 +933,7 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     # values. This applies to items in on the Status page only.
     numeric_json = False
 
-    # Optional. By default the program will attempt to export all text data that 
+    # Optional. By default the program will attempt to export all text data that
     # is exported by genmon (see the web interface for details). The blacklist
     # entry is a way to skip some values that are updated frequently that may not
     # be useful in your MQTT based system. For example the modbus packet count
@@ -942,16 +942,16 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     # Multiple entries are separated by commas.
     blacklist = Monitor,Run Time,Monitor Time,Generator Time,External Data
 
-    # Optional. Full path to Certificate Authority file. Leave empty to not 
+    # Optional. Full path to Certificate Authority file. Leave empty to not
     # use SSL/TLS. If used port will be forced to 8883.
     cert_authority_path =
 
-    # Optional. TLS version. Specify the TLS version used. Default is 1. 
+    # Optional. TLS version. Specify the TLS version used. Default is 1.
     # Must be 1.0, 1.1, or 1.2. This is ignored a CA cert file is not used.
     tls_version = 1.0
 
     # Optional. Defines the certificate requirements that the client imposes
-    # on the broker. Used if Certificate Authority file is used. None,Optional, 
+    # on the broker. Used if Certificate Authority file is used. None,Optional,
     # and Required are the valid options. Required is the default.
     cert_reqs = None
 
@@ -1038,14 +1038,14 @@ The program takes no command line parameters. Modify the /etc/genloader.conf fil
 ## /OtherApps/kwlog2csv.py (Optional)
 
 This python program will extract the power log (if current output is supported by
-your controller) and store it as a CSV (comma separated value) format file. CSV 
-format files can be opened with a spread sheet application like Excel. This will 
-allow you to view and graph your kilowatt output in a spreadsheet. The program 
+your controller) and store it as a CSV (comma separated value) format file. CSV
+format files can be opened with a spread sheet application like Excel. This will
+allow you to view and graph your kilowatt output in a spreadsheet. The program
 has the following usage:
 
      python kwlog2csv.py -a <IP Address or localhost> -f <outputfile>
 
-Example: 
+Example:
 
      python kwlog2csv.py -a 192.168.1.100 -f Output.csv
 
@@ -1055,7 +1055,7 @@ Command Line Arguments:
     -f  Filename to output the kW log in CSV format"
 
 This program can be executed on the same system running genmon or on a PC system that
-has python installed. This program does require modules form the genmonlib directory 
+has python installed. This program does require modules form the genmonlib directory
 included with the project.
 
 
@@ -1065,19 +1065,18 @@ The program serialconfig.py will check or set the needed serial port setting for
 
      sudo python serialconfig.py -c
 
-Usage: 
+Usage:
 python serialconfig.py [-r -e -c]
 
 Command line options
 * -e  Enable serial port
 * -r  Restore modified files
 * -c  Check status of serial port
-       
-Example: 
+
+Example:
 
     sudo python serialconfig.py -e
-                       
+
     sudo python serialconfig.py -c
 
-This program is intended to supplement the install process. Full details on the serial port setup process can be found in the project wiki. This program must be run with "root" privileges (e.g. sudo). 
- 
+This program is intended to supplement the install process. Full details on the serial port setup process can be found in the project wiki. This program must be run with "root" privileges (e.g. sudo).
