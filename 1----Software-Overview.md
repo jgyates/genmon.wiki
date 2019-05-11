@@ -721,16 +721,16 @@ The web interfacea uses this program to update the software and backup configura
 
  Options:
 
-   -i     Install genmon and required libraries
-   -b     Backup genmon configuration
-   -r     Refresh (update) required libraries
-   -u     Update genmon to the latest version
-   -C     Remove *.pyc files (clean pre-compiled python files)
-   -n     Do not prompt for Y/N, assume yes
-   -c     Used to specify the full path to config file directory
-   -p     Use python 3 instead of python 2.7
-   -s     Just copy config files to config directory
-   -h     Display help
+    -i     Install genmon and required libraries
+    -b     Backup genmon configuration
+    -r     Refresh (update) required libraries
+    -u     Update genmon to the latest version
+    -C     Remove *.pyc files (clean pre-compiled python files)
+    -n     Do not prompt for Y/N, assume yes
+    -c     Used to specify the full path to config file directory
+    -p     Use python 3 instead of python 2.7
+    -s     Just copy config files to config directory
+    -h     Display help
 
 The first time you use this script you must change the permissions of the file to make it executable with the following command:
 
