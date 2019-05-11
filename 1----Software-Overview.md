@@ -1,4 +1,4 @@
-
+configuration
 ## genmon.py (required)
 
 genmon.py is a python program to communicate with the Generac Evolution Controller used in some liquid and air cooled standby generators. The program is written using python 2.7, earlier versions have not been tested. Python 3.x has been minimally tested (v3.4). This program will communicate with the Generator Controller over the serial port using the MODBUS protocol. The application will allow the display and monitoring of the generator much like the Generac Mobile Link product.
@@ -14,7 +14,7 @@ Once setup the genmon.py program will send an email when your generator does int
           logs        - display all alarm, on/off, and maintenance logs
           registers   - display contents of registers being monitored
           settime     - set generator time to system time
-          setexercise - set the exercise time of the generator 
+          setexercise - set the exercise time of the generator
                           i.e. setexercise=Monday,13:30,Weekly
           setquiet    - enable or disable exercise quiet mode,
                           i.e.  setquiet=on or setquiet=off
@@ -37,45 +37,15 @@ The setexercise command can not set an exercise time that is within a few minute
 
 The settime command will set the generator time to the time of the Raspberry Pi. If you Raspberry Pi is setup to your correct time zone and your Linux distribution (e.i. Raspbian ) uses network time protocol (NTP) then this will set your generator time to the accurate time. Since the register interface to the generator controller does not expose seconds, genmon.py will wait until the Raspberry Pi time seconds are zero before setting the command. This allow the time to be accurate within a minute and the seconds that are off from the exact time are consistent. For this reason the time may not be update for one minute when this command is used.
 
-The program uses the file genmon.conf to for configuration data. Edit this file place it in the /etc directory before running the program. genmon.py uses the following modules so they are external dependencies of the program and they will need to be installed before running the program:
+The program uses the file genmon.conf to for configuration data. typical use is to install the software and edit the settings vis the web interface. By default the *.conf files used to configure genmon.py and the other associated programs is located in the /etc/genmon/ directory. genmon.py uses the following modules so they are external dependencies of the program and they will need to be installed before running the program. These modules are installed via the [genmonmaint.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonmaintsh) program.:
 
 * [crcmod](https://pypi.python.org/pypi/crcmod) - used for MODBUS CRC calculation.
-
-Install via the following command:
-
-    sudo pip install crcmod
-
-
 * [pyserial](https://pypi.python.org/pypi/pyserial/2.7) - used for serial communication.
-
-This can be installed via the following command:
-
-     sudo pip install pyserial
-
 * [pytz](https://pypi.python.org/pypi/pytz) - Helper library for timezone parsing, which is used for determining Daylight Savings Time.
-
-This can installed via the following command:
-
-     sudo pip install pytz
-
 * [configparser](https://docs.python.org/3/library/configparser.html) - used for parsing configuration file
-
-This can be installed via the following command:
-
-     sudo pip install configparser
-
-Note: Python 2.7 includes the ConfigParser (mixed case) library, however for better python 3.x compatibility this project uses the configparser (lower case) library.
-
-If you use the optional functionality of HTTPS (secure web) in the web interface, you will need to install the following:
-
 * [python-openssl](https://pypi.python.org/pypi/pyOpenSSL) - Python wrapper module around the OpenSSL library
 
-This can be installed via the following command:
-
-    sudo apt-get install python-pip
-    sudo apt-get install build-essential libssl-dev libffi-dev python-dev
-    sudo pip install -U cryptography     
-    sudo pip install pyopenssl
+Note: Python 2.7 includes the ConfigParser (mixed case) library, however for better python 3.x compatibility this project uses the configparser (lower case) library.
 
 In addition the the external dependencies there are additional python modules and files included in this project that are used by the software. The *.py files must reside in the genmonlib directory below the location of genmon.py
 
@@ -90,7 +60,9 @@ In addition the the external dependencies there are additional python modules an
 
 Due to the location of log files and conf files, root privileges are needed to execute the program. Other than these files, there are no requirements of root privileges.
 
-Installation of genmon.py is simple. The program is designed to run in the directory structure that exist in the github repository. All config files (./conf/*.conf) go in /etc. Edit the *.conf files so they are specific to your installation (email user name and password, etc). You can launch the program as a background application if needed, i.e. "python genmon.py &". Also I use crontab to load the application as a background process on boot by launching a bash script via crontab. The script loads the app via the "python genmon.py &" command.
+Installation of genmon.py is simple. You can install the files manually however it is recommended to use the [genmonmaint.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonmaintsh) program to install and [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh) to start and stop the program.
+
+The program is designed to run in the directory structure that exist in the github repository. All config files (./conf/*.conf) go in /etc/genmon/ (you can change this directory the command line if you want to install multiple instances of genmon). Edit the *.conf files so they are specific to your installation (email user name and password, etc). You can launch the program as a background application if needed, i.e. "python genmon.py &". Also I use crontab to load the application as a background process on boot by launching a bash script via crontab. The script loads the app via the "python genmon.py &" command.
 
 To run genmon.py as a foreground application:
 
@@ -104,6 +76,8 @@ To stop genmon.py as a foreground application type Ctrl+C. The following command
 
     sudo pkill -f genmon.py
 
+Note the above will work if you are running a signle instance of genmon. If you are monitoring multiple generators then you should kill the process by the process ID (pid).
+
 # Configuring genmon.py
 The configuration file genmon.conf is used to set options for the genmon.py program. The genmon.py will auto-detect your controller type but you can override that in genmon.conf.
 
@@ -111,7 +85,7 @@ The configuration file genmon.conf is used to set options for the genmon.py prog
 
 [Nexus Controller Front Panel](https://github.com/jgyates/genmon/blob/master/Diagrams/Nexus_Controller.jpg)
 
-***These options documented here and the file /etc/genmon.conf can be edited directly, however most settings can be modified via the web interface. The web interface is the recommended method to update the configuration file.***
+***These options documented here and the file /etc/genmon/genmon.conf can be edited directly, however most settings can be modified via the web interface. The web interface is the recommended method to update the configuration file.***
 
 These options are used for configuration and enabling debugging. genmon.conf has the following options:
 
@@ -518,7 +492,14 @@ For sending email, SMTP is used. The email recipient can be any valid email. Man
 
 The program ClientInterface.py is a test application for communicating with genmon.py via sockets. this program is designed to be run on the command line and requires some of the modules in the ./genmonlib directory (mycommon.py, mylog.py and myclient.py). If you want to run ClientInterface.py on a different machine, you must have python installed and it is recommended that you use the directory structure of the github repository. The ClientInterface.py app takes one command line argument, the IP address of the computer running genmon.py (the default is localhost). To issues commands to an instance genmon.py on a system at IP address of 192.168.11.100 you would do the following:
 
-            python ClientInterface.py 192.168.11.100
+            python ClientInterface.py -a 192.168.11.100
+
+Clientinterface.py takes two optional command line parameters:
+
+  -a    IP Address or none for localhost
+  -p    TCP port or none for default port
+
+If you are running ClientInterface on the system running genmon then you do not need any command line parameters. If you are only running once instance of genmon then you do not need to specify the TCP port.
 
 Once the app is executed you should be faced with a prompt ">". From this prompt you can send commands to genmon.py. Commands are prefaced with "generator:". For example to issue the command "status" you would enter the "generator: status" at the ">" prompt when running ClientInterface.py. The commands accepted are listed in the genmon.py section and they match the email based commands.
 
@@ -553,7 +534,11 @@ All outputs are high when active.
 
 [Example of LED circuit connected to Raspberry Pi GPIO](http://raspi.tv/2013/rpi-gpio-basics-4-setting-up-rpi-gpio-numbering-systems-and-inputs). To execute gengpio.py type:
 
-     python gengpio.py <IP Address of your Pi running genmon.py or omit for localhost>
+    python gengpio.py <-a IPAddress, -c PathToConfig>
+
+Where:
+    -a  IP Address of your Pi running genmon.py or omit for localhost
+    -c  path to the genmon.conf file (omit for the default of /etc/genmon/)
 
 ## gengpioin.py (optional)
 
@@ -565,7 +550,12 @@ The program gengpioin.py is a console python application that will communicate w
 
 To execute gengpioin.py type:
 
-    python gengpioin.py <IP Address of your Pi running genmon.py or omit for localhost>
+
+    python gengpioin.py <-a IPAddress, -c PathToConfig>
+
+Where:
+    -a  IP Address of your Pi running genmon.py or omit for localhost
+    -c  path to the genmon.conf file (omit for the default of /etc/genmon/)
 
 The program uses an option configuration file. If the file /etc/gengpioin.conf is present it will use the following to set options:
 
@@ -594,7 +584,7 @@ The program uses an option configuration file. If the file /etc/gengpioin.conf i
 
 This program will log the state of the generator (RUNNING, EXERCISE,READY, ALARM, SERVICE) along with a date/time to a comma delimited text file (.csv). This file can be opened by Excel. The date/time entry can be formated to an Excel date/time data type. This will allow an analysis to be performed on your generator usage. The program has the following command line syntax:
 
-     python genlog.py -a <IP Address or localhost> -f <outputfile>
+     python genlog.py -a <IP Address or localhost> -f <outputfile> -c <Optional, path to config files>
 
 Example:
 
@@ -612,7 +602,7 @@ genserv.py is a python application that uses the Flask library/framework (http:/
 
      pip install Flask
 
-The application requires modules in the genmonlib directory. Genserv.py also uses the same configuration files (/etc/genmon.py and /etc/mymail.conf). The file /var/log/genserv.log is used for logging errors. The program genserv.py has one optional command line argument of the IP address of the system genserv.py is hosted. The default value is localhost, so if no command line argument is supplied the program assumes that genmon.py and genserv.py are on the same system. The flask library serve up static HTML, CSS and javascript files which are stored in a directory below the genserv.py app named static.
+The application requires modules in the genmonlib directory. Genserv.py also uses the same configuration files (/etc/genmon/genmon.py and /etc/genmon/mymail.conf). The file /var/log/genserv.log is used for logging errors. The program genserv.py has one optional command line argument of the IP address of the system genserv.py is hosted. The default value is localhost, so if no command line argument is supplied the program assumes that genmon.py and genserv.py are on the same system. The flask library serve up static HTML, CSS and javascript files which are stored in a directory below the genserv.py app named static.
 
 The default settings provide for hosting the web app on port 8000 however you can change the port number via the settings. Once genmon.py and genserv.py are running, from your internet browser use the following format for the web address:
 
@@ -677,6 +667,8 @@ Note that this file may be edited to change to make other supplied programs star
 
 ***NOTE*** - The startgenmon.sh program was originally written to start and stop the programs directly, however the file is overwritten every time the software is updated. To resolve this issue the startgenmon.sh script now calls genloader.py (see below) to start and stop each program.
 
+The second command line parameter is only used if you are running multiple instances of genmon. The second parameter is the full path to the configruation directory.
+
 ## genloader.py (optional)
 
 The genloader.py program is used to start and stop genmon and the supporting programs. genloader.py is typically called from the script file [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh) when the system boots.
@@ -686,7 +678,7 @@ The genloader.py program uses a configuration file to determine which program to
     module - python module name with no path (assumed to be the same directory as genloader.py)
     enable - True or false, True will load the module, false will ignore the module
     hardstop - Use with caution, does not wait for the process to end gracefully before stopping
-    conffile - config file name with no path (assumed to be /etc)
+    conffile - config file name with no path (assumed to be /etc/genmon/)
     args - command line arguments
     priority - load priority, no value is loaded last. Valid range is 0 - 100
     postloaddelay - Number of seconds to delay after loading before loading another module
@@ -721,6 +713,24 @@ updategenmon.sh is a Linux bash script that is designed aid in the maintenance o
  * update - Update the software to the latest version at GitHub
  * install - Install the required libraries needed to run genmon and optionally setup the serial port
  * updatelibs - Update installed libraries to the latest version
+ * backup - backup configuration and data files
+
+The web interfacea uses this program to update the software and backup configuration files.
+ Usage:  
+     genmonmaint.sh <options>
+
+ Options:
+
+   -i     Install genmon and required libraries
+   -b     Backup genmon configuration
+   -r     Refresh (update) required libraries
+   -u     Update genmon to the latest version
+   -C     Remove *.pyc files (clean pre-compiled python files)
+   -n     Do not prompt for Y/N, assume yes
+   -c     Used to specify the full path to config file directory
+   -p     Use python 3 instead of python 2.7
+   -s     Just copy config files to config directory
+   -h     Display help
 
 The first time you use this script you must change the permissions of the file to make it executable with the following command:
 
@@ -728,19 +738,19 @@ The first time you use this script you must change the permissions of the file t
 
 To update to the latest version of genmon, from the directory where genmon was downloaded via the "git" command, type:
 
-    ./genmonmaint.sh update
+    ./genmonmaint.sh -u
 
 To install the required libraries type:
 
-    ./genmonmaint.sh install
+    ./genmonmaint.sh -i
 
-The "install" option will optionally modify your crontab scripts to have genmon run at boot time and optionally copy your configuration files to the /etc directory. Also, if you do not wish to change the file permissions you can run the program like this:
+The "install" option will optionally modify your crontab scripts to have genmon run at boot time and optionally copy your configuration files to the /etc/genmon/ directory. Also, if you do not wish to change the file permissions you can run the program like this:
 
-     bash ./genmonmaint.sh update
+     bash ./genmonmaint.sh -u
 
 ## gensms.py (optional)
 
-The program gensms.py is a program that will send mobile text (SMS) messages when the generator changes state.  With gensms.py, messages are sent via the service [Twilio](www.twilio.com). If you only want simple message notifications from genmon you can use this option and disable email in [mymail.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-mymailpy). gensms.py takes only one command line option but also has a configuration file that must reside in the /etc directory. The name of the configuration file is gensms.conf. The application requires modules in the genmonlib directory.
+The program gensms.py is a program that will send mobile text (SMS) messages when the generator changes state.  With gensms.py, messages are sent via the service [Twilio](www.twilio.com). If you only want simple message notifications from genmon you can use this option and disable email in [mymail.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-mymailpy). gensms.py takes only one command line option but also has a configuration file that must reside in the /etc/genmon/ directory. The name of the configuration file is gensms.conf. The application requires modules in the genmonlib directory.
 
 The SMS implementation utilizes a [Twilio](www.twilio.com) account for sending SMS messages. A free trial account is available and pricing for a non-trial account information is on the Twilio site.
 
@@ -780,11 +790,11 @@ To stop gensms.py type:
 
      sudo pkill -f gensms.py
 
-Any errors will be logged to /etc/gensms.log
+Any errors will be logged to /etc/genmon/gensms.log
 
 ## gensms_modem.py (optional)
 
-The program gensms_modem.py is a program that will send mobile text (SMS) messages when the generator changes state. With gensms_modem.py, messages are sent via and attached expansion board with a cellular modem and SIM card. If you only want simple message notifications from genmon you can use this option and disable email in [mymail.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-mymailpy). gensms_modem.py takes only one command line option but also has a configuration file that must reside in the /etc directory. The name of the configuration file is mymodem.conf, and this file must be copied into the /etc directory. This application requires modules in the genmonlib directory.
+The program gensms_modem.py is a program that will send mobile text (SMS) messages when the generator changes state. With gensms_modem.py, messages are sent via and attached expansion board with a cellular modem and SIM card. If you only want simple message notifications from genmon you can use this option and disable email in [mymail.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-mymailpy). gensms_modem.py takes only one command line option but also has a configuration file that must reside in the /etc/genmon/ directory. The name of the configuration file is mymodem.conf, and this file must be copied into the /etc/genmon/ directory. This application requires modules in the genmonlib directory.
 
 The SMS implementation utilizes an expansion board or HAT for the Raspberry Pi to send SMS messages via a cellular modem. The expansion board is the [LTE Pi Hat](http://wiki.seeedstudio.com/LTE_Cat_1_Pi_HAT/).  Please note that there are three versions of this expansion board (European, Verizon, or AT&T). The AT&T version will work on other GSM cellular networks like T-Mobile.
 
@@ -797,7 +807,7 @@ A [SIM card](https://en.wikipedia.org/wiki/Subscriber_identity_module) is also r
 The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE. Changes in the utility power status will also be reported vis SMS.
 
 
-The following entries must be present in the /etc/mymodem.conf file:
+The following entries must be present in the /etc/genmon/mymodem.conf file:
 
     [MyModem]
     # (required) Mobile number to send SMS message. This can be any mobile
@@ -831,7 +841,7 @@ To stop gensms_modem.py type:
 
      sudo pkill -f gensms_modem.py
 
-Any errors will be logged to /etc/gensms_modem.log
+Any errors will be logged to /etc/genmon/gensms_modem.log
 
 
 ## genpushover.py (Optional)
@@ -846,7 +856,7 @@ Install chump on your raspberry pi:
 
 The application requires modules in the genmonlib directory.
 
-Copy genpushover.conf to /etc and configure as following:
+Copy genpushover.conf to /etc/genmon/ and configure as following:
 
   * appid - This is generated when you log into pushover.net and at the bottom next to "Your applications" click on "Create Application/API Token". Once you create your app, you're provided with a long and unique application/API token. Add this token to the appid value in the genpushover.conf file
 
@@ -854,7 +864,7 @@ Copy genpushover.conf to /etc and configure as following:
 
   * pushsound - This is the custom sound field. I want my genmon to sound different than other alerts, so I don't choose the default. There is a link to the list of options in the .conf file.
 
-Modify the /etc/genloader.conf file to start and stop the app.
+Modify the /etc/genmon/genloader.conf file to start and stop the app.
 
 ## genslack.py (Optional)
 
@@ -874,15 +884,15 @@ Copy genslack.conf to /etc and configure as following:
 
   *title_link =  Use this to make the title of the message a link i.e. link to the genmon web interface.
 
-See /etc/genslack.conf for additional formatting details.
+See /etc/genmon/genslack.conf for additional formatting details.
 
-To launch on boot, modify the /etc/genloader.conf file to enable the program to be stared by genloader.py
+To launch on boot, modify the /etc/genmon/genloader.conf file to enable the program to be stared by genloader.py
 
 ## gensyslog.py (Optional)
 
 The gensyslog.py module will send generator notifications to the system log (syslog). The application requires modules in the genmonlib directory.
 
-Modify the /etc/genloader.conf file to start and stop the app.
+Modify the /etc/genmon/genloader.conf file to start and stop the app.
 
 ## genmqtt.py (optional)
 
@@ -956,7 +966,7 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     cert_reqs = None
 
 
-The program takes no command line parameters. Modify the /etc/genloader.conf file to start and stop the app.
+The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
 
 The genmqtt.py program requires the paho-mqtt python library. To install this library run the following command:
 
@@ -1014,7 +1024,7 @@ genexercise.py is a python program that allow generators with Evolution or Nexus
     # Set to true to use the generator time, otherwise use the system time
     use_gen_time = False
 
-The program takes no command line parameters. Modify the /etc/genloader.conf file to start and stop the app.
+The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
 
 The genexercise program will not replace the existing exercise functionality built into the controller, but it will add an additional exercise cycle. The additional exercise cycle can also exercise the transfer switch, have a warm up period and more variation in the exercise duration.
 
@@ -1022,7 +1032,7 @@ The genexercise program will not replace the existing exercise functionality bui
 
 ## genemail2sms.py (optional)
 
-genemail2sms.py is a python program that will send short messages when the generator status changes. This can be used to send SMS via a carrier supplied email to SMS gateway. Another use of the program is to send generator status via email but with less details than the built in notifications. ***Note that this program uses the existing mail settings in /etc/mymail.conf for sending the email***. Outbound email must be setup via the Settings page in the web interface or by directly editing the /etc/mymail.conf file. The program is configured by copying the file genemail2sms.conf into the /etc/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genemail2sms.conf file has the following parameters.
+genemail2sms.py is a python program that will send short messages when the generator status changes. This can be used to send SMS via a carrier supplied email to SMS gateway. Another use of the program is to send generator status via email but with less details than the built in notifications. ***Note that this program uses the existing mail settings in /etc/genmon/mymail.conf for sending the email***. Outbound email must be setup via the Settings page in the web interface or by directly editing the /etc/mymail.conf file. The program is configured by copying the file genemail2sms.conf into the /etc/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genemail2sms.conf file has the following parameters.
 
     [genemail2sms]
     # email to SMS email recipient. Must be a valid email address
@@ -1033,7 +1043,7 @@ genemail2sms.py is a python program that will send short messages when the gener
 
     destination =
 
-The program takes no command line parameters. Modify the /etc/genloader.conf file to start and stop the app.
+The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
 
 ## /OtherApps/kwlog2csv.py (Optional)
 
