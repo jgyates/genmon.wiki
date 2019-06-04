@@ -7,7 +7,7 @@ You will need the ssh tool for the first option and the tool scp for the second.
 
  ## Method 1
 
-Go to the "Monitor" page in the web interface and click "Update Software". If you do not have an "Update Software" button then you are running quite old software. Proceed to Method 2
+Go to the "About" page in the web interface and click "Update Software". If you do not have an "Update Software" button then you are running quite old software. Proceed to Method 2
 
  ## Method 2
 Use a secure shell (ssh) to make a terminal connection on your PC into your pim then refresh your git repository.
@@ -28,7 +28,7 @@ This command will update your entire repository to the latest. It will not overw
 
 The script file named "genmonmaint.sh" in the repository will perform the "git reset --hard origin/master" command. To update to the latest version of genmon with this script type:
 
-    bash ./genmonmaint.sh update
+    bash ./genmonmaint.sh -u
 
 
 ## Errors that Can Occur When Updating
