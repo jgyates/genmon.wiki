@@ -1049,7 +1049,7 @@ The program takes no command line parameters. Modify the /etc/genmon/genloader.c
 
 ## gentankutil.py (optional)
 
-gentankutil.py is a python program that will retrieve tank data from tankutility.com and integrate it with gnemon. The program is configured by copying the file gentankutil.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentankutil.conf file has the following parameters.
+gentankutil.py is a python program that will retrieve tank data from [tankutility.com](tankutility.com) and integrate it with gnemon. The program is configured by copying the file gentankutil.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentankutil.conf file has the following parameters.
 
 [gentankdata]
 
