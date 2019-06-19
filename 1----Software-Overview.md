@@ -896,7 +896,7 @@ Modify the /etc/genmon/genloader.conf file to start and stop the app.
 
 ## genmqtt.py (optional)
 
-genmqtt.py is a python program that allow genmon data to be imported into a MQTT broker server. MQTT is a messaging standard frequently used in Home Automation application like Home Assistant and others. The program is configured by copying the file genmqtt.conf into the /etc/ directory and modifying the file to match your system and mqtt server settings. The genmqtt.conf file has the following parameters.
+genmqtt.py is a python program that allow genmon data to be imported into a MQTT broker server. MQTT is a messaging standard frequently used in Home Automation application like Home Assistant and others. The program is configured by copying the file genmqtt.conf into the /etc/genmon/ directory and modifying the file to match your system and mqtt server settings. The genmqtt.conf file has the following parameters.
 
     [genmqtt]
 
@@ -974,7 +974,7 @@ The genmqtt.py program requires the paho-mqtt python library. To install this li
 
 ## genexercise.py (optional)
 
-genexercise.py is a python program that allow generators with Evolution or Nexus Controllers to have additional exercise functionality. The program is configured by copying the file genexercise.conf into the /etc/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genexercise.conf file has the following parameters.
+genexercise.py is a python program that allow generators with Evolution or Nexus Controllers to have additional exercise functionality. The program is configured by copying the file genexercise.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genexercise.conf file has the following parameters.
 
     [genexercise]
 
@@ -1034,7 +1034,7 @@ If bi-weekly frequency is selected, the exercise occurs on the next day specifie
 
 ## genemail2sms.py (optional)
 
-genemail2sms.py is a python program that will send short messages when the generator status changes. This can be used to send SMS via a carrier supplied email to SMS gateway. Another use of the program is to send generator status via email but with less details than the built in notifications. ***Note that this program uses the existing mail settings in /etc/genmon/mymail.conf for sending the email***. Outbound email must be setup via the Settings page in the web interface or by directly editing the /etc/mymail.conf file. The program is configured by copying the file genemail2sms.conf into the /etc/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genemail2sms.conf file has the following parameters.
+genemail2sms.py is a python program that will send short messages when the generator status changes. This can be used to send SMS via a carrier supplied email to SMS gateway. Another use of the program is to send generator status via email but with less details than the built in notifications. ***Note that this program uses the existing mail settings in /etc/genmon/mymail.conf for sending the email***. Outbound email must be setup via the Settings page in the web interface or by directly editing the /etc/mymail.conf file. The program is configured by copying the file genemail2sms.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genemail2sms.conf file has the following parameters.
 
     [genemail2sms]
     # email to SMS email recipient. Must be a valid email address
@@ -1046,6 +1046,36 @@ genemail2sms.py is a python program that will send short messages when the gener
     destination =
 
 The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
+
+## gentankutil.py (optional)
+
+gentankutil.py is a python program that will retrieve tank data from tankutility.com and integrate it with gnemon. The program is configured by copying the file gentankutil.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentankutil.conf file has the following parameters.
+
+[gentankdata]
+
+    # number of minutes between polls for tank data. Note, if the API is
+    # called too often and error may occur in an attempt to limit the traffic
+    # by tankutility.com.
+    poll_frequency = 60
+
+    # username
+    # The username of the online account at https://app.tankutility.com
+    username =
+
+    # password
+    # The password of the online account
+    password =
+
+    # tank name
+    # This value is used to match the tank name with the on-line tank name
+    # if multiple tanks are installed. If empty then the first tank found
+    #  is used.
+    tank_name =
+
+
+The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
+
+Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
 
 ## /OtherApps/kwlog2csv.py (Optional)
 
