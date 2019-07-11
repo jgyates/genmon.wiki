@@ -626,9 +626,13 @@ To execute genserv.py as a background process type:
 
 The highlight colors in the web interface will change color based on the generator status (running, ready, exercise).
 
-To utilize a low bandwidth page append /low to the web address, i.e. http://192.168.1.10:8000/low or https://192.168.1.10/low
+To utilize a low bandwidth page append /low to the web address.
 
-If you are using the secure web interface to and have an admin or limited user password setup (see the web interface Settings page to setup) you can logout of the current session by appending /logout to the web address. For example https://192.168.1.10/logout 
+    Example: http://YourIPAddressGoesHere:8000/low or https://YourIPAddressGoesHere/low
+
+If you are using the secure web interface to and have an admin or limited user password setup (see the web interface Settings page to setup) you can logout of the current session by appending /logout to the web address.
+
+    Example: https://YourIPAddressGoesHere/logout 
 
 ## /OtherApps/serialtest.py (optional)
 
