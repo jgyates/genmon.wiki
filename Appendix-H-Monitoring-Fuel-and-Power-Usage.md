@@ -10,7 +10,7 @@ Software calculates the reading on the "Estimated Fuel" gauge by examining the p
 
 When you run your generator you should see the software report that your fuel in your tank diminishing.
 
-Fuel consumption is not supported if Natural Gas is selected as the fuel type.
+Fuel consumption is not currently supported on Liquid Cooled Natural Gas generators.
 
 On the advanced settings page (click the icon in the upper left twice for advanced settings) you can set the "Subtract Fuel" parameter to subtract from the fuel level reported in the tank to allow for estimating fuel levels on tank was that was not full when the software was initially setup.
 
