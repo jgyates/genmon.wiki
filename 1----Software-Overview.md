@@ -1095,39 +1095,6 @@ The program takes no command line parameters. Modify the /etc/genmon/genloader.c
 
 Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
 
-## gentunnel.py (optional)
-
-gentunnel.py is a python program that will retrieve tank data from www.tankutility.com and integrate it with genmon. The program is configured by copying the file gentunnel.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentunnel.conf file has the following parameters.
-
-    [gentunnel]
-    # at this time the only valid option is serveo.net
-    tunnel_service = serveo.net
-
-    # subdomain
-    subdomain = uniquesubdomain
-
-
-The subdomain parameter will be used to form your new web address. For example if you have entered a subdomain of mystreet123, then one the settings are saved the address will be https://mystreet123.serveo.net
-
-subdomain as well as all internet addresses are case insensitive and should only contain letters or numbers. The only special character that could be included is a dash (-).
-
-Your local web address will still be available inside your  local network.
-
-Modify the /etc/genmon/genloader.conf file to start and stop the app. The web app will do this for you on the add-ons page.
-
-This program works by using the service a serveo.net. The application will export all data from the web interface and export it to the servio.net server via a secure tunnel (via ssh). ***By default this app requires that the secure web option be enabled and a user name and password be used to access the genmon web interface.***
-
-***NOTE: Using this application will expose your pi and your generator to the internet via the genmon web interface. Please use your best judgement when using this program.***
-
-***NOTE: The subdomain must be unique. If another person on the internet is using the same subdomain, the setup will fail and your web interface will not be exported.***
-
-If this does not work for you then you can do one of the following to troubleshoot:
-
-    1) see if the site serveo.net is up. If the site is down the this functionality will not work. You can check with this command: ping serveo.net
-    2) on your pi, check the file /var/log/gentunnel.log for any errors
-    3) Adding debug=True to /etc/genmon/gentunnel.conf will produce more information for debugging in the log file
-
-The most secure way to access genmon remotely is to utilize a VPN.
 
 ## /OtherApps/kwlog2csv.py (Optional)
 
