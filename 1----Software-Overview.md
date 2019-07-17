@@ -1115,11 +1115,11 @@ Your local web address will still be available inside your  local network.
 
 Modify the /etc/genmon/genloader.conf file to start and stop the app. The web app will do this for you on the add-ons page.
 
-This program works by using the service a serveo.net. The application will export all data from the web interface and export it to the servio.net server via a secure tunnel (via ssh). ***By default this app requires that the secure web option be enabled and a user name and password be used to access the genmon web interface. ***
+This program works by using the service a serveo.net. The application will export all data from the web interface and export it to the servio.net server via a secure tunnel (via ssh). ***By default this app requires that the secure web option be enabled and a user name and password be used to access the genmon web interface.***
 
 ***NOTE: Using this application will expose your pi and your generator to the internet via the genmon web interface. Please use your best judgement when using this program.***
 
-***NOTE: The subdomain must be unique. If another person on the internet is using the same subdomain, the setup will fail and your web interface will not be exported. ***
+***NOTE: The subdomain must be unique. If another person on the internet is using the same subdomain, the setup will fail and your web interface will not be exported.***
 
 If this does not work for you then you can do one of the following to troubleshoot:
 
