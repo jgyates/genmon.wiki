@@ -1101,11 +1101,9 @@ genalexa.py is a python program that will integrate your Amazon Echo Speaker wit
 To set up the Alexa Integration, enabled this addon. Then go to your Echo speaker and ask Alexa to discover your device.  Say, "Discover my devices," or select Add Device in the Devices section of the Alexa app, then select “Discover Devices”
 Once Alexa has discovered your generator, you can use the Alexa app to complete the setup.
 
-A physical Amazon speaker device is required to act as a hub for this application to function. Univerals Plug and Play (UPnP) must be enabled on your router for Amzaon Alex to discover devices properly. UPnP is enabled in most home routers.
+A physical Amazon speaker device is required to act as a hub for this application to function. Universal Plug and Play (UPnP) must be enabled on your router for Amazon Alex to discover devices properly. UPnP is enabled in most home routers.
 
-To turn on your generator via the Echo speaker, say "Alexa, turn on the generator".  And to off the generator again, "Alexa, turn off the generator".
-
-If you prefer to state the likes of "Alexa, start my generator" or "Alexa, stop my generator" (rather than using the words ON or OFF), you can set up a Routine with Alexa.
+To turn on your generator via the Echo speaker, say "Alexa, turn on the generator".  And to off the generator again, "Alexa, turn off the generator". If you prefer to state the likes of "Alexa, start my generator" or "Alexa, stop my generator" (rather than using the words ON or OFF), you can set up a Routine with Alexa.
 
 The program is configured by copying the file genalexa.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Most users however won’t have to modify the config file. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genalexa.conf file has the following parameters.
 
@@ -1119,6 +1117,7 @@ The program is configured by copying the file genalexa.conf into the /etc/genmon
 The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
 
 ***Note: Given that the generator takes more than a few seconds to start and stop, it is normal that the Echo speaker responds to a command stating that the "generator is not responding". It really is responding, just a few seconds slower than Echo is willing to wait. You will see on the Alexa app that after about 10 seconds, the status of the generator correctly reflects the command.***
+
 
 
 ## /OtherApps/kwlog2csv.py (Optional)
