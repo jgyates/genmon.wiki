@@ -1118,6 +1118,7 @@ The program takes no command line parameters. Modify the /etc/genmon/genloader.c
 
 ***Note: Given that the generator takes more than a few seconds to start and stop, it is normal that the Echo speaker responds to a command stating that the "generator is not responding". It really is responding, just a few seconds slower than Echo is willing to wait. You will see on the Alexa app that after about 10 seconds, the status of the generator correctly reflects the command.***
 
+**Note: Some users have reported that earlier models of Alexa hardware may not discover the genalexa service. **
 
 
 ## /OtherApps/kwlog2csv.py (Optional)
