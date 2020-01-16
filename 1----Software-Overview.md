@@ -634,6 +634,16 @@ If you are using the secure web interface to and have an admin or limited user p
 
     Example: https://YourIPAddressGoesHere/logout
 
+The web interface menu will change colors based on your generators status:
+
+* Gold / Yellow - Service Due
+* Green - Switch in Auto  / Ready
+* Red - Alarm
+* Blue - Exercise
+* Black - Switch Off
+* Gray - Running in Manual
+* Dark Green (Blue / Green ) Running
+
 ## /OtherApps/serialtest.py (optional)
 
 The program serialtest.py is a simple application that transmits test data out the serial port and attempts to read the same data back (loopback test). This test can be used to test the serial port and cable. The application takes one optional command line argument of the serial port you are testing with. The default is /dev/serial0. To test port /dev/serial0 type:
