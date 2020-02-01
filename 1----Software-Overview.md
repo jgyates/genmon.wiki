@@ -1130,6 +1130,115 @@ The program takes no command line parameters. Modify the /etc/genmon/genloader.c
 
 ***Note: Some users have reported that earlier models of Alexa hardware may not discover the genalexa service.***
 
+## gensnmp.py (optional)
+
+gensnmp.py is a python program that allow genmon data to be exported via the SNMP protocol. The program is configured by copying the file gensnmp.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gensnmp.conf file has the following parameters.
+
+    [gensnmp]
+    # number of seconds between polls for generator data.
+    poll_frequency = 1
+
+    # Unless there is a conflict in the OID namespace then there is no reason
+    # to change this value
+    enterpriseid = 9999
+
+Modify the /etc/genmon/genloader.conf file to start and stop the app. The web app will do this for you on the add-ons page.
+
+SNMP V1 is supported. SNMP OIDs are mapped using a flexible method to avoid using a registered enterprise ID. The enterprise ID used for Genmon is configurable via the web interface or by editing the conf file. The format for the OID is:
+
+     .1.3.6.1.4.1.9999.x.y
+
+where 9999 is the enterprise ID that change be modified, x represents the controller type (0 for Evolution and Nexus, 1 for H-100 / G-Panel) and y represents a variable number of decimals and digits based on the tables below. ***NOTE: Not all values are supported across all models. If the values does not show up on the web interface then your model does not support this value. If it shows up but is not in the table below the software does not export this value via SNMP at this time.***
+
+| Ending OID (y) | Evolution / Nexus Data |
+| ------------- | ------------- |
+| 0.0.0 | Switch State  |
+| 0.0.1 | Engine State  |
+| 0.0.2 | Active Relays |
+| 0.0.3 | Active Sensors |
+| 0.0.4 | Battery Voltage |
+| 0.0.5 | Battery Status |
+| 0.0.6 | RPM |
+| 0.0.7 | Frequency |
+| 0.0.8 | Output Voltage |
+| 0.0.9 | Output Current |
+| 0.0.10 | Output Power |
+| 0.0.11 | Rotor Poles |
+| 0.1.0 | Utility Voltage |
+| 0.1.1 | Utility Voltage Max |
+| 0.1.2 | Utility Voltage Min |
+| 0.1.3 | Utility Threshold Voltage |
+| 0.1.4 | Utility Pickup Voltage |
+| 0.1.4 | Set Output Voltage |
+| 0.2.0 | Last Alarm Log Entry |
+| 0.2.1 | Last Service Log Entry |
+| 0.2.2 | Last Run Log Entry |
+| 0.3.0 | Monitor Time |
+| 0.3.1 | Generator Time |
+
+Values for H-100 and G-Panel controllers:
+
+| Ending OID (y) | H-100 / G-Panel Data |
+| ------------- | ------------- |
+| 0.0.0 | Switch State |
+| 0.0.1 | Engine Status |
+| 0.0.2 | Generator Status |
+| 0.0.3 | Output Power |
+| 0.0.4 | Output Power Factor |
+| 0.0.5 | RPM |
+| 0.0.6 | Frequency |
+| 0.0.7 | Throttle Position |
+| 0.0.8 | Coolant Temp |
+| 0.0.9 | Coolant Level |
+| 0.0.10 | Oil Pressure |
+| 0.0.11 | Oil Temp |
+| 0.0.12 | Fuel Level |
+| 0.0.13 | Oxygen Sensor |
+| 0.0.14 | Current Phase A |
+| 0.0.15 | Current Phase B |
+| 0.0.16 | Current Phase C |
+| 0.0.17 | Average Current |
+| 0.0.18 | Voltage A-B |
+| 0.0.19 | Voltage B-C |
+| 0.0.20 | Voltage C-A |
+| 0.0.21 | Average Voltage |
+| 0.0.22 | Air Fuel Duty Cycle |
+| 0.1.0 | Number of Active Alarms |
+| 0.1.1 | Number of Acknowledged Alarms |
+| 0.2.0 | Battery Voltage |
+| 0.2.1 | Battery Charger Current |
+| 0.4.0 | Transfer Switch State |
+| 0.3.0 | Monitor Time |
+| 0.3.1 | Generator Time |
+
+Value common to all generators:
+| Ending OID (y) |  Data |
+| ------------- | ------------- |
+| 4.0.0 | Monitor Health |
+| 4.0.1 | Run time |
+| 4.0.2 | Power log file size |
+| 4.0.3 | Generator Monitor Version |
+| 4.2.0 | CPU Temperature |
+| 4.2.1 | Pi Model |
+| 4.2.2 | Pi CPU Frequency Throttling |
+| 4.2.3 | Arm Frequency Cap |
+| 4.2.4 | Arm Undervoltage |
+| 4.2.5 | CPU Utilization |
+| 4.2.6 | OS Name |
+| 4.2.7 | OS Version |
+| 4.2.8 | System Uptime |
+| 4.2.9 | Network Interface Used |
+
+Examples using snmpget and snmpwalk:
+
+This will display all values for a genmon system at IP address 192.168.1.10:
+
+    snmpwalk -v2c -c public 192.168.1.10 .1.3.6
+
+This will display the value of the switch on an Evolution / Nexus system using the same IP address as above:
+
+    snmpget -v2c -c public 192.168.1.10 .1.3.6.1.4.1.9999.0.0.0.0
+
 
 ## /OtherApps/kwlog2csv.py (Optional)
 
