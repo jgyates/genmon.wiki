@@ -1230,6 +1230,8 @@ Value common to all generators:
 | 4.2.8 | System Uptime |
 | 4.2.9 | Network Interface Used |
 
+All SNMP OID values are type STRING.
+
 Examples using snmpget and snmpwalk:
 
 This will display all values for a genmon system at IP address 192.168.1.10:
