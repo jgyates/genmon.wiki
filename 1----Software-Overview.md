@@ -1212,6 +1212,7 @@ Values for H-100 and G-Panel controllers:
 | 0.3.1 | Generator Time |
 
 Value common to all generators:
+
 | Ending OID (y) |  Data |
 | ------------- | ------------- |
 | 4.0.0 | Monitor Health |
