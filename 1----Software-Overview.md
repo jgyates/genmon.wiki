@@ -1148,7 +1148,7 @@ SNMP V1 is supported. SNMP OIDs are mapped using a flexible method to avoid usin
 
      .1.3.6.1.4.1.9999.x.y
 
-where 9999 is the enterprise ID that change be modified, x represents the controller type (0 for Evolution and Nexus, 1 for H-100 / G-Panel) and y represents a variable number of decimals and digits based on the tables below. ***NOTE: Not all values are supported across all models. If the values does not show up on the web interface then your model does not support this value. If it shows up but is not in the table below the software does not export this value via SNMP at this time.***
+where 9999 is the enterprise ID that change be modified, x represents the controller type (0 for Evolution and Nexus, 1 for H-100 / G-Panel) and y represents a variable number of decimals and digits based on the tables below. ***NOTE: Not all values are supported across all models. If the values does not show up on the web interface then your model does not support this value. If it shows up but is not in the table below the software does not export this value via SNMP at this time.*** The data exported vai SNMP mirros the data exported via the web interface.
 
 | Ending OID (y) | Evolution / Nexus Data |
 | ------------- | ------------- |
@@ -1259,6 +1259,18 @@ Value common to all generators:
 | 4.0.1 | Run time |
 | 4.0.2 | Power log file size |
 | 4.0.3 | Generator Monitor Version |
+| 4.1.0 | Packet Count |
+| 4.1.1 | CRC Errors |
+| 4.1.2 | CRC Percent Errors |
+| 4.1.3 | Timeout Errors |
+| 4.1.4 | Timeout Percent Errors |
+| 4.1.5 | Modbus Exceptions |
+| 4.1.6 | Validation Errors |
+| 4.1.7 | Invalid Data |
+| 4.1.8 | Discarded Bytes |
+| 4.1.9 | Comm Restarts |
+| 4.1.10 | Packets Per Second |
+| 4.1.11 | Average Transaction Time |
 | 4.2.0 | CPU Temperature |
 | 4.2.1 | Pi Model |
 | 4.2.2 | Pi CPU Frequency Throttling |
