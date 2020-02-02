@@ -1,7 +1,7 @@
 configuration
 ## genmon.py (required)
 
-genmon.py is a python program to communicate with the Generac Evolution Controller used in some liquid and air cooled standby generators. The program is written using python 2.7, earlier versions have not been tested. Python 3.x has been minimally tested (v3.4). This program will communicate with the Generator Controller over the serial port using the MODBUS protocol. The application will allow the display and monitoring of the generator much like the Generac Mobile Link product.
+genmon.py is a python program to communicate with the Generac Evolution Controller used in some liquid and air cooled standby generators. The program is written using python 2.7, earlier versions have not been tested. Python 3.x has been  tested (v3.4). This program will communicate with the Generator Controller over the serial port using the MODBUS protocol. The application will allow the display and monitoring of the generator much like the Generac Mobile Link product.
 
 Once setup the genmon.py program will send an email when your generator does interesting things (power goes out, alarm on the generator, weekly exercise, etc). The program will also allow emails to be sent to an IMAP email folder. The program monitors the IMAP folder and takes commands from the email subject. The format of the subject of the email should have "generator:"  followed by one or more of the following commands:
 
@@ -1175,46 +1175,46 @@ where 9999 is the enterprise ID that change be modified, x represents the contro
 | 0.2.2 | Last Run Log Entry |
 | 0.3.0 | Monitor Time |
 | 0.3.1 | Generator Time |
-| 1,0,0 | Model |
-| 1,0,1 | Generator Serial Number |
-| 1,0,2 | Controller Detected |
-| 1,0,3 | Nominal RPM |
-| 1,0,4 | Rated kW |
-| 1,0,5 | Nominal Frequency |
-| 1,0,6 | Fuel Type |
-| 1,0,7 | Fuel Level Sensor |
-| 1,0,8 | Estimated Fuel In Tank |
-| 1,0,9 | Engine Displacement |
-| 1,0,10 | Ambient Temperature Sensor |
-| 1,0,11 | kW Hours in last 30 days |
-| 1,0,12 | Fuel Consumption in last 30 days |
-| 1,0,13 | Total Power Log Fuel Consumption |
-| 1,0,14 | Run Hours in last 30 days |
-| 1,1,0 | Calibrate Current 1 |
-| 1,1,1 | Calibrate Current 2 |
-| 1,1,2 | Calibrate Volts |
-| 1,1,3 | Nominal Line Voltage |
-| 1,1,4 | Rated Max Power |
-| 1,1,5 | Param Group |
-| 1,1,6 | Voltage Code |
-| 1,1,7 | Phase |
-| 1,1,8 | Hours of Protection |
-| 1,1,9 | Volts Per Hertz |
-| 1,1,10 | Gain |
-| 1,1,11 | Target Frequency |
-| 1,1,12 | Target Voltage |
-| 1,2,0 | Exercise Time |
-| 1,2,1 | Exercise Duration |
-| 1,3,0 | Air Filter Service Due |
-| 1,3,1 | Oil and Oil Filter Service Due |
-| 1,3,2 | Spark Plug Service Due |
-| 1,3,3 | Battery Service Due |
-| 1,3,4 | Service A Due |
-| 1,3,5 | Service B Due |
-| 1,3,6 | Battery Check Due |
-| 1,3,7 | Total Run Hours |
-| 1,3,8 | Hardware Version |
-| 1,3,9 | Firmware Version |
+| 1.0.0 | Model |
+| 1.0.1 | Generator Serial Number |
+| 1.0.2 | Controller Detected |
+| 1.0.3 | Nominal RPM |
+| 1.0.4 | Rated kW |
+| 1.0.5 | Nominal Frequency |
+| 1.0.6 | Fuel Type |
+| 1.0.7 | Fuel Level Sensor |
+| 1.0.8 | Estimated Fuel In Tank |
+| 1.0.9 | Engine Displacement |
+| 1.0.10 | Ambient Temperature Sensor |
+| 1.0.11 | kW Hours in last 30 days |
+| 1.0.12 | Fuel Consumption in last 30 days |
+| 1.0.13 | Total Power Log Fuel Consumption |
+| 1.0.14 | Run Hours in last 30 days |
+| 1.1.0 | Calibrate Current 1 |
+| 1.1.1 | Calibrate Current 2 |
+| 1.1.2 | Calibrate Volts |
+| 1.1.3 | Nominal Line Voltage |
+| 1.1.4 | Rated Max Power |
+| 1.1.5 | Param Group |
+| 1.1.6 | Voltage Code |
+| 1.1.7 | Phase |
+| 1.1.8 | Hours of Protection |
+| 1.1.9 | Volts Per Hertz |
+| 1.1.10 | Gain |
+| 1.1.11 | Target Frequency |
+| 1.1.12 | Target Voltage |
+| 1.2.0 | Exercise Time |
+| 1.2.1 | Exercise Duration |
+| 1.3.0 | Air Filter Service Due |
+| 1.3.1 | Oil and Oil Filter Service Due |
+| 1.3.2 | Spark Plug Service Due |
+| 1.3.3 | Battery Service Due |
+| 1.3.4 | Service A Due |
+| 1.3.5 | Service B Due |
+| 1.3.6 | Battery Check Due |
+| 1.3.7 | Total Run Hours |
+| 1.3.8 | Hardware Version |
+| 1.3.9 | Firmware Version |
 
 Values for H-100 and G-Panel controllers:
 
