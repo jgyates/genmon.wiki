@@ -965,9 +965,11 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     # to make the path be Home/generator.
     # root_topic =
 
-    # Optional. This value, if true will return numeric values in the Status topic
-    # as a JSON string which can be converted to an object with integer or float
-    # values. This applies to items in on the Status page only.
+    # Optional. This value, if true will return numeric values in the Status
+    # topic as a JSON string which can be converted to an object with integer
+    # or float values. This applies to items in on the Status, Maintenance and
+    # Outage page for Evolution and Nexus models and the Status page for
+    # Industrial models.
     numeric_json = False
 
     # Optional. By default the program will attempt to export all text data that
