@@ -37,7 +37,7 @@ The setexercise command can not set an exercise time that is within a few minute
 
 The settime command will set the generator time to the time of the Raspberry Pi. If you Raspberry Pi is setup to your correct time zone and your Linux distribution (e.i. Raspbian ) uses network time protocol (NTP) then this will set your generator time to the accurate time. Since the register interface to the generator controller does not expose seconds, genmon.py will wait until the Raspberry Pi time seconds are zero before setting the command. This allow the time to be accurate within a minute and the seconds that are off from the exact time are consistent. For this reason the time may not be update for one minute when this command is used.
 
-The program uses the file genmon.conf to for configuration data. typical use is to install the software and edit the settings vis the web interface. By default the *.conf files used to configure genmon.py and the other associated programs is located in the /etc/genmon/ directory. genmon.py uses the following modules so they are external dependencies of the program and they will need to be installed before running the program. These modules are installed via the [genmonmaint.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonmaintsh) program.:
+The program uses the file genmon.conf for configuration data. Typical use is to install the software and edit the settings vis the web interface. By default the *.conf files used to configure genmon.py and the other associated programs is located in the /etc/genmon/ directory. genmon.py uses the following modules so they are external dependencies of the program and they will need to be installed before running the program. These modules are installed via the [genmonmaint.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonmaintsh) program.:
 
 * [crcmod](https://pypi.python.org/pypi/crcmod) - used for MODBUS CRC calculation.
 * [pyserial](https://pypi.python.org/pypi/pyserial/2.7) - used for serial communication.
@@ -923,7 +923,7 @@ Modify the /etc/genmon/genloader.conf file to start and stop the app.
 
 ## genmqtt.py (optional)
 
-genmqtt.py is a python program that allow genmon data to be imported into a MQTT broker server. MQTT is a messaging standard frequently used in Home Automation application like Home Assistant and others. The program is configured by copying the file genmqtt.conf into the /etc/genmon/ directory and modifying the file to match your system and mqtt server settings. The genmqtt.conf file has the following parameters.
+genmqtt.py is a python program that allow genmon data to be imported into a MQTT broker server. MQTT is a messaging standard frequently used in Home Automation application like Home Assistant and others. The program is configured by copying the file genmqtt.conf into the /etc/genmon/ directory and modifying the file to match your system and MQTT server settings. The genmqtt.conf file has the following parameters.
 
     [genmqtt]
 
@@ -994,6 +994,14 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     # and Required are the valid options. Required is the default.
     cert_reqs = None
 
+
+In addition to publishing genmon data to MQTT topics, the ability to send commands to genmon the MQTT topic "generator/command" (or root_topic/command). The software will subscribe to this topic. Any data published to this topic will be sent to genmon as a command. For example, if the following is published :
+
+        publish:
+            topic: "generator/command"
+            payload : "setremote start"
+
+The above will start an Evolution controller. For more commads see [the genmon.py overview.](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonpy-required)
 
 The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
 
