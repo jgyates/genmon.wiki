@@ -999,7 +999,7 @@ In addition to publishing genmon data to MQTT topics, the ability to send comman
 
         publish:
             topic: "generator/command"
-            payload : "setremote start"
+            payload : "setremote=start"
 
 The above will start an Evolution controller. For more commads see [the genmon.py overview.](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonpy-required)
 
