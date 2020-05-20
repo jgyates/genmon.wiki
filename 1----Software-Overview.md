@@ -696,6 +696,15 @@ Note that this file may be edited to change to make other supplied programs star
 
 The second command line parameter is only used if you are running multiple instances of genmon. The second parameter is the full path to the configruation directory.
 
+usage: 
+
+    ./startgenmon.sh <options> start|stop|restart|hardstop
+
+    valid options:
+       -h      display help
+       -c      path of config files
+       -p      Specifiy 2 or 3 for python version. 2 is default
+
 ## genloader.py (optional)
 
 The genloader.py program is used to start and stop genmon and the supporting programs. genloader.py is typically called from the script file [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh) when the system boots.
