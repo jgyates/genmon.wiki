@@ -2,21 +2,19 @@ This project has been developed and tested with a Raspberry Pi 3 as the base pla
 
 In development and testing I used the Raspberry Pi3 with built in WiFi. Depending on your WiFi signal and your generator proximity to the access point your results may vary.
 
-You can build your own hardware, however some people has asked for pre-assembled units. These are [available on e-bay](https://github.com/jgyates/genmon/wiki#pre-assembled-hardware).
-
 Below is a list of hardware that I used. Since your generator may be different and your network will be different you will need to validate these for your setup.
 
 * Raspberry PI 3 and SD Card. A Class 10 SD card is recommended. Speeds below a class 10 will affect performance in file system reads and writes and you may experience timeouts on the web interface with a slower card.
 * Powering your Pi
-    * Option 1: [Generator Battery to USB Power Supply](https://smile.amazon.com/gp/product/B01DYE54LI/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1) - Power supply for the Raspberry Pi is attached to battery on the generator. 
+    * Option 1: [Generator Battery to USB Power Supply](https://smile.amazon.com/gp/product/B01DYE54LI/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1) - Power supply for the Raspberry Pi is attached to battery on the generator.
     * Option 2 - If you use Ethernet instead of Wifi you can power your pi via PoE with [this](https://www.amazon.com/gp/product/B01MDLUSE7/) adapter, assuming you have a PoE injector or PoE Switch.
     * Option 3 - Power your Pi from the controller connector via the GPIO connector.The wiki page on [making a cable](https://github.com/jgyates/genmon/wiki/3.1--Making-a-Cable) has additional details on the controller pinout.
-  
-NOTE: Some people have reported undervoltage errors on the Pi 3 (not the Pi Zero) when powering through the controller connector. While this has not been reported to prevent the application from running it may not be an ideal way to power the Pi. See [this](https://github.com/jgyates/genmon/issues/106) issue for more details.
-  
-NOTE: If using the Battery to USB Power Supply to power your pi, you may want to consider replacing the 7.5A fuse that comes with the power supply to a lower value. I have a 2A fuse in mine. This will help protect your pi if surges occur due to a nearby lightening strike. 
 
-Regardless of the method you use to power your pi, you must ensure that you your pi and the generator controller are sharing a common ground. If you use a two prong wall adapter to power your pi you will likely see CRC errors unless you connect ground from the controller through your cable insuring your Pi and Controller share a common ground. I opted for USB power connected to the battery. 
+NOTE: Some people have reported undervoltage errors on the Pi 3 (not the Pi Zero) when powering through the controller connector. While this has not been reported to prevent the application from running it may not be an ideal way to power the Pi. See [this](https://github.com/jgyates/genmon/issues/106) issue for more details.
+
+NOTE: If using the Battery to USB Power Supply to power your pi, you may want to consider replacing the 7.5A fuse that comes with the power supply to a lower value. I have a 2A fuse in mine. This will help protect your pi if surges occur due to a nearby lightening strike.
+
+Regardless of the method you use to power your pi, you must ensure that you your pi and the generator controller are sharing a common ground. If you use a two prong wall adapter to power your pi you will likely see CRC errors unless you connect ground from the controller through your cable insuring your Pi and Controller share a common ground. I opted for USB power connected to the battery.
 
 * [This is the enclosure that is used.](https://smile.amazon.com/gp/product/B005UPAN0W/ref=oh_aui_detailpage_o01_s00?ie=UTF8&psc=1)
     This may be to large for some smaller air-cooled generators:
@@ -57,4 +55,3 @@ I used a molex connector on my enclosure and routed the two wires to a break-out
 ## Creating a Cable
 
 See the [project wiki](https://github.com/jgyates/genmon/wiki/3.1--Making-a-Cable) for info on creating a cable, including alternate methods that do not require using a crimping tool.
-
