@@ -27,4 +27,7 @@
 
 11) The Evolution 2.0 controller has show that at times it will report what appears to be random data from modbus registers 0001. Genmon will send an email notice if this register changes. Due to what is believed to be a bug in the Evolution firmware there is an option to disable unknown values from being reported in register 0001 for Evolution 2.0 controllers ("Ignore Unknown Values") on the advanced page. This is an option instead of the default behavior as I am not 100% certain that this data is not intended for some purpose with the new Evolution 2.0 controller. To know for sure I would need additional data about the issue and does it correspond to some other event on the 2.0 controller (i.e. firmware update, wifi status, etc)
 
+12) Once genmon is installed the python files can not be moved without manually updating the crontab file for the root user. If you move the python files then the crontab entry will not point to the correct path and genmon will not start on boot automatically. If you rename the user pi this will also rename the /home/pi directory so if you rename the pi user then you will need to manually edit the crontab for root to correct the /home/pi/genmon path.
+
+
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.
