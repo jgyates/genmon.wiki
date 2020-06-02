@@ -305,6 +305,28 @@ These options are used for configuration and enabling debugging. genmon.conf has
     #            favicon=http://www.google.com/favicon.ico
     favicon =
 
+    # (Optional) This parameter will allow the use of LDAP authentication. All
+    # of the LDAP options can only be configured manually in genmon.conf. This
+    # value will look like ldap://myserver.mydomain.com
+    # The ldap_base and either admin or readonly groups must be specified. If
+    # you do not understand any of these terms then you probably should ignore
+    # the ldap options.
+    ldap_server =
+
+    # (Optional) This parameter is required to use ldap and will look like
+    # dc=mydomain,dc=com
+    ldap_base =
+
+    # (Optional) When using LDAP, this parameter specifies the group users
+    # must belong to for admin rights to genmon. This is a short name
+    # such as "GenmonAdmins"
+    ldap_admingroup =
+
+    # (Optional) When using LDAP, this parameter specifies the group users
+    # must belong to for readonly rights to genmon. This is a short name
+    # such as "GenmonReadOnly"
+    ldap_readonlygroup =
+    
     # A user defined URL link to include in status emails sent from the
     # software when the generator status changes
     user_url =
@@ -696,7 +718,7 @@ Note that this file may be edited to change to make other supplied programs star
 
 The second command line parameter is only used if you are running multiple instances of genmon. The second parameter is the full path to the configruation directory.
 
-usage: 
+usage:
 
     ./startgenmon.sh <options> start|stop|restart|hardstop
 
