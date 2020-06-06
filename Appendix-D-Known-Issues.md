@@ -14,7 +14,7 @@
  * For Evolution Liquid Cooled controllers, the software will modifies the calculation slightly. Current Output = (Modbus Register Values / currentdivider) + currentoffset). The default values of current divider is 0.425
  and the default value of current offset is -323.31. These values may need to be changed depending on your generator. The default values were calculated using a 48kW generator. The modbus register is 0058.
 
- * Evolution 22kw controllers do not have a means to measure current to the reported power consumption on these units is invalid. Power consumption reporting can be disabled on the settings page with the "Disable Power / Current Display" setting.
+ * Evolution 22kw controllers do not have a means to measure current therefore the reported power consumption on these units is invalid. Power consumption reporting can be disabled on the settings page with the "Disable Power / Current Display" setting.
 
 6) ***Some 2008 and Earlier Residential Models***- Some models from around 2008 have a controller that looks a lot like a Nexus controller, except they do not have the word "Nexus" on the front. [This picture](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/2008-PreNexusController.jpg) shows the controller. Testing has shown that these controllers respond over the serial link in a non-modbus compatible way. To support these controllers you must set "Modbus slave transmit address" on the advanced setting page in the web interface (or response_address in /etc/genmon.conf).
 
