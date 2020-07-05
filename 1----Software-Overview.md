@@ -1382,6 +1382,7 @@ The gentemp app will enumerate the above type 1 wire sensors. If you wish to bla
 
 The temperature read from the sensor will ve displayed on the Status page of the web interface. Each sensor will be displayed with either the device name (e.g. 3b-2c880b6ab007) or with a name of your choosing from the device_labels setting in the conf file.
 
+This module was tested with the hardware from [this project](https://github.com/lmamakos/RPi-pHat-Thermocouple).
 
 ## /OtherApps/kwlog2csv.py (Optional)
 
