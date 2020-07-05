@@ -326,7 +326,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # must belong to for readonly rights to genmon. This is a short name
     # such as "GenmonReadOnly"
     ldap_readonlygroup =
-    
+
     # A user defined URL link to include in status emails sent from the
     # software when the generator status changes
     user_url =
@@ -1334,6 +1334,51 @@ This will display all values for a genmon system at IP address 192.168.1.10:
 This will display the value of the switch on an Evolution / Nexus system using the same IP address as above:
 
     snmpget -v2c -c public 192.168.1.10 .1.3.6.1.4.1.9999.0.0.0.0
+
+## gentemp.py (optional)
+
+gentemp.py is a python program that allow data from 1 wire temperature sensors to be imported into genmon. The program is configured by copying the file gentemp.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentemp.conf file has the following parameters.
+
+    [gentemp]
+
+    # number of seconds between polls for generator data.
+    poll_frequency = 2
+
+    # command separated list of device names or partial device names to exclude
+    # when enumerating one wire temperature devices
+    blacklist =
+
+    # include more info in gentemp.log for debugging purposes.
+    # default to False to save on the SD card life
+    debug =  False
+
+    # command separated list of labels for temperature devices found
+    # devices excluded by blacklist will not be included.
+    # NOTE: DS18B20 devices are enumerated first, then type K thermocouples are
+    # enumerated. Device labels are in that order.
+    device_labels =
+
+    # use metric units in diplay
+    use_metric = False
+
+
+Modify the /etc/genmon/genloader.conf file to start and stop the app. The web app will do this for you on the add-ons page.
+
+NOTE: One wire temperature sensosrs are supported in two varieties, DS18B20 and Type K thermocouples. They are enumerated by Linux in the following file paths:
+
+    DS18B20:
+      /sys/bus/w1/devices/28-00000bc558d8/w1_slave
+
+The name 28-00000bc558d8 above is the device name and will be unique for each device on the system.
+
+    Type K thermocouple:
+      /sys/bus/w1/devices/w1_bus_master1/3b-2c880b6ab007/w1_slave
+
+The name 3b-2c880b6ab007 above is the device name and will be unique for each device on the system.
+
+The gentemp app will enumerate the above type 1 wire sensors. If you wish to black list any of the devices in the system (have gentemp.py ignore them) the just put the name (e.g. 3b-2c880b6ab007) in the BlackList parameter above.
+
+The temperature read from the sensor will ve displayed on the Status page of the web interface. Each sensor will be displayed with either the device name (e.g. 3b-2c880b6ab007) or with a name of your choosing from the device_labels setting in the conf file.
 
 
 ## /OtherApps/kwlog2csv.py (Optional)
