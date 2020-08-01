@@ -314,6 +314,10 @@ These options are used for configuration and enabling debugging. genmon.conf has
     ldap_server =
 
     # (Optional) This parameter is required to use ldap and will look like
+    # mydomain
+    domain_netbios =
+    
+    # (Optional) This parameter is required to use ldap and will look like
     # dc=mydomain,dc=com
     ldap_base =
 
