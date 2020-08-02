@@ -14,6 +14,6 @@ Fuel consumption is not currently supported on Liquid Cooled Natural Gas generat
 
 On the advanced settings page (click the icon in the upper left twice for advanced settings) you can set the "Subtract Fuel" parameter to subtract from the fuel level reported in the tank to allow for estimating fuel levels on tank was that was not full when the software was initially setup.
 
-In addition, Industrial must have the three settings on the advanced page correctly set up for your specific controller: Fuel consumption rate at half the rated load, Fuel consumption at the fuel rated load, and the units of volume (gal, or cubic feet) the consumption parameters. These parameters are located on the advanced page.
+In addition, Industrial must have the three settings on the advanced page correctly set up for your specific controller: Fuel consumption rate at half the rated load, Fuel consumption at the full rated load, and the units of volume (gal, or cubic feet) the consumption parameters. These parameters are located on the advanced page.
 
 ***NOTE*** Evolution Liquid Cooled Diesel Units have a fuel sensor that can be used for the Fuel Gauge. To enable this see the settings page.
