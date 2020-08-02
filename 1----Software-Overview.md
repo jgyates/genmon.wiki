@@ -211,6 +211,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # (optional) - Use fuel level sensor for fuel gauge. This option if for
     # Evolution Liquid Cooled Diesel Units only. If enabled this option will use
     # the fuel level sensor for the web interface fuel gauge.
+    # This setting is also used on H and G Panel controllers
     usesensorforfuelgauge = True
 
     # (optional). This parameter will specify the full path of a file that will log
@@ -245,6 +246,14 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # applicable to the web app. This option requires python-openssl library
     # to be installed
     usehttps = False
+
+    # NOTE: It is possible to have a username/password login but not use SSL
+    # is you set usehttps true, useselfsignedcert=false, and set keyfile
+    # and certfile to a file that does not exist. This option is only
+    # applicable to the web app and is not presented in the settings UI.
+    # Be sure you understand the risks of utilizing a username and password
+    # in clear-text and do not use a username and password that you use
+    # on any ohter systems.
 
     # (Optional) This parameter is used with usehttps. If
     # userhttps is true, then this option will signal the type of certificate
@@ -316,7 +325,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # (Optional) This parameter is required to use ldap and will look like
     # mydomain
     domain_netbios =
-    
+
     # (Optional) This parameter is required to use ldap and will look like
     # dc=mydomain,dc=com
     ldap_base =
@@ -441,6 +450,15 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # Set to true if you use a HTS/MTS/STS transfer  switch to enable readiing
     # additional data from the switch
     hts_transfer_switch = False
+
+    # Must be 'gal' or 'cubic feet'. the units of the next two settings
+    fuel_units = gal
+    # the volume of fuel used in one hour at half the rated load. Set to zero
+    # to  disable fuel estimation
+    full_rate = 0.0
+    # the volume of fuel used in one hour at full rated load. Set to zero to
+    # disable fuel estimation
+    half_rate = 0.0
 
     #### END H-100 Specific Settings #######
 
