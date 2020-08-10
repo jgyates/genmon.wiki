@@ -1143,7 +1143,7 @@ The program takes no command line parameters. Modify the /etc/genmon/genloader.c
 
 gentankutil.py is a python program that will retrieve tank data from www.tankutility.com and integrate it with genmon. The program is configured by copying the file gentankutil.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentankutil.conf file has the following parameters.
 
-    [gentankdata]
+    [gentankutil]
     # number of minutes between polls for tank data. Note, if the API is
     # called too often and error may occur in an attempt to limit the traffic
     # by tankutility.com.
@@ -1165,6 +1165,33 @@ gentankutil.py is a python program that will retrieve tank data from www.tankuti
 
 
 The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
+
+Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
+
+## gentankdiy.py (optional)
+
+gentankdiy.py is a python program that will retrieve tank data from a custom fuel gauge sensor and integrate it with genmon. The program is configured by copying the file gentankdiy.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentankdiy.conf file has the following parameters.
+
+    [gentankdiy]
+    # number of minutes between polls for tank data.
+    poll_frequency = 60
+
+    # I2C address of ADC, default is 0x48 or 72 decimal
+    # this vaue must be a decimal integer
+    i2c_address = 72
+
+
+    # I2C channel, default is 1. Raspberry pi I2C on GPIO header is channel 1
+    # This value must be a decimal integer
+    i2c_channel = 1
+
+    # millivolts per step. Calibration constant for ADC conversion
+    # This value must be a decimal integer
+    mv_per_step = 125
+
+Modify the /etc/genmon/genloader.conf file to start and stop the app.
+
+More info in the sensor circuiut can be found [here](https://github.com/jgyates/genmon/wiki/Appendix-L-Adding-a-Propane-Fuel-Gauge-to-Genmon).
 
 Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
 
