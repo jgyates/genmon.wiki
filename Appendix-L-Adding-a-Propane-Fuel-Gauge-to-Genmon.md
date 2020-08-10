@@ -1,4 +1,3 @@
-Adding a propane fuel Gauge to GENMON.
 
 Thanks to @zekyl314 for the following:
 
