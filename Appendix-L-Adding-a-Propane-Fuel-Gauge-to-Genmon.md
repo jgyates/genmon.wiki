@@ -32,4 +32,4 @@ You can validate your hardware is working by using the program i2cget from the c
 
 The C code referenced in the link above has been modified and ported to python and is not integrated into genmon as an [add on program](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gentankdiypy-optional).
 
-For this gauge, 5 volts output is 100% full tank and zero volts is 0% full. The program will read the data and import it into genmon to display a gauge on the web interface. Emails will be sent when the fuel is below 20% and again at 10%.
+For this gauge, 5 volts output is 100% full tank and zero volts is 0% (empty). The program will read the data and import it into genmon to display a gauge on the web interface. Emails will be sent when the fuel is below 20% and again at 10%.
