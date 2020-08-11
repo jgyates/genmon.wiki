@@ -1180,7 +1180,6 @@ gentankdiy.py is a python program that will retrieve tank data from a custom fue
     # this vaue must be a decimal integer
     i2c_address = 72
 
-
     # I2C channel, default is 1. Raspberry pi I2C on GPIO header is channel 1
     # This value must be a decimal integer
     i2c_channel = 1
@@ -1188,6 +1187,9 @@ gentankdiy.py is a python program that will retrieve tank data from a custom fue
     # millivolts per step. Calibration constant for ADC conversion
     # This value must be a decimal integer
     mv_per_step = 125
+
+    # multiplier to convert volts to percentage, for 5V range this is 20.0
+    volts_to_percent_multiplier = 20.0
 
 Modify the /etc/genmon/genloader.conf file to start and stop the app.
 
