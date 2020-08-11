@@ -28,7 +28,7 @@ This allows you to veryif the ADS1115 was connected at address 0x48.
 
 You can validate your hardware is working by using the program i2cget from the command line (installed with I2C tools). To test the ADC you can use a 1.5 AA battery and a pair of batteries for 3.0 volts to validate the readings were correct.
 
-    sudo i2cget -y 1 0x48
+    sudo i2cget -y 1 0x48 0
 
 The C code referenced in the link above has been modified and ported to python and is not integrated into genmon as an [add on program](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gentankdiypy-optional).
 
