@@ -1,7 +1,7 @@
 
 Thanks to @zekyl314 for the following:
 
-While there are other propane tank monitors you can purchase, you can also create one of your own. The first step is to get a guage that is compatible with your tank. For this project the tank already had the gauge at [this link](https://rochestergauges.com/product/r3d-lp/). It is possible to change your tanks physical gauge however the tank must be empty to change the gauge.
+While there are other propane tank monitors you can purchase, you can also create one of your own. The first step is to get a guage that is compatible with your tank. For this project the tank already had the gauge at [this link](https://rochestergauges.com/product/r3d-lp/). If you are interestedin in changing your tank gauge see [this guide](https://www.generac.com/GeneracCorporate/media/Library/content/all-products/parts-and-accessories/Tank%20Utility/Generac-Dial-Replacement-Guide.pdf).
 
 The tank reference above has the ability read the gauge via a sensor like [this one](https://rochestergauges.com/product/ds-1828/).
 
