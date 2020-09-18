@@ -50,9 +50,7 @@ You can make calls to the web server. For example if you pi is at IP address 192
 
         http://192.168.1.10:8000/cmd/status_json
 
-The different commands are listed in the code at this location:
-
-        https://github.com/jgyates/genmon/blob/master/genmon.py#L482
+The different commands are listed in the code at this [location](https://github.com/jgyates/genmon/blob/master/genmon.py#L482)
 
 Another command of interest would be the "getbase" command:
 
