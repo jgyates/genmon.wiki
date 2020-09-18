@@ -23,3 +23,47 @@ The Generator Monitor can display end user data on the Monitor page in the Web I
 
 ## Home Automation
 There are a few folks who have integrated Genmon with some home automation software like NodeLink and Home Assistant. For more info search the issues in this project for the "automation" label. To better integrate with home automation software, the program [genmqtt.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmqttpy-optional) was created to import genmon data into a MQTT broker. MQTT is a transport protocol that is used in "Internet of Things" (IoT) and Home Automation applications.
+
+## Web API
+
+If you have setup secure http with a username and password you can login like this:
+
+    import requests
+    url = 'https://192.168.1.10'    # change to your pi IP address
+    values = {'username': 'myusername',   # change myusername to your username
+              'password': 'mypassword'}   # change mypassword to your password
+
+    try:
+        session = requests.Session()
+        # disable SSL checking for self signed keys
+        # remove if using user generated keys
+        session.verify = False  
+        r = session.post(url, data=values)
+        #print r.text
+        # get the status data via the same session we used to login
+        r = session.get(url + "/cmd/status_json")
+        print r.text
+    except Exception as e1:
+        print ("Error: " + str(e1))
+
+You can make calls to the web server. For example if you pi is at IP address 192.168.1.10 you can make use this url:
+
+        http://192.168.1.10:8000/cmd/status_json
+
+The different commands are listed in the code at this location:
+
+        https://github.com/jgyates/genmon/blob/master/genmon.py#L482
+
+Another command of interest would be the "getbase" command:
+
+        http://192.168.1.10:8000/cmd/getbase
+
+This is command is used to change the colors of the menu on the web interface. It returns one of the following states:
+
+        ALARM, SERVICEDUE,EXERCISING, RUNNING,RUNNING-MANUAL,OFF, or READY
+
+You can get all the info that is displayed in the web app with these commands:
+
+         status_json, maint_json, outate_json, logs_json, monitor_json
+
+If you enter the url with your ip address in your browser you will see the output in JSON format. This can easily be used in most programming languages hat support sockets and JSON.
