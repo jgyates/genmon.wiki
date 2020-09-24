@@ -34,7 +34,7 @@ You will need to edit the crontab file by typing:
 You can specify the nano editor if you are prompted, then add a line similar to this one for each instance of genmon:
 
 
-    @reboot sleep 30 && /bin/bash /home/pi/genmon/startgenmon.sh start /home/pi/generator1/
+    @reboot sleep 30 && /bin/bash /home/pi/genmon/startgenmon.sh start -c /home/pi/generator1/
 
 
 Notice the last parameter is the folder of the configuration files. To exit the nano editor type Ctrl+X, then press Y to save.
