@@ -7,5 +7,6 @@ Using a raspberry pi as an always connected monitoring device can be tough on yo
 
 [This page](https://ostechnix.com/how-to-write-log-files-in-ram-using-log2ram-in-linux/) describes how to install log2ram.
 
+## Setting up your Raspberry Pi without a monitor (Headless)
 
-
+If you have a good knowledge of networking and a knowkege of using the linux command line, you can setup your Raspberry Pi without using a monitor or keyboard. In a normal install you would initially use a keyboard and mouse to get the system up and running. [This article](https://hackernoon.com/raspberry-pi-headless-install-462ccabd75d0) describes how to setup a headless install.
