@@ -1341,6 +1341,7 @@ Values for H-100 and G-Panel controllers:
 | 0.0.22 | Air Fuel Duty Cycle |
 | 0.1.0 | Number of Active Alarms |
 | 0.1.1 | Number of Acknowledged Alarms |
+| 0.1.2 | Alarm List |
 | 0.2.0 | Battery Voltage |
 | 0.2.1 | Battery Charger Current |
 | 0.4.0 | Transfer Switch State |
