@@ -6,7 +6,7 @@ Below is a list of hardware that I used. Since your generator may be different a
 
 * Raspberry PI 3 and SD Card. A Class 10 SD card is recommended. Speeds below a class 10 will affect performance in file system reads and writes and you may experience timeouts on the web interface with a slower card.
 * Powering your Pi
-    * Option 1: [Generator Battery to USB Power Supply](https://smile.amazon.com/gp/product/B01DYE54LI/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1) - Power supply for the Raspberry Pi is attached to battery on the generator.
+    * Option 1: [Generator Battery to USB Power Supply](https://smile.amazon.com/gp/product/B01DYE54LI/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1) - Power supply for the Raspberry Pi is attached to battery on the generator. [This adapter](https://smile.amazon.com/HOMREE-Step-Down-Converter-Module-Charger/dp/B07ZQB6S3L/ref=sr_1_5?dchild=1&keywords=12v+to+5v+dc+converter+3a+usbc&qid=1601328672&sr=8-5) may be more applicable if you are using a Raspberry Pi4 as it has USB-C and 3A output.
     * Option 2 - If you use Ethernet instead of Wifi you can power your pi via PoE with [this](https://www.amazon.com/gp/product/B01MDLUSE7/) adapter, assuming you have a PoE injector or PoE Switch.
     * Option 3 - Power your Pi from the controller connector via the GPIO connector.The wiki page on [making a cable](https://github.com/jgyates/genmon/wiki/3.1--Making-a-Cable) has additional details on the controller pinout.
 
@@ -35,7 +35,7 @@ Regardless of the method you use to power your pi, you must ensure that you your
 * [3.3v TTL to RS232 for RPi](https://smile.amazon.com/gp/product/B00EJ9NAKA/ref=oh_aui_detailpage_o03_s00?ie=UTF8&psc=1) or [this one](https://www.amazon.com/dp/B072KJSS5C/ref=sspa_dk_detail_3?psc=1&pd_rd_i=B072KJSS5C&pd_rd_wg=Nd6FS&pd_rd_r=VZ5RZZSGJ0JP5JMS1AYK&pd_rd_w=UqGO1
 ). The second one has had some quality issues (two failures reported with new hardware). The critical thing here is that the converter must support RS-232 to 3.3V TTL. If it supports RS-232 to 5V TTL only then it will not work with the Pi. In general the converter would ideally use the MAX3232 or SP3232 chip.
 
-NOTE: [This project](https://github.com/lmamakos/RPi-pHat-Thermocouple) provides an isolated RS-232 interface with external temperature sensors which [genmon supports as an add on](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gentemp-optional). 
+NOTE: [This project](https://github.com/lmamakos/RPi-pHat-Thermocouple) provides an isolated RS-232 interface with external temperature sensors which [genmon supports as an add on](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gentemp-optional).
 
 * Break out DB-9 ([male](https://smile.amazon.com/gp/product/B00WW6YU5G/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1
 ) or [female](https://smile.amazon.com/gp/product/B01736DOS8/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1), depending on the above level converter you use)
