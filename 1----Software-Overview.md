@@ -1440,6 +1440,8 @@ The temperature read from the sensor will ve displayed on the Status page of the
 
 This module was tested with the hardware from [this project](https://github.com/lmamakos/RPi-pHat-Thermocouple).
 
+The issue thread on this program for this project is located [here](https://github.com/jgyates/genmon/issues/373).
+
 ## /OtherApps/kwlog2csv.py (Optional)
 
 This python program will extract the power log (if current output is supported by
