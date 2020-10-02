@@ -1051,6 +1051,11 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     # topic path
     remove_spaces = False
 
+    # unique identifier for each instance of genmon running. This can be any value
+    # if you are running one instance of genmon. Otherwise each instance must be
+    # unique
+    client_id = genmon
+
 In addition to publishing genmon data to MQTT topics, the ability to send commands to genmon the MQTT topic "generator/command" (or root_topic/command). The software will subscribe to this topic. Any data published to this topic will be sent to genmon as a command. For example, if the following is published :
 
         publish:
