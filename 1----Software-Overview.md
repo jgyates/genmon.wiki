@@ -1290,7 +1290,8 @@ where 9999 is the enterprise ID that change be modified, x represents the contro
 | 1.0.12 | Fuel Consumption in last 30 days |
 | 1.0.13 | Total Power Log Fuel Consumption |
 | 1.0.14 | Run Hours in last 30 days |
-| 1.0.15 | Estimated Hours of Fuel Remaining |
+| 1.0.15 | Estimated Hours of Fuel Remaining base on fixed load |
+| 1.0.16 | Estimated Hours of Fuel Remaining based on current load |
 | 1.1.0 | Calibrate Current 1 |
 | 1.1.1 | Calibrate Current 2 |
 | 1.1.2 | Calibrate Volts |
