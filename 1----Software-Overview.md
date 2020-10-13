@@ -1292,6 +1292,7 @@ where 9999 is the enterprise ID that change be modified, x represents the contro
 | 1.0.14 | Run Hours in last 30 days |
 | 1.0.15 | Estimated Hours of Fuel Remaining base on fixed load |
 | 1.0.16 | Estimated Hours of Fuel Remaining based on current load |
+| 1.0.17 | Fuel In Tank (Sensor) |
 | 1.1.0 | Calibrate Current 1 |
 | 1.1.1 | Calibrate Current 2 |
 | 1.1.2 | Calibrate Volts |
