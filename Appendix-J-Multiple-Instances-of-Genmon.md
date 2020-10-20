@@ -40,3 +40,19 @@ You can specify the nano editor if you are prompted, then add a line similar to 
 Notice the last parameter is the folder of the configuration files. To exit the nano editor type Ctrl+X, then press Y to save.
 
 Once you reboot all instances specified in the crontab should start.
+
+The following is a bash script that can be used to start multiple instances of genmon:
+
+    mygens=("1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15" "16" "17" "18" "19" "20" "21" "22")
+
+    for t in ${mygens[@]}; do
+        sudo bash /home/gen/genmon/startgenmon.sh restart -c /etc/genmon/gen$t/
+    done
+
+To stop you could do this:
+
+    mygens=("1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15" "16" "17" "18" "19" "20" "21" "22")
+
+    for t in ${mygens[@]}; do
+        sudo bash /home/gen/genmon/startgenmon.sh stop -c /etc/genmon/gen$t/
+    done
