@@ -2,6 +2,7 @@ GenMon supports multiple ways to export information to external applications. Ap
 
 
 * status_json - export generator status
+* status_num_json - export generator status in numeric format
 * outage_json - export outage information
 * maint_json - export maintenance information
 * monitor_json - export information about genmon
