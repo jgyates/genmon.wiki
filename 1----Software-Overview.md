@@ -1070,6 +1070,11 @@ The genmqtt.py program requires the paho-mqtt python library. To install this li
 
     sudo pip install paho-mqtt
 
+You can validate settings with the mosquitto_sub program, which is included with mosquitto MQTT server like this (assuming you have not changed the default root topic of 'generator'):
+
+    mosquitto_sub -h localhost -t generator/# -u username -P password
+
+
 ## genexercise.py (optional)
 
 genexercise.py is a python program that allow generators with Evolution or Nexus Controllers to have additional exercise functionality. The program is configured by copying the file genexercise.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genexercise.conf file has the following parameters.
