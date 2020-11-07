@@ -1072,7 +1072,7 @@ The genmqtt.py program requires the paho-mqtt python library. To install this li
 
 You can validate settings with the mosquitto_sub program, which is included with mosquitto MQTT server like this (assuming you have not changed the default root topic of 'generator'):
 
-    mosquitto_sub -h localhost -t generator/# -u username -P password
+    mosquitto_sub -h localhost -t generator/# -u username -P password -F %t:%p
 
 
 ## genexercise.py (optional)
