@@ -1209,6 +1209,11 @@ Note that once the application is started via the Add-Ons page in the web interf
 gentankdiy.py is a python program that will retrieve tank data from a custom fuel gauge sensor and integrate it with genmon. The program is configured by copying the file gentankdiy.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentankdiy.conf file has the following parameters.
 
     [gentankdiy]
+
+    # Must be either 1 or 2. Type 1 and Type 2 are documented here:
+    # https://github.com/jgyates/genmon/wiki/Appendix-L-Adding-a-Propane-Fuel-Gauge-to-Genmon
+    gauge_type = 1
+
     # number of minutes between polls for tank data.
     poll_frequency = 60
 
@@ -1220,6 +1225,7 @@ gentankdiy.py is a python program that will retrieve tank data from a custom fue
     # This value must be a decimal integer
     i2c_channel = 1
 
+    ######### Gauge Type 1 Settings ######################
     # millivolts per step. Calibration constant for ADC conversion
     # This value must be a decimal integer
     mv_per_step = 125
@@ -1227,9 +1233,49 @@ gentankdiy.py is a python program that will retrieve tank data from a custom fue
     # multiplier to convert volts to percentage, for 5V range this is 20.0
     volts_to_percent_multiplier = 20.0
 
+    ######### Gauge Type 2 Settings ######################
+    # This is for using the Hall Effect Infineon TLE5501 E0001 TMR-based angle sensor on an R3D propane tank dial
+    # For more info on this Hall Effect sensor see:
+    # www.infineon.com/cms/en/product/sensor/magnetic-sensors/magnetic-position-sensors/angle-sensors/tle5501-e0001/
+    # Either the ADS1015 or ADS1115 can be used for the A/D converter
+
+    # ADS1x15 inputs for the COS, SIN and VDD ref (optional), can be 0-4
+    adc_COS_inp = 0
+    adc_SIN_inp = 1
+    adc_VDD_inp = 2
+
+    # Table to convert angle to percent full for the tank,
+    # must have at least two entries, and can have up to 10
+    # (ang_pct_pnt_1-10)   Since most dials have
+    # 5, 10, 20, 30, 40, 50, 60, 70 and full readings,
+    # input the angle output from the sensor for each of these readings.
+    # DIY2TankSensorCalibrate.py can be used to easily create this table
+    #
+    #                  Angle  Percent
+    ang_pct_pnt_1 =   149.02,   5.0
+    ang_pct_pnt_2 =   109.89,  10.0
+    ang_pct_pnt_3 =    68.87,  20.0
+    ang_pct_pnt_4 =    42.23,  30.0
+    ang_pct_pnt_5 =    19.40,  40.0
+    ang_pct_pnt_6 =     0.76,  50.0
+    ang_pct_pnt_7 =   -18.79,  60.0
+    ang_pct_pnt_8 =   -41.72,  70.0
+    ang_pct_pnt_9 =  -140.23, 100.0
+
+
 Modify the /etc/genmon/genloader.conf file to start and stop the app.
 
-More info in the sensor circuiut can be found [here](https://github.com/jgyates/genmon/wiki/Appendix-L-Adding-a-Propane-Fuel-Gauge-to-Genmon).
+More info in the sensor circuiuts used for each gauge type can be found [here](https://github.com/jgyates/genmon/wiki/Appendix-L-Adding-a-Propane-Fuel-Gauge-to-Genmon).
+
+For Type 2 sensor, see comment above the ‘ang_pct_pnt_x’ on how to create the calibration table for your installation.  The program DIY2TankSensorCalibrate.py is in the ~/genmon/OtherApps directory and needs to be run from that folder.
+
+      sudo python DIY2TankSensorCalibrate.py
+
+By default this will modify the file /etc/genmon/gentankdiy.py however you can specify a different config file location with the -c command line option.
+
+      sudo python DIY2TankSensorCalibrate.py -c /etc/genmon/
+
+To use the DIY2TankSensorCalibrate.py program you need the tank gauge connected to your raspberry pi (not on the tank yet) and DIY2TankSensorCalibrate will ask you (options 3 and 4) to move the tank gauge dial pointer to specific places.  This can easily be done by holding a small magnet near the dial and moving it around until you get the tank gauge dial pointer pointing to the desired setting. The program will update the cofig file with the appropriate settings.
 
 Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
 
