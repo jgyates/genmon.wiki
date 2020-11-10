@@ -1,12 +1,12 @@
 
-# Adding A Propan Fuel Gauge to Genmon
+# Adding A Propane Fuel Gauge to Genmon
 
 [This third party tank monitor](https://tankutility.com/generac-propane-tank-monitors-tank-utility/) is compatible with genmon via the External Tank Fuel Monitor (tankutility) Add On. In addition there are two options for building your own tank gauge monitor that is compatible with genmon.
 
 ## DIY Tank Method 1
 Thanks to @zekyl314 for the following:
 
-While there are other propane tank monitors you can purchase, you can also create one of your own. The first step is to get a guage that is compatible with your tank. For this project the tank already had the gauge at [this link](https://rochestergauges.com/product/r3d-lp/). If you are interestedin in changing your tank gauge see [this guide](http://gens.generac.com/GeneracCorporate/media/Library/content/all-products/parts-and-accessories/Tank%20Utility/Generac-Dial-Replacement-Guide.pdf).
+While there are other propane tank monitors you can purchase, you can also create one of your own. The first step is to get a guage that is compatible with your tank. For this project the tank already had the gauge at [this link](https://rochestergauges.com/product/r3d-lp/). If you are interested in changing your tank gauge see [this guide](http://gens.generac.com/GeneracCorporate/media/Library/content/all-products/parts-and-accessories/Tank%20Utility/Generac-Dial-Replacement-Guide.pdf).
 
 The tank reference above has the ability read the gauge via a sensor like [this one](https://rochestergauges.com/product/ds-1828/).
 
