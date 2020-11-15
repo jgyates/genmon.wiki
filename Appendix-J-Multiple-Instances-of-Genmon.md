@@ -12,8 +12,9 @@ The default settings for the initial installation uses the following relevant pa
 * /etc/genmon/genmon.conf - server_port = 9082
 * /etc/genmon/genmon.conf - loglocation = /var/log/
 * /etc/genmon/genmon.conf - http_port = 8000 (or https_port=443 if secure web interface is used)
+* /etc/genmon/genmon.conf - multi_instance = True
 
-the three parameters listed above and the location of all of the configuration files ***must*** be unique for each instance of gennmon.
+The firr three parameters listed above and the location of all of the configuration files ***must*** be unique for each instance of gennmon. The final parameter (multi_instance) must be True in all copies of genmon.conf
 
 To create a separate instance of genmon you will need to address 2 and 3 from the list above for ***each*** new instance of genmon.
 
