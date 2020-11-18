@@ -30,5 +30,6 @@
 
 12) Once genmon is installed the python files can not be moved without manually updating the crontab file for the root user. If you move the python files then the crontab entry will not point to the correct path and genmon will not start on boot automatically. If you rename the user pi this will also rename the /home/pi directory so if you rename the pi user then you will need to manually edit the crontab for root to correct the /home/pi/genmon path.
 
+13) Some Nexus Liquid cooled models report the frequency differently. If your frequency is report incorrectly (half or doubled the expected value), try changing the "Use Nexus Legacy Frequency" setting on the advnaced page.
 
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.
