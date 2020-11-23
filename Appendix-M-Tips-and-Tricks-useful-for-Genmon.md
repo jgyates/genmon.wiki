@@ -20,3 +20,6 @@ On the About page of the web interface there is a mechanism to backup your genmo
 
 ## Add a script to reconnect WiFi
 [This script](https://gist.github.com/mharizanov/5325450) can be used to reconnect the wifi on a linux based system if the wifi signal has been lost. The script can be executed via the a crontab entry so the script is run every 5 minutes. If the script detects wifi is not connected it will attempt to reconnect. [This thread](https://github.com/jgyates/genmon/issues/457) has additional information on this topic.
+
+## Optical Isolation for longer RS-232 lengths
+[This thread](https://github.com/jgyates/genmon/issues/474) has info on using an optically isolated RS-232 link to resovled some RS-232 issue with the Evolution controller.
