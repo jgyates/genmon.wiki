@@ -29,25 +29,25 @@ The following assumes you are using the default settings (i.e. your config files
 
 First take the file that you downloaded from the web interface and transfer it to your pi. You can do this in a few different steps but I like to use the scp program. This commaond will copy the file genmon_backup.tar.gz to the /home/pi folder on a pi at IP address 192.168.1.10
 
- scp genmon_backup.tar.gz pi@192.168.1.10:./
+     scp genmon_backup.tar.gz pi@192.168.1.10:./
 
 Then log into the pi with ssh. You should log into the /home/pi directory if you log as the pi user. Once you are logged in type:
 
-  tar -xzf genmon_backup.tar.gz
+     tar -xzf genmon_backup.tar.gz
 
 This will unpack the archive file into a folder named genmon_backup. The contents of this folder should be copied to the /etc/genmon folder. You will need root privileges (sudo) since you are copying to the /etc/ folder.
 
- sudo cp ./genmon_backup/*.* /etc/genmon
+     sudo cp ./genmon_backup/*.* /etc/genmon
 
 Then restart genmon:
 
-   cd genmon
-   ./startgenmon.sh restart
+     cd genmon
+     ./startgenmon.sh restart
 
 or reboot
 
-   sudo reboot
+     sudo reboot
 
 The backup includes the power log, outage log, service journal, and all config files. If you only want the config files you can on copy the *.conf files.
 
-  sudo cp ./genmon_backup/*.conf /etc/genmon
+    sudo cp ./genmon_backup/*.conf /etc/genmon
