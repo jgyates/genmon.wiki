@@ -430,7 +430,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # with multiple Generators with one server. If true the genmon and the add on
     # programs will not check if and instance is already loaded.
     multi_instance = False
-    
+
     #### BEGIN H-100 / G-Panel Specific Settings  #######
     # This section is ignored for Nexus / Evolution
     # set this value to h_100 to enable H-100 mode or G-Panel mode. Blank or
