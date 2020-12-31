@@ -12,7 +12,7 @@ And then you can get certbot
 
 Since the genmon webserver is built into itself rather than running apache, you’ll need to do everything manually.
 
-     sudo certbot certonly –manually –preferred-challenges dns
+     sudo certbot certonly -manually --preferred-challenges dns
 
 When it asks for your domain name you enter the name of your genmon:
 
