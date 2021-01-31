@@ -1102,7 +1102,7 @@ You can validate settings with the mosquitto_sub program, which is included with
 
     mosquitto_sub -h localhost -t generator/# -u username -P password -F %t:%p
 
-The MQTT Last Will and Testiment topic is "generator/client_status" and the valid states are "Online" and "Offline".
+The MQTT Last Will and Testiment topic is "generator/client_status" and the valid states are "Online" and "Offline". The MQTT keep alive value is 60 seconds.
 
 ## genexercise.py (optional)
 
