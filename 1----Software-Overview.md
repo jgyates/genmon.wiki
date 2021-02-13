@@ -598,6 +598,8 @@ Where:
     -a  IP Address of your Pi running genmon.py or omit for localhost
     -c  path to the genmon.conf file (omit for the default of /etc/genmon/)
 
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
+
 ## gengpioin.py (optional)
 
 The program gengpioin.py is a console python application that will communicate with genmon.py and issue remote commands based on Raspberry Pi GPIO input pin. The application requires modules in the genmonlib directory. The program takes one command line argument of the IP address of the system that genmon.py is running (localhost is default). The program uses the internal pull up resistors in the Broadcom chipset on the Raspberry Pi. The program also uses the python module RPI.GPIO which comes already installed on most raspberry Pi distributions.
@@ -638,6 +640,9 @@ The program uses an option configuration file. If the file /etc/gengpioin.conf i
 
 [Example GPIO input circuit](http://elinux.org/RPi_GPIO_Interface_Circuits). Note: external pull up resistor is not needed as it is handled by the chipset.
 
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
+
+
 ## gengpioledblink.py (optional)
 
 This is a much simplified version of gengpio.py that drives just a single LED to give two possible outputs by controlling the number of ‘fast’ blinks. The program gengpioledblink.py is a console python application that will communicate with genmon.py and if genmon Monitor Health is OK, it will blink a LED connected to a GPIO pin on the Raspberry Pi, 1 long then 5 short blinks if all is OK or 1 long then 3 short blinks if not OK.
@@ -660,6 +665,7 @@ The file config gengpioledblink.conf file has the following format:
     # GPIO pin # that LED is connected to that is to be blinked
     ledpin=12
 
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 ## genlog.py (optional)
 
@@ -672,6 +678,8 @@ Example:
      python genlog.py -a 192.168.1.50 -f logfile.csv
 
 The application requires modules in the genmonlib directory. This program can be executed remotely (not on the Raspberry Pi) if the IP address of the Raspberry Pi is provided on the command line. If this program is executed as at boot from a crontab job you musty specify the full path of the output file (i.e. /home/pi/out.csv. If you execute this program locally you can use a relative path (i.e. ./out.csv).
+
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 ## /OtherApps/check_monitor_system.py
 
@@ -715,6 +723,8 @@ The web interface menu will change colors based on your generators status:
 * Black - Switch Off
 * Gray - Running in Manual
 * Dark Green (Blue / Green ) Running
+
+In normal instances, the genloader program is responsible for loading and unloading the application.
 
 ## /OtherApps/serialtest.py (optional)
 
@@ -760,7 +770,7 @@ To restart genmon and genserv use:
 
      ./startgenmon.sh restart
 
-Note that this file may be edited to change to make other supplied programs start or stop (i.e. gengpio.py and gengpioin.py). Also, if you do not wish to change the file permissions you can run the program like this:
+Also, if you do not wish to change the file permissions you can run the program like this:
 
      bash ./startgenmon.sh restart
 
@@ -814,6 +824,7 @@ genloader.py has the following command line arguments:
 For example, to restart all programs specified in conf file type:
 
      python genloader.py -r
+
 
 ## genmonmaint.sh
 
@@ -890,15 +901,9 @@ The following entries must be present in the gensms.conf file:
      #  number
      from_number = +1555XXXXXXX
 
-To run gensms.py as a background application type:
-
-     python gensms.py <IP Address or localhost> &
-
-To stop gensms.py type:
-
-     sudo pkill -f gensms.py
-
 Any errors will be logged to /etc/genmon/gensms.log
+
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 ## gensms_modem.py (optional)
 
@@ -941,15 +946,9 @@ The following entries must be present in the /etc/genmon/mymodem.conf file:
     # is not used.
     message_level = error
 
-To run gensms_modem.py as a background application type:
-
-     python gensms_modem.py <IP Address or localhost> &
-
-To stop gensms_modem.py type:
-
-     sudo pkill -f gensms_modem.py
-
 Any errors will be logged to /etc/genmon/gensms_modem.log
+
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 
 ## genpushover.py (Optional)
@@ -972,7 +971,7 @@ Copy genpushover.conf to /etc/genmon/ and configure as following:
 
   * pushsound - This is the custom sound field. I want my genmon to sound different than other alerts, so I don't choose the default. There is a link to the list of options in the .conf file.
 
-Modify the /etc/genmon/genloader.conf file to start and stop the app.
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 ## genslack.py (Optional)
 
@@ -994,13 +993,13 @@ Copy genslack.conf to /etc and configure as following:
 
 See /etc/genmon/genslack.conf for additional formatting details.
 
-To launch on boot, modify the /etc/genmon/genloader.conf file to enable the program to be stared by genloader.py
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 ## gensyslog.py (Optional)
 
 The gensyslog.py module will send generator notifications to the system log (syslog). The application requires modules in the genmonlib directory.
 
-Modify the /etc/genmon/genloader.conf file to start and stop the app.
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 ## genmqtt.py (optional)
 
@@ -1092,8 +1091,6 @@ In addition to publishing genmon data to MQTT topics, the ability to send comman
 
 The above will start an Evolution controller. For more commads see [the genmon.py overview.](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonpy-required)
 
-The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
-
 The genmqtt.py program requires the paho-mqtt python library. To install this library run the following command:
 
     sudo pip install paho-mqtt
@@ -1103,6 +1100,8 @@ You can validate settings with the mosquitto_sub program, which is included with
     mosquitto_sub -h localhost -t generator/# -u username -P password -F %t:%p
 
 The MQTT last will and testament topic is "generator/client_status" and the valid states are "Online" and "Offline". The MQTT keep alive value is 60 seconds.
+
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 ## genexercise.py (optional)
 
@@ -1156,7 +1155,6 @@ genexercise.py is a python program that allow generators with Evolution or Nexus
     # Set to true to use the generator time, otherwise use the system time
     use_gen_time = False
 
-The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
 
 The genexercise program will not replace the existing exercise functionality built into the controller, but it will add an additional exercise cycle. The additional exercise cycle can also exercise the transfer switch, have a warm up period and more variation in the exercise duration.
 
@@ -1165,6 +1163,8 @@ If bi-weekly frequency is selected, the exercise occurs on the next day specifie
 **NOTE**: The exercise functions provided by genexercise.py are implemented via modbus calls hosted on the raspberry pi. If you pi is shutdown properly with the "shutdown" command the exercise cycle will stop. If you pi unexpectedly loses power (i.e. unplugged) you will need to manually stop the exercise cycle if it is currently running.
 
 **NOTE**: Please note that like the built in exercise cycle, if your generator is in alarm the generator will not start until the alarm is reset.
+
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 ## genemail2sms.py (optional)
 
@@ -1179,7 +1179,7 @@ genemail2sms.py is a python program that will send short messages when the gener
 
     destination =
 
-The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 ## gentankutil.py (optional)
 
@@ -1206,7 +1206,7 @@ gentankutil.py is a python program that will retrieve tank data from www.tankuti
     tank_name =
 
 
-The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
 
@@ -1269,7 +1269,7 @@ gentankdiy.py is a python program that will retrieve tank data from a custom fue
     ang_pct_pnt_9 =  -140.23, 100.0
 
 
-Modify the /etc/genmon/genloader.conf file to start and stop the app.
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 More info in the sensor circuiuts used for each gauge type can be found [here](https://github.com/jgyates/genmon/wiki/Appendix-L-Adding-a-Propane-Fuel-Gauge-to-Genmon).
 
@@ -1304,7 +1304,7 @@ The program is configured by copying the file genalexa.conf into the /etc/genmon
     # The callback port for the echo speaker. Needs to be available
     port=52004
 
-The program takes no command line parameters. Modify the /etc/genmon/genloader.conf file to start and stop the app.
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 ***Note: Given that the generator takes more than a few seconds to start and stop, it is normal that the Echo speaker responds to a command stating that the "generator is not responding". It really is responding, just a few seconds slower than Echo is willing to wait. You will see on the Alexa app that after about 10 seconds, the status of the generator correctly reflects the command.***
 
@@ -1322,7 +1322,7 @@ gensnmp.py is a python program that allow genmon data to be exported via the SNM
     # to change this value
     enterpriseid = 9999
 
-Modify the /etc/genmon/genloader.conf file to start and stop the app. The web app will do this for you on the add-ons page.
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 SNMP V1 is supported. SNMP OIDs are mapped using a flexible method to avoid using a registered enterprise ID. The enterprise ID used for Genmon is configurable via the web interface or by editing the conf file. The format for the OID is:
 
@@ -1506,7 +1506,7 @@ gentemp.py is a python program that allow data from 1 wire temperature sensors t
     use_metric = False
 
 
-Modify the /etc/genmon/genloader.conf file to start and stop the app. The web app will do this for you on the add-ons page.
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 NOTE: One wire temperature sensosrs are supported in two varieties, DS18B20 and Type K thermocouples. They are enumerated by Linux in the following file paths:
 
