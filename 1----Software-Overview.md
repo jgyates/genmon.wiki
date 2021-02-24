@@ -1335,7 +1335,7 @@ SNMP V1 is supported. SNMP OIDs are mapped using a flexible method to avoid usin
 
      .1.3.6.1.4.1.9999.x.y
 
-where 9999 is the enterprise ID that change be modified, x represents the controller type (0 for Evolution and Nexus, 1 for H-100 / G-Panel) and y represents a variable number of decimals and digits based on the tables below. ***NOTE: Not all values are supported across all models. If the values does not show up on the web interface then your model does not support this value. If it shows up but is not in the table below the software does not export this value via SNMP at this time.*** The data exported vai SNMP mirros the data exported via the web interface.
+where 9999 is the enterprise ID that change be modified, x represents the controller type (0 for Evolution and Nexus, 1 for H-100 / G-Panel, 2 for PowerZone) and y represents a variable number of decimals and digits based on the tables below. ***NOTE: Not all values are supported across all models. If the values does not show up on the web interface then your model does not support this value. If it shows up but is not in the table below the software does not export this value via SNMP at this time.*** The data exported vai SNMP mirros the data exported via the web interface.
 
 | Ending OID (y) | Evolution / Nexus Data |
 | ------------- | ------------- |
@@ -1409,7 +1409,7 @@ where 9999 is the enterprise ID that change be modified, x represents the contro
 
 Values for H-100 and G-Panel controllers:
 
-| Ending OID (y) | H-100 / G-Panel Data |
+| Ending OID (y) | H-100 / G-Panel Data / PowerZone |
 | ------------- | ------------- |
 | 0.0.0 | Switch State |
 | 0.0.1 | Engine Status |
@@ -1434,12 +1434,12 @@ Values for H-100 and G-Panel controllers:
 | 0.0.20 | Voltage C-A |
 | 0.0.21 | Average Voltage |
 | 0.0.22 | Air Fuel Duty Cycle |
-| 0.1.0 | Number of Active Alarms |
-| 0.1.1 | Number of Acknowledged Alarms |
+| 0.1.0 | Number of Active Alarms (not on powerzone)|
+| 0.1.1 | Number of Acknowledged Alarms (not on powerzone)|
 | 0.1.2 | Alarm List |
 | 0.2.0 | Battery Voltage |
 | 0.2.1 | Battery Charger Current |
-| 0.4.0 | Transfer Switch State |
+| 0.4.0 | Transfer Switch State (not on powerzone)|
 | 0.3.0 | Monitor Time |
 | 0.3.1 | Generator Time |
 
