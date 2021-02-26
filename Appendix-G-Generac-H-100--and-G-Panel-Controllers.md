@@ -1,6 +1,7 @@
 
-## Generac H-100 and G-Panel Controller Support
+## Generac H-100, G-Panel and PowerZone Controller Support
 
+# H-100 or G-Panel
 The default configuration of the software supports the Evolution and Nexus controllers. To enable support for the H-100 or G-Panel Controller modify your /etc/genmon.conf file in the following way. Note that you can modify these parameters on the advanced page (click the icon in the upper right corner of the web interface twice for the advanced page).
 
 ***Change the Modbus address used*** - The modbus address used by the software can be changed in the /etc/genmon.conf file or on the advanced page. The default value is the address used by the Evolution and Nexus controllers so this parameter will need to be changed. The H-100 has a configurable modbus slave address, the default is 100 decimal ( 64 hex). Change the following entry in the configuration file:
@@ -16,4 +17,15 @@ The default configuration of the software supports the Evolution and Nexus contr
 ***Serial configuration*** - The software expects to communicate with the controller as the Modbus master, the controller is the slave. The software communicates at 9600 baud, no parity, 8 data bits and 1 stop bis. Typical use would utilize the RS-232 connection on the front of the controller.
 
  ***Other Parameters*** - All other H-100 specific parameters are set from the web interface Settings page.
-   
+
+## PowerZone
+The PowerZone controller has been tested with Modbus TCP. To enabler Modbus TCP support, on the Settings page these values must be set:
+
+     "Enable Serial over TCP/IP"  must be enabled
+     "Serial Server TCP/IP Address" must be set to the IP address of the PowerZone controller
+     "Serial Server TCP/IP Port" must be set to 502 for Modbus TCP compatibility
+     "Use Modbus TCP protocol" must be enabled.
+
+On the Advanced page (double click the gear icon in the top right of the web interface), then set "Controller Type" to "powerzone"
+
+The Powerzone controller must be on the same TCP/IP network as the pi.
