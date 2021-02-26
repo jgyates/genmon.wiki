@@ -12,7 +12,7 @@ The default configuration of the software supports the Evolution and Nexus contr
 
 ***The software supports both H-Panel and G-Panel generators. Use the "controllertype = h_100" setting for both types of generators.*** The software will detect the attached controller once "h_100" is selected.
 
-***Serial configuration*** - The software expects to communicate with the controller as the Modbus master, the controller is the slave. The software communicates at 9600 baud, no parity, 8 data bits and 1 stop bis. Typical use would utilize the RS-232 connection on the front of the controller.
+***Serial configuration*** - The software expects to communicate with the controller as the Modbus master, the controller is the slave. The software communicates at 9600 baud, no parity, 8 data bits and 1 stop bits. Typical use would utilize the RS-232 connection on the front of the controller.
 
  ***Other Parameters*** - All other H-100 specific parameters are set from the web interface Settings page.
 
