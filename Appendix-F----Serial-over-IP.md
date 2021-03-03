@@ -1,8 +1,15 @@
 ## Serial communications over TCP/IP
 
-If you want to use the Serial over TCP/IP feature you must have a device that is connected to the serial port that will transfer TCP/IP socket data to and from the serial port. Many companies make these devices. The device use in testing is the [USR-W610](https://www.usriot.com/products/serial-to-wifi-converter.html). This device is inexpensive and does work however the documentation and web based setup is a bit lacking due to the language translation to English from Chinese. These models have been tested and also work : USR-TCP232-410S and a USR-TCP232-306 
+The software communicates with the generator using the Modbus protocol. There are two protcol variants of Modbus: Modbus RTU and Modbus TCP. Modbus RTU is typeically used over a serial link and Modbus TCP is over a TCP/IP network. It is possible to transport Modbus RTU over TCP/IP. So this resuls in three options.
 
-The entries required for enabling serial over IP are in the [/etc/genmon.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-genmonpy) file. These entries can be updated in the file or via the web interface.
+1) Modbus RTU over serial
+2) Modbus RTU over TCP/IP (serial over TCP/IP. This includds the CRC found in Modbus RTU)
+3) Modbus TCP (addtional header is added to Modbus RTU and no Modbus CRC is used since TCP/IP has error checking)
+
+### Serial Over TCP/IP
+If you want to use the Serial over TCP/IP feature you must have a device that is connected to the serial port that will transfer TCP/IP socket data to and from the serial port. Many companies make these devices. The device use in testing is the [USR-W610](https://www.usriot.com/products/serial-to-wifi-converter.html). This device is inexpensive and does work however the documentation and web based setup is a bit lacking due to the language translation to English from Chinese. These models have been tested and also work : USR-TCP232-410S and a USR-TCP232-306
+
+The entries required for enabling serial over IP are in the [/etc/genmon.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-genmonpy) file or in the web interface.
 
 The following are the requirements for a Serial to IP device needed to be used by the software.
 
@@ -20,3 +27,6 @@ In addition, you should consider the following when thinking about using serial 
 The program [sockettest.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappssockettestpy-optional) will perform a simple loopback test over TCP sockets. You can use this test to validate your settings before you use the device with the software.
 
 You will need to configure the software from the web interface or by editing the /etc/genmon.conf file to enable the serial over IP functionality and tell the software the IP address and port number used.
+
+### Modbus TCP
+The Genmon software also supports Modbus TCP (starting with V1.16.00). This has only been tested with PowerZone controllers.
