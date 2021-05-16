@@ -32,6 +32,6 @@
 
 13) Some Nexus Liquid cooled models report the frequency differently. If your frequency is report incorrectly (half or doubled the expected value), try changing the "Use Nexus Legacy Frequency" setting on the advnaced page.
 
-14) Some Nexus firmware versions may reset the Quiet Mode Exercise settings if you change the exercise time and date via the genmon. Setting quiet mode on Nexus controllers is not supported by genmon.
+14) Some Nexus firmware versions may reset the Quiet Mode Exercise settings if you change the exercise time and date via genmon. Setting quiet mode on Nexus controllers is not supported by genmon.
 
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.
