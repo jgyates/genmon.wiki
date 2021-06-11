@@ -34,4 +34,6 @@
 
 14) Some Nexus firmware versions may reset the Quiet Mode Exercise settings if you change the exercise time and date via genmon. Setting quiet mode on Nexus controllers is not supported by genmon.
 
+15) Beginning with firmwarew version 1.10 The evolution 2.0 controllers use additional methods to obfuscate the modbus traffic. While the software works around this issue we have seen modbus exceptions around every 8 minutes. This anomaly does not appear to effect the operation of genmon and can be ignored.
+
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.
