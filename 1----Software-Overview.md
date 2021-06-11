@@ -575,6 +575,8 @@ ClientInterface.py logs errors to client.log in the current directory.
 
 The program gengpio.py is a console python application that will communicate with genmon.py and set or reset GPIO pins on the Raspberry Pi. The application requires modules in the genmonlib directory. The program takes one command line argument of the IP address of the system that genmon.py is running (localhost is default).
 
+The following are the default values for the GPIO pin assignment. These values can be modified by editing the /etc/genmon/gengpio.conf file.
+
 * Generator READY GPIO 23 (pin 16)
 * Generator ALARM GPIO 24 (pin 18)
 * Generator SERVICE DUE GPIO 25 (pin 22)
