@@ -148,8 +148,9 @@ These options are used for configuration and enabling debugging. genmon.conf has
 
     # enable enable code to support reverse engineering of registers. This option,
     # when True creates a thread that will monitor registers in the controller and
-    # send notifications of changed registers. Not used in normal operation
-    # (optional, default False)
+    # send notifications of changed registers. This option is not used in normal
+    # operation and enabling it will decrease the responsiveness of the software
+    # to changing generator conditions.
     enabledebug = False
 
     # This option will display the contents of additional registers that appear to
