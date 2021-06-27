@@ -648,6 +648,16 @@ The program uses an option configuration file. If the file /etc/gengpioin.conf i
     # gengpioin.py callbacks.
     uselibcallbacks=True
 
+    # These are used to change the GPIO pin used
+    # STOP GPIO 17, pin 11
+    INPUT_STOP = 11
+
+    # START GPIO 27
+    INPUT_START = 13
+
+    # START/TRANSFER GPIO 22
+    INPUT_START_TRANSFER = 15
+
 
 [Example GPIO input circuit](http://elinux.org/RPi_GPIO_Interface_Circuits). Note: external pull up resistor is not needed as it is handled by the chipset.
 
