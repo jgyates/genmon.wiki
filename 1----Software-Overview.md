@@ -1252,6 +1252,10 @@ gentankdiy.py is a python program that will retrieve tank data from a custom fue
     # This value must be a decimal integer
     i2c_channel = 1
 
+    # Optionally support two tanks of gauge type 1, the default is 1.
+    # Only valid data is 1 or 2
+    nb_tanks = 1
+
     ######### Gauge Type 1 Settings ######################
     # millivolts per step. Calibration constant for ADC conversion
     # This value must be a decimal integer
