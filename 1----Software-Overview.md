@@ -1293,6 +1293,7 @@ gentankdiy.py is a python program that will retrieve tank data from a custom fue
     ang_pct_pnt_8 =   -41.72,  70.0
     ang_pct_pnt_9 =  -140.23, 100.0
 
+Currently, the gentankdiy.py genmon add on only supports Nexus and Evolution controlllers.
 
 This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
