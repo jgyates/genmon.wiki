@@ -8,8 +8,8 @@ The software for this project has been written and tested on a Raspberry Pi runn
 
 By default the config files are loaded from the /etc directory however if you are on an operating system that does not have an /etc directory you can specify the path to the config files on the command line:
 
-    sudo python genmon.py <path to conf file> &
-    sudo python genserv.py localhost <path to conf file>
+    sudo python genmon.py -c <path to conf file> &
+    sudo python genserv.py -c <path to conf file> &
 
 where <path to conf file would be something like C:\Temp\
 
