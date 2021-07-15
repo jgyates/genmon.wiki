@@ -4,6 +4,7 @@ The software for this project has been written and tested on a Raspberry Pi runn
 * Python 2.7 (some testing has been done with python 3.x but 2.7 is the primary target)
 * A serial port supported by the pyserial library
 * A TCP/IP network connection supported by python
+* A file system that can read and write files
 
 By default the config files are loaded from the /etc directory however if you are on an operating system that does not have an /etc directory you can specify the path to the config files on the command line:
 
