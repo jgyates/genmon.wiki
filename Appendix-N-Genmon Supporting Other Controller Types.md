@@ -28,30 +28,30 @@ The file contains a single JSON object. Within the objects are several other obj
 
 The following JSON objects define logic conditions that can be performed on the resulting modbus data. All of the following objects consist of a single list of one or more condition objects. Some lists are evaluated as a single logic operation with multiple conditions (e.g. switch_state) and others are a list of multiple logic operations (e.g. status). A condition object is defined as a JSON object with the following members:
 
-      "reg" - modbus register. This value must be included in base_registers and it's length is also defined there. This value is a 4 digit string formatted as a hex number (e.g. "01fe")
-      "title" - A Title for the object. For single logic operations the name of the object is the same. For multiple operations the name is unique for each object in the list.
-      "type" - The describes the type of interpretation on the modbus data. Valid entries for this field are:
-               "bits" - The modbus value is AND-ed with the mask. If the result is equal to the "value" field, the the "text" field is displayed.
-               "int" - Integer value. The modbus value is AND-ed with the mask and the resulting integer value is returned.
-               "float" - Float value. The "multiplier" value is multiplied by the modbus value and a floating point value is returned.
-               "regex" - If the regex type is specified a "regex" field is used. The "regex" field contains a regular expression string (e.g. "^(1[0-9a-f]|[1-9a-f])$") to compare against the modbus results. The modbus results are stored in a hex string (e.g. "00a4"). If the regular expression evaluation is a match the "text" field is returned.
-               "default" - For single logic operations, if not condition is evaluated as true, this type of condition's "text" field will be used.
-      "mask" - This is a string representing a hex number. A logical AND operation is performed between the mask value value and the value read from the modbus register. The result of this is used to get the end value of the modbus register. This "mask" allows bits that are zero to be ignored in further calculations.
-      "value" - Used for type "bits", see above
-      "text" - The text string returned if type "bits" or type "regex" result in a True state
-      "sensor" - Used for gauge and sensor objects. Defines the type of sensor. Valid sensor types are: batteryvolts,linevolts,current,power,frequency,rpm,fuel,level,position,temperature,pressure,powergraph. These values determine the type of gauge or graph displayed. Only one powergraph is supported.
-      "nominal" - Used for gauge and sensor objects. Defines the nominal value of a gauge.
+  * "reg" - modbus register. This value must be included in base_registers and it's length is also defined there. This value is a 4 digit string formatted as a hex number (e.g. "01fe")
+  * "title" - A Title for the object. For single logic operations the name of the object is the same. For multiple operations the name is unique for each object in the list.
+  * "type" - The describes the type of interpretation on the modbus data. Valid entries for this field are:
+     * "bits" - The modbus value is AND-ed with the mask. If the result is equal to the "value" field, the the "text" field is displayed.
+     * "int" - Integer value. The modbus value is AND-ed with the mask and the resulting integer value is returned.
+     * "float" - Float value. The "multiplier" value is multiplied by the modbus value and a floating point value is returned.
+     * "regex" - If the regex type is specified a "regex" field is used. The "regex" field contains a regular expression string (e.g. "^(1[0-9a-f]|[1-9a-f])$") to compare against the modbus results. The modbus results are stored in a hex string (e.g. "00a4"). If the regular expression evaluation is a match the "text" field is returned.
+     * "default" - For single logic operations, if not condition is evaluated as true, this type of condition's "text" field will be used.
+  * "mask" - This is a string representing a hex number. A logical AND operation is performed between the mask value value and the value read from the modbus register. The result of this is used to get the end value of the modbus register. This "mask" allows bits that are zero to be ignored in further calculations.
+  * "value" - Used for type "bits", see above
+  * "text" - The text string returned if type "bits" or type "regex" result in a True state
+  * "sensor" - Used for gauge and sensor objects. Defines the type of sensor. Valid sensor types are: batteryvolts,linevolts,current,power,frequency,rpm,fuel,level,position,temperature,pressure,powergraph. These values determine the type of gauge or graph displayed. Only one powergraph is supported.
+  * "nominal" - Used for gauge and sensor objects. Defines the nominal value of a gauge.
 
 The following are the types of single condition lists:
 
-      "switch_state" - Defines the conditions of the switch state.
-      "alarm_active" - Defines if an alarm is active. This is just an indicator if an alarm is active, not a specific alarm type.
-      "alarm_conditions" - Defines the different types of alarms.
-      "generator_status" - Defines the generator status. This object is optional. For some controllers only switch_state and engine_state are needed.
-      "engine_state" - Defines the state of the engine.
-      "status" - This list of objects determines the data displayed on the Status page of the web interface.
-      "maintenance" - This list of objects determines the data displayed on the Maintenance page of the web interface.
-      "gauges" This list of objects defines the gauges displayed and the modbus values displayed.
-      "power" - Optional. This is defines the power output in kW.
-      "fuel" - Optional. This defines the fuel level as a percentage.
-      "run_hours" - This defines the run hours as an integer or float.
+* "switch_state" - Defines the conditions of the switch state.
+* "alarm_active" - Defines if an alarm is active. This is just an indicator if an alarm is active, not a specific alarm type.
+* "alarm_conditions" - Defines the different types of alarms.
+* "generator_status" - Defines the generator status. This object is optional. For some controllers only switch_state and engine_state are needed.
+* "engine_state" - Defines the state of the engine.
+* "status" - This list of objects determines the data displayed on the Status page of the web interface.
+* "maintenance" - This list of objects determines the data displayed on the Maintenance page of the web interface.
+* "gauges" This list of objects defines the gauges displayed and the modbus values displayed.
+* "power" - Optional. This is defines the power output in kW.
+* "fuel" - Optional. This defines the fuel level as a percentage.
+* "run_hours" - This defines the run hours as an integer or float.
