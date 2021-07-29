@@ -1,5 +1,6 @@
 # Genmon Supporting Other Controller Types
-To support other types of generator controllers the software supports an extensible architecture that will allow for additional controllers to be defined in a JSON format file based on modbus registers and numeric and bit definitions within the modbus registers. If new controllers are defined feel free to submit them to the project.
+
+Begining with genmon V1.17.0, to support other types of generator controllers the software supports an extensible architecture that will allow for additional controllers to be defined in a JSON format file based on modbus registers and numeric and bit definitions within the modbus registers. If new controllers are defined feel free to submit them to the project. New JSON files can be added to genmon/data/controllers and the advanced page will display them as a configuration option.
 
 ## How to Create Support for Additional Controllers
 
