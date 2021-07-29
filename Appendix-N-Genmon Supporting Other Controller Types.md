@@ -1,6 +1,13 @@
-
 # Genmon Supporting Other Controller Types
 To support other types of generator controllers the software supports an extensible architecture that will allow for additional controllers to be defined in a JSON format file based on modbus registers and numeric and bit definitions within the modbus registers. If new controllers are defined feel free to submit them to the project.
+
+## How to Create Support for Additional Controllers
+
+### Know the modbus addresses
+Use the [modbusdump.py](https://github.com/jgyates/genmon/blob/master/OtherApps/modbusdump.py) program in the OtherApps folder to validate either serial or serial over TCP communications with the controller. If you do not know the modbus address the controller uses you can potentially use this program to help determine the modbus address used. The genmon software will need to know the modbus address.
+
+### Obtain the modbus register definitions for your controller.
+Using this information you can create a JSON format file that can be added to the project that will allow the generator to be supported with genmon. Note that complex manipulation of modbus register data is not supported wit this method so displaying log files or operations that deal with time and date are not supported using the JSON method at this time. The JSON file format syntax is listed below.
 
 ## Enable the Custom Controller Type
 
@@ -42,15 +49,19 @@ The following JSON objects define logic conditions that can be performed on the 
   * "sensor" - Used for gauge and sensor objects. Defines the type of sensor. Valid sensor types are: batteryvolts,linevolts,current,power,frequency,rpm,fuel,level,position,temperature,pressure,powergraph. These values determine the type of gauge or graph displayed. Only one powergraph is supported.
   * "nominal" - Used for gauge and sensor objects. Defines the nominal value of a gauge.
 
-The following are the types of single condition lists:
+The following are the types of single condition lists (i.e. only one item in each list of objects is evaluated as true):
 
 * "switch_state" - Defines the conditions of the switch state.
 * "alarm_active" - Defines if an alarm is active. This is just an indicator if an alarm is active, not a specific alarm type.
+
+The following are the types of multiple condition lists (i.e. all true entries are included in the returned status):
+* "status" - This list of objects determines the data displayed on the Status page of the web interface.
+* "maintenance" - This list of objects determines the data displayed on the Maintenance page of the web interface.
 * "alarm_conditions" - Defines the different types of alarms.
 * "generator_status" - Defines the generator status. This object is optional. For some controllers only switch_state and engine_state are needed.
 * "engine_state" - Defines the state of the engine.
-* "status" - This list of objects determines the data displayed on the Status page of the web interface.
-* "maintenance" - This list of objects determines the data displayed on the Maintenance page of the web interface.
+
+Other types of objects:
 * "gauges" This list of objects defines the gauges displayed and the modbus values displayed.
 * "power" - Optional. This is defines the power output in kW.
 * "fuel" - Optional. This defines the fuel level as a percentage.
