@@ -16,6 +16,8 @@ NOTE: If using the Battery to USB Power Supply to power your pi, you may want to
 
 Regardless of the method you use to power your pi, you must ensure that you your pi and the generator controller are sharing a common ground. If you use a two prong wall adapter to power your pi you will likely see CRC errors unless you connect ground from the controller through your cable insuring your Pi and Controller share a common ground. I opted for USB power connected to the battery.
 
+User @skipfire has created a few variants of a raspberry pi HAT (Hardware Attached on Top) that has been specially designed to use with Genmon. You can use one of these and avoid the extra wires needed to connect the pi to the RS-232 board. Using this HAT removes the need for a separate TTS to RS-232 board. There are version for both the normal sized pi and pi zero. You can purchase them [here](https://www.pintsize.me). Some of these HATs offered by @skipfire are designed to work with the [HighPi case](https://www.pishop.us/product/highpi-raspberry-pi-case-for-pi4/) and have an extra connector for a fan if your Pi does not have adequate air flow. A 12 inch cable is included with the HAT.
+
 * [This is the enclosure that is used.](https://smile.amazon.com/gp/product/B005UPAN0W/ref=oh_aui_detailpage_o01_s00?ie=UTF8&psc=1)
     This may be to large for some smaller air-cooled generators:
 * [Internal Panel for Enclosure](https://smile.amazon.com/gp/product/B005UPE614/ref=od_aui_detailpages01?ie=UTF8&psc=1)
