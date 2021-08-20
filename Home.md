@@ -73,8 +73,8 @@ This project is free to use under the posted license agreement. It was written a
 
 [![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=8Z4TSR22RLMWQ&lc=US&item_name=jgyates&item_number=jgyates&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donate_LG%2egif%3aNonHosted)
 
-## Hardware
-User @skipfire has created a few variants of a raspberry pi HAT (Hardware Attached on Top) that has been specially designed to use with Genmon. You can use one of these and avoid the extra wires needed to connect the pi to the RS-232 board. Using this HAT removes the need for a separate TTS to RS-232 board. There are version for both the normal sized pi and pi zero. You can purchase them [here](https://www.pintsize.me). Some of these HATs offered by @skipfire are designed to work with the [HighPi case](https://www.pishop.us/product/highpi-raspberry-pi-case-for-pi4/) and have an extra connector for a fan if your Pi does not have adequate air flow. A 12 inch cable is included with the HAT.
+## Hardware Available for Purchase
+While you have the option of purchasing all of the components individually, there is an option for purchasing custom designed hardware that will simplify the hardware assembly process. More info is available[here](https://github.com/jgyates/genmon/wiki/2--Hardware#custom-hat).
 
 ## Testing
 This software was written by one person with full time access to one generator. The primary model used for testing and development is a liquid cooled model with an evolution controller. The software was written with every intention of working on liquid and air-cooled models with the Evolution or Nexus controller however the author has not tested all scenarios. Testing has been performed with both Evolution and Nexus Controllers (air cooled and liquid cooled) with help of the community, however not all firmware versions and models have been tested.
