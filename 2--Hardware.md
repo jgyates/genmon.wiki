@@ -21,8 +21,8 @@ User @skipfire has created a few variants of a raspberry pi HAT (Hardware Attach
 
 If you use the custom HAT you should only need the Raspberry pi, SD card and enclosure (with some magnets to mount your enclosure). If you have an Evolution 1.0 or Nexus model you will need either an upgraded cable with battery terminals or an external USB power supply listed below. If you need lengths between 12 inches and 1 meter or longer than 1 meter you can get a few of [these cable extensions](https://www.amazon.com/gp/product/B000M802RG).
 
-## Custom 3D printed enclosure
-User @evanevery created 3D printed case to be used with a Pi4 and the HAT available above. You can download the design file [here](https://www.thingiverse.com/thing:4964357)
+## Custom 3D Printed Enclosure
+User @evanevery created a 3D printed case to be used with a Pi4 and the [HAT available above](https://pintsize.me/store/ols/categories/generator-interface-boards). You can download the design file for the enclosure [here](https://www.thingiverse.com/thing:4964357)
 
 ## Hardware Used
 * [This is the enclosure that is used.](https://smile.amazon.com/gp/product/B005UPAN0W/ref=oh_aui_detailpage_o01_s00?ie=UTF8&psc=1)
