@@ -434,7 +434,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # Evo and Nexus only.
     nominallinevolts = 240
 
-    # Set to True for Multiple Instances of Genmon on a signel system, for use
+    # Set to True for Multiple Instances of Genmon on a single system, for use
     # with multiple Generators with one server. If true the genmon and the add on
     # programs will not check if and instance is already loaded.
     multi_instance = False
@@ -576,7 +576,7 @@ ClientInterface.py logs errors to client.log in the current directory.
 
 The program gengpio.py is a console python application that will communicate with genmon.py and set or reset GPIO pins on the Raspberry Pi. The application requires modules in the genmonlib directory. The program takes one command line argument of the IP address of the system that genmon.py is running (localhost is default).
 
-The following are the default values for the GPIO pin assignment. These values can be modified by editing the /etc/genmon/gengpio.conf file.
+The following are the default values for the GPIO pin assignment. These values can be modified by editing the /etc/genmon/gengpio.conf file. Set any value to zero in gengpio.conf to have this value ignored (no used) so you can free up GPIO for other uses
 
 * Generator READY GPIO 23 (pin 16)
 * Generator ALARM GPIO 24 (pin 18)
