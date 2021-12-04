@@ -765,7 +765,7 @@ To test a USB based serial port type:
 
 The program will output success or failure depending on the results of the serial test.
 
-***NOTE*** - The serialtest.py program uses the serial port and so does the monitor software. To use the serialtest.py program you must stop the monitor software (bash ./startgenmon.sh stop).
+***NOTE*** - The serialtest.py program uses the serial port and so does the genmon monitor software. To use the serialtest.py program you must stop the genmon monitor software (bash ./startgenmon.sh stop).
 
 ## /OtherApps/sockettest.py (optional)
 
