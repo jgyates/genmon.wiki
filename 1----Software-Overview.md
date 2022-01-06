@@ -1233,6 +1233,8 @@ gentankutil.py is a python program that will retrieve tank data from www.tankuti
     tank_name =
 
 
+To support two tanks, add the value "tank_name_2" to the config file. This must match the second tank name assiciated with your account at tankutility.com.
+
 This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
