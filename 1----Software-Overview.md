@@ -1562,6 +1562,30 @@ This module was tested with the hardware from [this project](https://github.com/
 
 The issue thread on this program for this project is located [here](https://github.com/jgyates/genmon/issues/373).
 
+
+## gencthat.py (optional)
+
+gencthat.py is a python program that allow data from current transformers to be imported into genmon. The program is configured by copying the file gencthat.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentemp.conf file has the following parameters.
+
+     [gencthat]
+
+     # recomended CT sensor is Model: SCT-013-000
+
+     # number of seconds between polls for sensor data.
+     poll_frequency = 15
+
+     # set strict to true to only use the CT data if the generator utility line is in
+     # and outage. If your CTs are connected after the transfer switch (i.e. utility
+     # and generator are monitored) the you will want to enable this setting to keep
+     # genmon from using the CT readings when there is not an outage.
+     strict = True
+
+The CT sensor HAT used is [this item from PintSize.me](https://pintsize.me/store/ols/products/generator-sensor-hat). Note that the sensor hat provided by PintSize.me has an interface for a temperature sensor. Support for the temperature sensor is provided in the [gentemp add on](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gentemppy-optional).
+
+This add on, along with the sensor HAT, allows monitoring of the two output legs of the transformer. The HAT supports two CT (current transformer) sensors. The readings on these two sensors is input into genmon and used for fuel calculation and displayed as a gauge.
+
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
+
 ## /OtherApps/kwlog2csv.py (Optional)
 
 This python program will extract the power log (if current output is supported by
