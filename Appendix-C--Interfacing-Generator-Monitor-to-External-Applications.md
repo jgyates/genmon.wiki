@@ -63,6 +63,6 @@ This is command is used to change the colors of the menu on the web interface. I
 
 You can get all the info that is displayed in the web app with these commands:
 
-         status_json, maint_json, outate_json, logs_json, monitor_json
+         status_json, maint_json, outage_json, logs_json, monitor_json
 
 If you enter the url with your ip address in your browser you will see the output in JSON format. This can easily be used in most programming languages hat support sockets and JSON.
