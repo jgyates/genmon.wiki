@@ -1598,6 +1598,8 @@ In earlier raspbian versions you can add this to the bottom of the file. Startin
 
 This add on, along with the sensor HAT, allows monitoring of the two output legs of the transformer. The HAT supports two CT (current transformer) sensors. The readings on these two sensors is input into genmon and used for fuel calculation and displayed as a gauge.
 
+Once enabled, the add on will import the CT reading in amps (current). Genmon will convert amps to power using the generator output voltage. Two additional gauges will show up in the web interface (External Current and External Power).
+
 If you are running a controller that does not support fuel estimation (e.g. Nexus) then you can use this add and HAT to get both the power graph and fuel estimations. To enable fuel estimations you will need to setup the three fuel parameters on the advanced page as described [here](https://github.com/jgyates/genmon/wiki/Appendix-H-Monitoring-Fuel-and-Power-Usage).
 
 The model SCT-013-000 current transformer was used for testing however the HAT was designed to facilitate other size CTs. If another size CT is desired, you must use a voltage output model, not a current output model. There is also support in the HAT to change the burden resistor, which may be requried depeding on the type of CT you use.
@@ -1606,11 +1608,8 @@ This program, like other add on programs, is enabled and configured via the web 
 
 ## /OtherApps/kwlog2csv.py (Optional)
 
-This python program will extract the power log (if current output is supported by
-your controller) and store it as a CSV (comma separated value) format file. CSV
-format files can be opened with a spread sheet application like Excel. This will
-allow you to view and graph your kilowatt output in a spreadsheet. The program
-has the following usage:
+This python program will extract the power log (if current output is supported by your controller) and store it as a CSV (comma separated value) format file. CSV format files can be opened with a spread sheet application like Excel. This will
+allow you to view and graph your kilowatt output in a spreadsheet. The program has the following usage:
 
      python3 kwlog2csv.py -a <IP Address or localhost> -f <outputfile>
 
@@ -1623,9 +1622,7 @@ Command Line Arguments:
     -a  Address of system with genmon (omit for localhost)"
     -f  Filename to output the kW log in CSV format"
 
-This program can be executed on the same system running genmon or on a PC system that
-has python installed. This program does require modules form the genmonlib directory
-included with the project.
+This program can be executed on the same system running genmon or on a PC system that has python installed. This program does require modules form the genmonlib directory included with the project.
 
 
 ## /OtherApps/serialconfig.py (Optional)
