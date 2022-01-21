@@ -51,3 +51,32 @@ or reboot
 The backup includes the power log, outage log, service journal, and all config files. If you only want the config files you can on copy the *.conf files.
 
     sudo cp ./genmon_backup/*.conf /etc/genmon
+
+## Configuring USB WiFi on a Raspberry Pi
+
+This section gives details on how to use external USB Wifi device so you can use an external antenna.
+
+The test platform is a preloaded Raspberry PI 3A+ with Hat from [Pintsize.me](https://pintsize.me/store/ols/products/generator-hat). The Pi was already configured using the internal wifi and working fine. (This is typically the point where you realize you need an external antenna). A [Mideatek RT5370N Wireless-N USB Adapter from Amazon](https://www.amazon.com/gp/product/B073J3HXZH/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1) was used as other posts referred to it as already working on this model.
+The internal wifi by default comes up as WLAN0. Plug in the external and it comes up as WLAN1.
+
+There are multiple articles on the web, but none seems to exactly fit the use case here - too complex.
+
+Here's the simple solution: Disable the built-in WiFi. By doing this, the USB Wifi will come up as WLAN0, and no other WLAN interfaces will be active. You will not have to change any other settings, as they are already set up for WLAN0.
+
+STEPS:
+You can open a terminal, connect via SSH, or edit the file directly on the SD card from your computer
+Open the config.txt file with nano:
+**sudo nano /boot/config.txt**
+
+Find the following line:
+**# Additional overlays and parameters are documented /boot/overlays/README**
+
+And add these two lines under it:
+**dtoverlay=disable-wifi**
+**dtoverlay=disable-bt**
+
+(The second line is to disable the Bluetooth module)
+Save and exit (CTRL+O, CTRL+X)
+Power off the Pi, insert the USB Wifi and power up the Pi.
+
+Note: If you've reserved an IP address already for your PI, the will not be working as the MAC address has changed. It should get a new address from DHCP. You'll need to make a new IP address reservation for the new MAC.
