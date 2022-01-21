@@ -66,14 +66,17 @@ Here's the simple solution: Disable the built-in WiFi. By doing this, the USB Wi
 STEPS:
 You can open a terminal, connect via SSH, or edit the file directly on the SD card from your computer
 Open the config.txt file with nano:
+
 **sudo nano /boot/config.txt**
 
 Find the following line:
-**# Additional overlays and parameters are documented /boot/overlays/README**
+
+     # Additional overlays and parameters are documented /boot/overlays/README
 
 And add these two lines under it:
-**dtoverlay=disable-wifi**
-**dtoverlay=disable-bt**
+
+     dtoverlay=disable-wifi
+     dtoverlay=disable-bt
 
 (The second line is to disable the Bluetooth module)
 Save and exit (CTRL+O, CTRL+X)
