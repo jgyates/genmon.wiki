@@ -1569,7 +1569,7 @@ gencthat.py is a python program that allow data from current transformers to be 
 
      [gencthat]
 
-     # recommended CT sensor is Model: SCT-013-000
+     # recommended CT sensor is Model: SCT-013-000 100A/1V
 
      # number of seconds between polls for sensor data.
      poll_frequency = 15
@@ -1602,7 +1602,7 @@ Once enabled, the add on will import the CT reading in amps (current). Genmon wi
 
 If you are running a controller that does not support fuel estimation (e.g. Nexus) then you can use this add and HAT to get both the power graph and fuel estimations. To enable fuel estimations you will need to setup the three fuel parameters on the advanced page as described [here](https://github.com/jgyates/genmon/wiki/Appendix-H-Monitoring-Fuel-and-Power-Usage).
 
-The model SCT-013-000 current transformer was used for testing however the HAT was designed to facilitate other size CTs. If another size CT is desired, ***you must use a voltage output model, not a current output model***. There is also support in the HAT to change the burden resistor, which may be required depending on the type of CT you use.
+The model SCT-013-000 (100A input per 1V output) current transformer was used for testing however the HAT was designed to facilitate other size CTs. If another size CT is desired, ***you must use a voltage output model, not a current output model***. There is also support in the HAT to change the burden resistor, which may be required depending on the type of CT you use.
 
 This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
