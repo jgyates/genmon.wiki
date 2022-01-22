@@ -1569,7 +1569,7 @@ gencthat.py is a python program that allow data from current transformers to be 
 
      [gencthat]
 
-     # recommended CT sensor is Model: SCT-013-000 100A/1V
+     # recommended CT sensor is Model: SCT-013-000 100A/1V Output voltage type
 
      # number of seconds between polls for sensor data.
      poll_frequency = 15
