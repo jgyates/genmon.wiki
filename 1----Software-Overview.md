@@ -1350,9 +1350,10 @@ gensnmp.py is a python program that allow genmon data to be exported via the SNM
     # number of seconds between polls for generator data.
     poll_frequency = 1
 
-    # Unless there is a conflict in the OID namespace then there is no reason
-    # to change this value
-    enterpriseid = 9999
+    # This is the genmon enterprise ID.
+    enterpriseid = 58399
+
+This project has a registered SNMP enterprise ID of 58399. You have the ability to change this ID if needed by editing the conf file enterpriseid entry.
 
 This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
