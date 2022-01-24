@@ -1353,15 +1353,13 @@ gensnmp.py is a python program that allow genmon data to be exported via the SNM
     # This is the genmon enterprise ID.
     enterpriseid = 58399
 
-This project has a registered SNMP enterprise ID of 58399. You have the ability to change this ID if needed by editing the conf file enterpriseid entry.
-
 This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
-SNMP V1 is supported. SNMP OIDs are mapped using a flexible method to avoid using a registered enterprise ID. The enterprise ID used for Genmon is configurable via the web interface or by editing the conf file. The format for the OID is:
+This project has a registered SNMP enterprise ID of 58399. You have the ability to change this ID if needed by editing the conf file enterpriseid entry. SNMP V1 is supported. The enterprise ID used for Genmon is configurable via the web interface or by editing the conf file. The format for the OID is:
 
-     .1.3.6.1.4.1.9999.x.y
+     .1.3.6.1.4.1.58399.x.y
 
-where 9999 is the enterprise ID that change be modified, x represents the controller type (0 for Evolution and Nexus, 1 for H-100 / G-Panel, 2 for PowerZone) and y represents a variable number of decimals and digits based on the tables below. ***NOTE: Not all values are supported across all models. If the values does not show up on the web interface then your model does not support this value. If it shows up but is not in the table below the software does not export this value via SNMP at this time.*** The data exported vai SNMP mirros the data exported via the web interface.
+where 58399 is the enterprise ID that change be modified, x represents the controller type (0 for Evolution and Nexus, 1 for H-100 / G-Panel, 2 for PowerZone) and y represents a variable number of decimals and digits based on the tables below. ***NOTE: Not all values are supported across all models. If the values does not show up on the web interface then your model does not support this value. If it shows up but is not in the table below the software does not export this value via SNMP at this time.*** The data exported vai SNMP mirros the data exported via the web interface.
 
 | Ending OID (y) | Evolution / Nexus Data |
 | ------------- | ------------- |
@@ -1510,7 +1508,7 @@ This will display all values for a genmon system at IP address 192.168.1.10:
 
 This will display the value of the switch on an Evolution / Nexus system using the same IP address as above:
 
-    snmpget -v2c -c public 192.168.1.10 .1.3.6.1.4.1.9999.0.0.0.0
+    snmpget -v2c -c public 192.168.1.10 .1.3.6.1.4.1.58399.0.0.0.0
 
 ## gentemp.py (optional)
 
