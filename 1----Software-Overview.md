@@ -1407,7 +1407,7 @@ To monitor the health of your Raspberry Pi and the GenMon software, you can use 
 | 2.9 | piSysUptime               | The OS's system uptime | STRING: "10 days, 5:29:36" |
 | 2.10| piNICUsed                 | The Active network interface | STRING: "eth0" |
 
-###Controller specific monitoring.
+### Controller specific monitoring.
 
 **Evolution 2.0/Nexus (X=1)**
 
@@ -1568,7 +1568,7 @@ To monitor the health of your Raspberry Pi and the GenMon software, you can use 
 
 All SNMP OID values are type STRING.
 
-###Examples using snmpget, snmpwalk, and snmptranslate:
+### Examples using snmpget, snmpwalk, and snmptranslate:
 
 This will display all values for a genmon system at IP address 192.168.1.10, regardless of controller.
 
@@ -1593,7 +1593,7 @@ which will return the OID name of "GenMon-MIB::piCPUTemperature"
 
 You can use snmptranslate to obtain a description about any OID in the MIB, along with what controller the OID pertains to. Once you know the OID (either name or number), you can implement checks in your preferred NMS.
 
-###Nagios Integration
+### Nagios Integration
 
 Nagios contains a basic plugin called 'check_snmp' which can be used to query GenMon and alert if values change.  For a sample check, the below command would alert if Nagios detects that the generator is taken out of 'Auto' state either by a failure or by user input at the control panel.  
 
