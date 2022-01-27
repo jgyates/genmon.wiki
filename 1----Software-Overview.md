@@ -1357,158 +1357,251 @@ This program, like other add on programs, is enabled and configured via the web 
 
 This project has a registered SNMP enterprise ID of 58399. You have the ability to change this ID if needed by editing the conf file enterpriseid entry. SNMP V1 is supported. The enterprise ID used for Genmon is configurable via the web interface or by editing the conf file. The format for the OID is:
 
-     .1.3.6.1.4.1.58399.x.y
+     .1.3.6.1.4.1.58399.x.y.z.a  
 
-where 58399 is the enterprise ID that change be modified, x represents the controller type (0 for Evolution and Nexus, 1 for H-100 / G-Panel, 2 for PowerZone) and y represents a variable number of decimals and digits based on the tables below. ***NOTE: Not all values are supported across all models. If the values does not show up on the web interface then your model does not support this value. If it shows up but is not in the table below the software does not export this value via SNMP at this time.*** The data exported vai SNMP mirros the data exported via the web interface.
+Parameter X is used to split the OID tree between Genmon itself (0), Evolution/Nexus (1), H100(2), and PowerZone (3).  Parameter Y and Z further split the OID tree into sections and subsections, ex. Status/Engine (0,0), Status/Controller(0/1) and generally sticks to the UI's representation.  For more information, consult the OID tables below.
 
-| Ending OID (y) | Evolution / Nexus Data |
+### GenMon MIB
+
+The MIB is located in genmon/data/mib.  In order to use the MIB instead of the specific OIDs in numerical format, just copy the files (except the README.md) into your NMS's SNMP MIBs directory.  For most Linux-based NMSes (like Nagios), the directory is usually /usr/share/snmp/mibs however you may need to consult your distro's documentation and NMS configuration for the specific location.
+
+***Be aware that if you change the Enterprise ID from '58399', the MIB will also need to be updated to reflect this change, otherwise the MIB will not identify the OIDs correctly!***
+
+***NOTE: Not all values are supported across all models. If the values does not show up on the web interface then your model does not support this value. If it shows up but is not in the table below the software does not export this value via SNMP at this time.***
+
+### Monitoring GenMon
+
+To monitor the health of your Raspberry Pi and the GenMon software, you can use a controller ID of '0' to monitor the relevant OIDs and subtrees as listed in the below table.  Unlike the controller specific OIDs, this subtree only uses three layers (58399.0.y.z).
+
+***GenMon stats, communication stats, and hardware platform health (X=0)***
+
+| Ending OID (y.z)| MIB OID                   | Definition                 |Sample Output|
+|---|---|---|---|
+| 0    | Genmon Subtree           |                            ||
+| 0.1 | gmMonHealth               | Overall Genmon Health      | STRING: "OK" |
+| 0.2 | gmUpTime                  | Uptime of GenMon           | STRING: "Generator Monitor running for 0:34:40."|
+| 0.3 | gmPwrLogFileSize          | Power Log Filesize         | STRING: "0.00 MB of 15.00 MB" |
+| 0.4 | gmSWVer                   | Software version of GenMon | STRING: "V1.18.04"|
+| 1   | Serial Subtree            |                            ||
+| 1.1 | serialPacketCount         | Serial Packet count        | STRING: "M:65595, S: 65995" |
+| 1.2 | serialCRCErrors           | Serial CRC Error count     | STRING: "0"|
+| 1.3 | serialCRCPercentErrors    | CRC errors as % of packets | STRING: "0"|
+| 1.4 | serialTimeoutErrors       | Serial Timeout Error count | STRING: "0"|
+| 1.5 | serialTimeoutPercentErrors| Timeouts as % of packets   | STRING: "0"|
+| 1.6 | serialModbusExceptions    | Serial Modbus Exceptions   | STRING: "0"|
+| 1.7 | serialValidationErrors    | Count of Validation Errors | STRING: "0"|
+| 1.8 | serialInvalidData         | Count of Invalid Data Pkts | STRING: "0"|
+| 1.9 | serialDiscardedBytes      | Bytes discarded            | STRING: "0"|
+| 1.10| serialCommRestarts        | Count of serial port restarts| STRING: "0" |
+| 1.11| serialPktsPerSecond       | Serial Port Packets Per Second| STRING: "63.45" |
+| 1.12| serialAvgTransactionTime  | The average transaction time| STRING: "0.0310 sec"|
+| 2   | RasPi subtree             |                             ||
+| 2.1 | piCPUTemp                 | The CPU Temperature from the RasPi| STRING: "98.60 F"|
+| 2.2 | piHardwareModel           | The RasPi hardware version  | STRING: "Raspberry Pi 4 Model B Rev 1.2"|
+| 2.3 | piCPUFreqThrottle         | Is the CPU being throttled? | STRING: "OK" |
+| 2.4 | piARMFreqCap              | Is the CPU frequency throttling?| STRING: "OK" |
+| 2.5 | piUnderVolt               | Is the pi Undervolting/ | STRING: "OK" |
+| 2.6 | piCPUUtil                 | The current load average of the CPU | STRING: "4.17%" |
+| 2.7 | piOSName                  | The OS running on the Pi | STRING: "Raspbian GNU/Linux" |
+| 2.8 | piOSVersion               | The OS version on the Pi | STRING: "10 (buster)" |
+| 2.9 | piSysUptime               | The OS's system uptime | STRING: "10 days, 5:29:36" |
+| 2.10| piNICUsed                 | The Active network interface | STRING: "eth0" |
+
+###Controller specific monitoring.
+
+**Evolution 2.0/Nexus (X=1)**
+
+| Ending OID (y.z.a) | Evolution / Nexus Data |
 | ------------- | ------------- |
-| 0.0.0 | Switch State  |
-| 0.0.1 | Engine State  |
-| 0.0.2 | Active Relays |
-| 0.0.3 | Active Sensors |
-| 0.0.4 | Battery Voltage |
-| 0.0.5 | Battery Status |
+| 0.0.1 | Switch State  |
+| 0.0.2 | Engine State  |
+| 0.0.3 | Active Relays |
+| 0.0.4 | Active Sensors |
+| 0.0.5 | Battery Voltage |
+| 0.0.6 | Battery Status |
+| 0.0.7 | RPM |
+| 0.0.8 | Frequency |
+| 0.0.9 | Output Voltage |
+| 0.0.10 | Output Current |
+| 0.0.11 | Output Power |
+| 0.0.12 | Rotor Poles |
+|||
+| 0.1.1 | Utility Voltage |
+| 0.1.2 | Utility Voltage Max |
+| 0.1.3 | Utility Voltage Min |
+| 0.1.4 | Utility Threshold Voltage |
+| 0.1.5 | Utility Pickup Voltage |
+| 0.1.6 | Set Output Voltage |
+|||
+| 0.2.1 | Last Alarm Log Entry |
+| 0.2.2 | Last Service Log Entry |
+| 0.2.3 | Last Run Log Entry |
+|||
+| 0.3.1 | Monitor Time |
+| 0.3.2 | Generator Time |
+|||
+| 1.0.1 | Model |
+| 1.0.2 | Generator Serial Number |
+| 1.0.3 | Controller Detected |
+| 1.0.4 | Nominal RPM |
+| 1.0.5 | Rated kW |
+| 1.0.6 | Nominal Frequency |
+| 1.0.7 | Fuel Type |
+| 1.0.8 | Fuel Level Sensor |
+| 1.0.9 | Estimated Fuel In Tank |
+| 1.0.10 | Engine Displacement |
+| 1.0.11 | Ambient Temperature Sensor |
+| 1.0.12 | kW Hours in last 30 days |
+| 1.0.13 | Fuel Consumption in last 30 days |
+| 1.0.14 | Total Power Log Fuel Consumption |
+| 1.0.15 | Run Hours in last 30 days |
+| 1.0.16 | Estimated Hours of Fuel Remaining base on fixed load |
+| 1.0.17 | Estimated Hours of Fuel Remaining based on current load |
+| 1.0.18 | Fuel In Tank (Sensor) |
+| 1.0.19 | Fuel Level State |
+|||
+| 1.1.1 | Calibrate Current 1 |
+| 1.1.2 | Calibrate Current 2 |
+| 1.1.3 | Calibrate Volts |
+| 1.1.4 | Nominal Line Voltage |
+| 1.1.5 | Rated Max Power |
+| 1.1.6 | Param Group |
+| 1.1.7 | Voltage Code |
+| 1.1.8 | Phase |
+| 1.1.9 | Hours of Protection |
+| 1.1.10 | Volts Per Hertz |
+| 1.1.11 | Gain |
+| 1.1.12 | Target Frequency |
+| 1.1.13 | Target Voltage |
+|||
+| 1.2.1 | Exercise Time |
+| 1.2.2 | Exercise Duration |
+|||
+| 1.3.1 | Air Filter Service Due |
+| 1.3.2 | Oil and Oil Filter Service Due |
+| 1.3.3 | Spark Plug Service Due |
+| 1.3.4 | Battery Service Due |
+| 1.3.5 | Service A Due |
+| 1.3.6 | Service B Due |
+| 1.3.7 | Battery Check Due |
+| 1.3.8 | Total Run Hours |
+| 1.3.9 | Hardware Version |
+| 1.3.10 | Firmware Version |
+
+
+***Values for H-100 and G-Panel controllers (X=2)***
+
+| Ending OID (y.z.a) | H-100 / G-Panel Data|
+| ------------- | ------------- |
+| 0.0.1 | Switch State |
+| 0.0.2 | Engine Status |
+| 0.0.3 | Generator Status |
+| 0.0.4 | Output Power |
+| 0.0.5 | Output Power Factor |
 | 0.0.6 | RPM |
 | 0.0.7 | Frequency |
-| 0.0.8 | Output Voltage |
-| 0.0.9 | Output Current |
-| 0.0.10 | Output Power |
-| 0.0.11 | Rotor Poles |
-| 0.1.0 | Utility Voltage |
-| 0.1.1 | Utility Voltage Max |
-| 0.1.2 | Utility Voltage Min |
-| 0.1.3 | Utility Threshold Voltage |
-| 0.1.4 | Utility Pickup Voltage |
-| 0.1.4 | Set Output Voltage |
-| 0.2.0 | Last Alarm Log Entry |
-| 0.2.1 | Last Service Log Entry |
-| 0.2.2 | Last Run Log Entry |
-| 0.3.0 | Monitor Time |
-| 0.3.1 | Generator Time |
-| 1.0.0 | Model |
-| 1.0.1 | Generator Serial Number |
-| 1.0.2 | Controller Detected |
-| 1.0.3 | Nominal RPM |
-| 1.0.4 | Rated kW |
-| 1.0.5 | Nominal Frequency |
-| 1.0.6 | Fuel Type |
-| 1.0.7 | Fuel Level Sensor |
-| 1.0.8 | Estimated Fuel In Tank |
-| 1.0.9 | Engine Displacement |
-| 1.0.10 | Ambient Temperature Sensor |
-| 1.0.11 | kW Hours in last 30 days |
-| 1.0.12 | Fuel Consumption in last 30 days |
-| 1.0.13 | Total Power Log Fuel Consumption |
-| 1.0.14 | Run Hours in last 30 days |
-| 1.0.15 | Estimated Hours of Fuel Remaining base on fixed load |
-| 1.0.16 | Estimated Hours of Fuel Remaining based on current load |
-| 1.0.17 | Fuel In Tank (Sensor) |
-| 1.0.18 | Fuel Level State |
-| 1.1.0 | Calibrate Current 1 |
-| 1.1.1 | Calibrate Current 2 |
-| 1.1.2 | Calibrate Volts |
-| 1.1.3 | Nominal Line Voltage |
-| 1.1.4 | Rated Max Power |
-| 1.1.5 | Param Group |
-| 1.1.6 | Voltage Code |
-| 1.1.7 | Phase |
-| 1.1.8 | Hours of Protection |
-| 1.1.9 | Volts Per Hertz |
-| 1.1.10 | Gain |
-| 1.1.11 | Target Frequency |
-| 1.1.12 | Target Voltage |
-| 1.2.0 | Exercise Time |
-| 1.2.1 | Exercise Duration |
-| 1.3.0 | Air Filter Service Due |
-| 1.3.1 | Oil and Oil Filter Service Due |
-| 1.3.2 | Spark Plug Service Due |
-| 1.3.3 | Battery Service Due |
-| 1.3.4 | Service A Due |
-| 1.3.5 | Service B Due |
-| 1.3.6 | Battery Check Due |
-| 1.3.7 | Total Run Hours |
-| 1.3.8 | Hardware Version |
-| 1.3.9 | Firmware Version |
+| 0.0.8 | Throttle Position |
+| 0.0.9 | Coolant Temp |
+| 0.0.10 | Coolant Level |
+| 0.0.11 | Oil Pressure |
+| 0.0.12 | Oil Temp |
+| 0.0.13 | Fuel Level |
+| 0.0.14 | Oxygen Sensor |
+| 0.0.15 | Current Phase A |
+| 0.0.16 | Current Phase B |
+| 0.0.17 | Current Phase C |
+| 0.0.18 | Average Current |
+| 0.0.19 | Voltage A-B |
+| 0.0.20 | Voltage B-C |
+| 0.0.21 | Voltage C-A |
+| 0.0.22 | Average Voltage |
+| 0.0.23 | Air Fuel Duty Cycle |
+|||
+| 0.1.1 | Number of Active Alarms|
+| 0.1.2 | Number of Acknowledged Alarms|
+| 0.1.3 | Alarm List |
+|||
+| 0.2.1 | Battery Voltage |
+| 0.2.2 | Battery Charger Current |
+|||
+| 0.3.1 | Monitor Time |
+| 0.3.2 | Generator Time |
+|||
+| 0.4.1 | Transfer Switch State|
 
-Values for H-100 and G-Panel controllers:
 
-| Ending OID (y) | H-100 / G-Panel Data / PowerZone |
+***Values for PowerZone controllers (X=3)***
+
+| Ending OID (y.z.a) | H-100 / G-Panel Data|
 | ------------- | ------------- |
-| 0.0.0 | Switch State |
-| 0.0.1 | Engine Status |
-| 0.0.2 | Generator Status |
-| 0.0.3 | Output Power |
-| 0.0.4 | Output Power Factor |
-| 0.0.5 | RPM |
-| 0.0.6 | Frequency |
-| 0.0.7 | Throttle Position |
-| 0.0.8 | Coolant Temp |
-| 0.0.9 | Coolant Level |
-| 0.0.10 | Oil Pressure |
-| 0.0.11 | Oil Temp |
-| 0.0.12 | Fuel Level |
-| 0.0.13 | Oxygen Sensor |
-| 0.0.14 | Current Phase A |
-| 0.0.15 | Current Phase B |
-| 0.0.16 | Current Phase C |
-| 0.0.17 | Average Current |
-| 0.0.18 | Voltage A-B |
-| 0.0.19 | Voltage B-C |
-| 0.0.20 | Voltage C-A |
-| 0.0.21 | Average Voltage |
-| 0.0.22 | Air Fuel Duty Cycle |
-| 0.1.0 | Number of Active Alarms (not on powerzone)|
-| 0.1.1 | Number of Acknowledged Alarms (not on powerzone)|
-| 0.1.2 | Alarm List |
-| 0.2.0 | Battery Voltage |
-| 0.2.1 | Battery Charger Current |
-| 0.4.0 | Transfer Switch State (not on powerzone)|
-| 0.3.0 | Monitor Time |
-| 0.3.1 | Generator Time |
-
-Value common to all generators:
-
-| Ending OID (y) |  Data |
-| ------------- | ------------- |
-| 4.0.0 | Monitor Health |
-| 4.0.1 | Run time |
-| 4.0.2 | Power log file size |
-| 4.0.3 | Generator Monitor Version |
-| 4.1.0 | Packet Count |
-| 4.1.1 | CRC Errors |
-| 4.1.2 | CRC Percent Errors |
-| 4.1.3 | Timeout Errors |
-| 4.1.4 | Timeout Percent Errors |
-| 4.1.5 | Modbus Exceptions |
-| 4.1.6 | Validation Errors |
-| 4.1.7 | Invalid Data |
-| 4.1.8 | Discarded Bytes |
-| 4.1.9 | Comm Restarts |
-| 4.1.10 | Packets Per Second |
-| 4.1.11 | Average Transaction Time |
-| 4.2.0 | CPU Temperature |
-| 4.2.1 | Pi Model |
-| 4.2.2 | Pi CPU Frequency Throttling |
-| 4.2.3 | Arm Frequency Cap |
-| 4.2.4 | Arm Undervoltage |
-| 4.2.5 | CPU Utilization |
-| 4.2.6 | OS Name |
-| 4.2.7 | OS Version |
-| 4.2.8 | System Uptime |
-| 4.2.9 | Network Interface Used |
+| 0.0.1 | Switch State |
+| 0.0.2 | Engine Status |
+| 0.0.3 | Generator Status |
+| 0.0.4 | Output Power |
+| 0.0.5 | Output Power Factor |
+| 0.0.6 | RPM |
+| 0.0.7 | Frequency |
+| 0.0.8 | Throttle Position |
+| 0.0.9 | Coolant Temp |
+| 0.0.10 | Coolant Level |
+| 0.0.11 | Oil Pressure |
+| 0.0.12 | Oil Temp |
+| 0.0.13 | Fuel Level |
+| 0.0.14 | Oxygen Sensor |
+| 0.0.15 | Current Phase A |
+| 0.0.16 | Current Phase B |
+| 0.0.17 | Current Phase C |
+| 0.0.18 | Average Current |
+| 0.0.19 | Voltage A-B |
+| 0.0.20 | Voltage B-C |
+| 0.0.21 | Voltage C-A |
+| 0.0.22 | Average Voltage |
+| 0.0.23 | Air Fuel Duty Cycle |
+|||
+| 0.1.1 | Alarm List|
+|||
+| 0.2.1 | Battery Voltage |
+| 0.2.2 | Battery Charger Current |
+|||
+| 0.3.1 | Monitor Time |
+| 0.3.2 | Generator Time |
 
 All SNMP OID values are type STRING.
 
-Examples using snmpget and snmpwalk:
+###Examples using snmpget, snmpwalk, and snmptranslate:
 
-This will display all values for a genmon system at IP address 192.168.1.10:
+This will display all values for a genmon system at IP address 192.168.1.10, regardless of controller.
 
-    snmpwalk -v2c -c public 192.168.1.10 .1.3.6
+    snmpwalk -v1 -c public 192.168.1.10 .
 
-This will display the value of the switch on an Evolution / Nexus system using the same IP address as above:
+If you have the MIB installed, you will see all of the GenMon specific OIDs show up with their names (ex: GenMon-MIB::engineStatus) versus their OID (ex: .1.3.6.1.4.1.58399.1.0.0.2 ).
 
-    snmpget -v2c -c public 192.168.1.10 .1.3.6.1.4.1.58399.0.0.0.0
+If you have the MIB installed, you can query a specific OID by using the OID's name.  As an example, the below command will pull the generator's switch state from an Evo/Nexus controlled generator.
+
+
+    snmpget -v1 -c public 192.168.1.10 GenMon-MIB::switchState
+
+The command below pulls the same data, except it uses the explicit OID instead of the OID name.
+
+    snmpget -v1 -c public 192.168.1.10 .1.3.6.1.4.1.58399.1.0.0.1
+
+If you decide to install the MIB, you can use snmptranslate to look up specific OIDs of interest.  For example, to get the OID name for the Raspberry Pi's CPU temperature:
+
+    snmptranslate -Td 1.3.6.1.4.1.58399.0.2.1
+
+which will return the OID name of "GenMon-MIB::piCPUTemperature"
+
+You can use snmptranslate to obtain a description about any OID in the MIB, along with what controller the OID pertains to. Once you know the OID (either name or number), you can implement checks in your preferred NMS.
+
+###Nagios Integration
+
+Nagios contains a basic plugin called 'check_snmp' which can be used to query GenMon and alert if values change.  For a sample check, the below command would alert if Nagios detects that the generator is taken out of 'Auto' state either by a failure or by user input at the control panel.  
+
+    $./check_snmp -C public -H IP.ADDR.OF.GENMON -o GenMon-MIB::switchState -s "Auto"
+
+The above command uses Nagios' builtin plugin to query GenMon and get the switch state.  If GenMon returns any status other than 'Auto', an alert will trigger.
+
+While configuring Nagios is beyond the scope of this document, this is just a simple example of how you can use the SNMP functionality and the MIB to write checks for Nagios for implementation.
 
 ## gentemp.py (optional)
 
