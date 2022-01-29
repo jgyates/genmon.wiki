@@ -67,3 +67,10 @@ Other types of objects:
 * "power" - Optional. This is defines the power output in kW.
 * "fuel" - Optional. This defines the fuel level as a percentage.
 * "run_hours" - This defines the run hours as an integer or float.
+
+## Currently Supported via the Custom Controller Interface:
+
+| Controller | JSON File | Description |
+|---|---|---|
+| Evolution Liquid Cooled  | evo_lc.json | Generac Evolution Liquid Cooled (Diesel)|
+| Deep See Electronics Genset Controller | Deepsea_controller.json | https://www.deepseaelectronics.com/genset |
