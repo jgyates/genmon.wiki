@@ -1686,6 +1686,8 @@ Add the following line to the /boot/config.txt file.
 
     dtoverlay=spi1-1cs
 
+Save the file, then reboot your pi.
+
 In earlier raspbian versions you can add this to the bottom of the file. Starting with Bullseye there are sections (i.e. [all], [pi4], [cm4], etc) in the config.txt file. Add the above line to the first (unnamed section).
 
 This add on, along with the sensor HAT, allows monitoring of the two output legs of the transformer. The HAT supports two CT (current transformer) sensors. The readings on these two sensors is input into genmon and used for fuel calculation and displayed as a gauge.
