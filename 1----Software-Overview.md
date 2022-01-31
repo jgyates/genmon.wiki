@@ -1231,7 +1231,7 @@ gentankutil.py is a python program that will retrieve tank data from www.tankuti
     tank_name =
 
 
-To support two tanks, add the value "tank_name_2" to the config file. This must match the second tank name assiciated with your account at tankutility.com.
+To support two tanks, add the value "tank_name_2" to the config file. This must match the second tank name associated with your account at tankutility.com.
 
 This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
@@ -1299,11 +1299,11 @@ gentankdiy.py is a python program that will retrieve tank data from a custom fue
     ang_pct_pnt_8 =   -41.72,  70.0
     ang_pct_pnt_9 =  -140.23, 100.0
 
-Currently, the gentankdiy.py genmon add on only supports Nexus and Evolution controlllers.
+Currently, the gentankdiy.py genmon add on only supports Nexus and Evolution controllers.
 
 This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
-More info in the sensor circuiuts used for each gauge type can be found [here](https://github.com/jgyates/genmon/wiki/Appendix-L-Adding-a-Propane-Fuel-Gauge-to-Genmon).
+More info in the sensor circuits used for each gauge type can be found [here](https://github.com/jgyates/genmon/wiki/Appendix-L-Adding-a-Propane-Fuel-Gauge-to-Genmon).
 
 For Type 2 sensor, see comment above the ‘ang_pct_pnt_x’ on how to create the calibration table for your installation.  The program DIY2TankSensorCalibrate.py is in the ~/genmon/OtherApps directory and needs to be run from that folder.
 
