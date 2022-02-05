@@ -67,6 +67,7 @@ Other types of objects:
 * "power" - Optional. This is defines the power output in kW.
 * "fuel" - Optional. This defines the fuel level as a percentage.
 * "run_hours" - This defines the run hours as an integer or float.
+* "buttons"  Optional. This list of objects defines the buttons displayed on the maintenance page and the modbus write commands that are issued if the button is pressed.
 
 ## Currently Supported via the Custom Controller Interface:
 
