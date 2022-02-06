@@ -9,7 +9,7 @@ Using a serial to TCP converter with a wifi connection is a viable solution. Thi
 ## RS-422
 This approach uses RS-232 to RS-422 converters. Below is a diagram.
 
-![RS-422 Wiring Diagram](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/RS485_genmon.png)
+![RS-422 Wiring Diagram](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/RS485_genmon.jpg)
 
 The equipment used follows.
 
