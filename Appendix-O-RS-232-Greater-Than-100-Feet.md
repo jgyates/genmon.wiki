@@ -15,15 +15,15 @@ The equipment used follows.
 
 ## TTL to RS-232 Converter
 
-[Anmbest 2PCS MAX3232 3.3V to 5V DB9 Male RS232 Serial Prot to TTL Converter Module Root Connector for Arduino Raspberry Pi and Microcontrollers](https://www.amazon.com/gp/product/B07LBDZ9WG/ref=ppx_yo_dt_b_asin_title_o03_s 01?ie=UTF8&psc=1) *** NOTE *** The ones I received in January, 2022 came with the Dupont connectors needed for connecting it to the Raspberry Pi GPIO pins.
+[Anmbest 2PCS MAX3232 3.3V to 5V DB9 Male RS232 Serial Prot to TTL Converter Module Root Connector for Arduino Raspberry Pi and Microcontrollers](https://www.amazon.com/gp/product/B07LBDZ9WG/ref=ppx_yo_dt_b_asin_title_o03_s01?ie=UTF8&psc=1) *** NOTE *** The ones I received in January, 2022 came with the Dupont connectors needed for connecting it to the Raspberry Pi GPIO pins.
 
 ## RS-232 to RS-442 Converter
 
-[DTECH RS232 to RS485 / RS422 Serial Communication Data Converter Adapter Mini-Size](https://www.amazon.com/gp/product/B0196AO1IG/ref=ppx_yo_dt_b_asin_title_o00_s0 0?ie=UTF8&psc=1&qty=2)
+[DTECH RS232 to RS485 / RS422 Serial Communication Data Converter Adapter Mini-Size](https://www.amazon.com/gp/product/B0196AO1IG/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1&qty=2)
 
 ## DB-9 to RS-232 Adapter
 
-[Fielect D-sub DB9 Breakout Board Connector 9 Pin 2 Row Male RS232 Serial Port Solderless Terminal Block Adapter with Positioning Nuts 1PCS](https://www.amazon.com/gp/product/B082S73GTP/ref=ppx_yo_dt_b_asin_title_o03_s0 0?ie=UTF8&psc=1)
+[Fielect D-sub DB9 Breakout Board Connector 9 Pin 2 Row Male RS232 Serial Port Solderless Terminal Block Adapter with Positioning Nuts 1PCS](https://www.amazon.com/gp/product/B082S73GTP/ref=ppx_yo_dt_b_asin_title_o03_s00?ie=UTF8&psc=1)
 [Futheda 2PCS D-sub DB9 Interface Breakout Board Connector 9 Pin 2 Row Male RS-232 Serial Port Solderless Terminal Block Adapter](https://www.amazon.com/Futheda-Interface-Breakout-Connector- Solderless/dp/B08C9PYHVG/ref=sr_1_51?crid=25UBMQYBOOOXI&keywords=db9+breako ut+connector+male&qid=1643583281&sprefix=db9+breakou%2Caps%2C138&sr=8-51)
 
 ## Notes
