@@ -21,10 +21,10 @@ The equipment used follows.
 
 [DTECH RS232 to RS485 / RS422 Serial Communication Data Converter Adapter Mini-Size](https://www.amazon.com/gp/product/B0196AO1IG/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1&qty=2)
 
-## DB-9 to RS-232 Adapter
+## DB-9 to RS-232 Adapter (use one of the following)
 
-[Fielect D-sub DB9 Breakout Board Connector 9 Pin 2 Row Male RS232 Serial Port Solderless Terminal Block Adapter with Positioning Nuts 1PCS](https://www.amazon.com/gp/product/B082S73GTP/ref=ppx_yo_dt_b_asin_title_o03_s00?ie=UTF8&psc=1)
-[Futheda 2PCS D-sub DB9 Interface Breakout Board Connector 9 Pin 2 Row Male RS-232 Serial Port Solderless Terminal Block Adapter](https://www.amazon.com/Futheda-Interface-Breakout-Connector- Solderless/dp/B08C9PYHVG/ref=sr_1_51?crid=25UBMQYBOOOXI&keywords=db9+breako ut+connector+male&qid=1643583281&sprefix=db9+breakou%2Caps%2C138&sr=8-51)
+* [Fielect D-sub DB9 Breakout Board Connector 9 Pin 2 Row Male RS232 Serial Port Solderless Terminal Block Adapter with Positioning Nuts 1PCS](https://www.amazon.com/gp/product/B082S73GTP/ref=ppx_yo_dt_b_asin_title_o03_s00?ie=UTF8&psc=1)
+* [Futheda 2PCS D-sub DB9 Interface Breakout Board Connector 9 Pin 2 Row Male RS-232 Serial Port Solderless Terminal Block Adapter](https://www.amazon.com/Futheda-Interface-Breakout-Connector-Solderless/dp/B08C9PYHVG/ref=sr_1_51?crid=25UBMQYBOOOXI&keywords=db9+breakout+connector+male&qid=1643583281&sprefix=db9+breakou%2Caps%2C138&sr=8-51)
 
 ## Notes
 * RS-422 communication protocol is full duplex so the conversion to RS232 is straightforward
