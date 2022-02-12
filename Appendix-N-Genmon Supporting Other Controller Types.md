@@ -71,7 +71,7 @@ Other types of objects:
 
 ### gauges
 
-    ```javascript
+```javascript
     "gauges": [
       {
           "reg": "0405",
@@ -105,7 +105,7 @@ Other types of objects:
           "sensor": "linevolts",
           "nominal": 240
       }
-    ```
+```
 
 
 ## Currently Supported via the Custom Controller Interface:
