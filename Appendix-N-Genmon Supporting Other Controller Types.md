@@ -105,6 +105,7 @@ Other types of objects:
       "sensor": "linevolts",
       "nominal": 240
   }
+
 '''
 
 ## Currently Supported via the Custom Controller Interface:
