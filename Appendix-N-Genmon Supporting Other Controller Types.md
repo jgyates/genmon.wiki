@@ -17,7 +17,8 @@ Using this information you can create a JSON format file that can be added to th
     controllertype = custom
     import_config_file = filename.json
 
-where filename.json is a JSON formatted file (see below) in the genmon/data directory. **Note**: These values can be set from the advanced settings page. Double click the gear icon in the web interface to access the advanced settings page.
+where filename.json is a JSON formatted file (see below) in the genmon/data/controller directory. **Note**: These values can be set from the advanced settings page. Double click the gear icon in the web interface to access the advanced settings page.
+
 
 ## JSON File Syntax
 
@@ -32,7 +33,7 @@ The file contains a single JSON object. Within the objects are several other obj
 "rated_nominal_freq" - Integer value. Typically 60 or 50
 "nominal_battery_voltage" - Integer value. Typically 12 or 24
 "generator_phase" - The phase of the generator (i.e. 1 or 3). This is an integer value
-"base_registers"  - an object of registers (4 digit hex values) and the length of each register. Each register must be multiples of 2.
+"base_registers"  - an object of registers (4 digit hex values) and the length of each register. Each register length must be multiples of 2. This must contain all the registers that are read by the software. If another object in the JSON file references a register to read it must be defined in this object. These registers are read using the modbus read multiple register command (0x03).
 
 The following JSON objects define logic conditions that can be performed on the resulting modbus data. All of the following objects consist of a single list of one or more condition objects. Some lists are evaluated as a single logic operation with multiple conditions (e.g. switch_state) and others are a list of multiple logic operations (e.g. status). A condition object is defined as a JSON object with the following members:
 
@@ -53,7 +54,7 @@ The following JSON objects define logic conditions that can be performed on the 
 The following are the types of single condition lists (i.e. only one item in each list of objects is evaluated as true):
 
 * "switch_state" - Defines the conditions of the switch state.
-* "alarm_active" - Defines if an alarm is active. This is just an indicator if an alarm is active, not a specific alarm type.
+* "alarm_active" - (optional) Defines if an alarm is active. This is just an indicator if an alarm is active, not a specific alarm type.
 
 The following are the types of multiple condition lists (i.e. all true entries are included in the returned status):
 * "status" - This list of objects determines the data displayed on the Status page of the web interface.
@@ -70,6 +71,8 @@ Other types of objects:
 * "buttons"  Optional. This list of objects defines the buttons displayed on the maintenance page and the modbus write commands that are issued if the button is pressed.
 
 ### gauges
+
+The gauges member of the JSON object is an array of objects. Each object in the array represents a gauge or graph.
 
 ```javascript
     "gauges": [
@@ -106,6 +109,48 @@ Other types of objects:
           "nominal": 240
       }
 ```
+
+The 'sensor' member of each gauge in the list must be one of the following values: batteryvolts, linevolts, current, power, frequency, fuel, level, position, temperature, pressure, powergraph or wifi.
+
+There can only be one gauge with a sensor value of 'powergraph'. The register value of the 'powergraph' must correspond to the power output power of the generator.
+
+The members of each gauge object provide information that helps the software display the gauge data properly. The 'reg', 'mask', 'multiplier' and "type" properties are defined above. The 'units' and 'title' are used to mark the units and label assigned to the gauge. The 'sensor' value is used to set the markings on the graph. The 'nominal' and 'maximum' values along with the 'values' array can override some of the default values for each sensor type to help customize the gauge display for situations where the default values are not appropriate.
+
+### buttons
+
+```javascript
+    "buttons" : [
+      {
+          "onewordcommand" : "stop",
+          "title" : "Stop Mode",
+          "command_sequence" : [
+                                 {
+                                   "reg": "1008",
+                                   "value": ["8B", "74", "74", "8b"]
+                                 }
+                               ]
+      },
+      {
+          "onewordcommand" : "auto",
+          "title" : "Auto Mode",
+          "command_sequence" : [
+                                 {
+                                   "reg": "0004",
+                                   "value": "0000"
+                                 },
+                                 {
+                                   "reg": "0003",
+                                   "value": "0001"
+                                 }
+                               ]
+      }
+  ```
+
+  The 'buttons' object defines a list of objects. Each object in the list is a command that can be issued by the software. Each command object in the list has three objects:
+
+  * 'onewordcommand' - used internally by the software to identify the command. This must be a single word (no spaces) and be unique in the list of buttons.
+  * 'title' - This defines the text on the button that is displayed on the Maintenance page in the web interface.
+  * 'command_sequence' - This is a list that defines write commands that are sent to the controller. The list must have at least one object. Each object in the list defines a single modbus write command. The 'reg' member of each command object contains a hex string that represent the modbus address to write using modubs Write Multiple Registers (0x10) command. This register value does not have to be in the 'base_registers' object listed above since this register is written, not read. The 'value' item in each command object can either be a decimal value (i.e. no quotes) or a quoted hex string (e.g "8b"). The 'value' item can also be a list of decimal or quoted hex strings. The list is used to force the command to be issued in one modbus command (i.e. write multiple registers with more than one 16 bit value written at a time). If the non-list version is used and multiple commands are in the 'command_sequence' each command will be issued back to back, but not as a single modbus transaction. This flexibility is offered since some controllers expect the commands to be issued in different write sequences.
 
 
 ## Currently Supported via the Custom Controller Interface:
