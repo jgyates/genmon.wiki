@@ -74,7 +74,7 @@ Other types of objects:
 
 The gauges member of the JSON object is an array of objects. Each object in the array represents a gauge or graph.
 
-```javascript
+```json
     "gauges": [
       {
           "reg": "0405",
@@ -118,7 +118,7 @@ The members of each gauge object provide information that helps the software dis
 
 ### buttons
 
-```javascript
+```json
     "buttons" : [
       {
           "onewordcommand" : "stop",
