@@ -71,7 +71,7 @@ Other types of objects:
 
 ### gauges
 
-    ```json
+    ```javascript
       "gauges": [
         {
             "reg": "0405",
