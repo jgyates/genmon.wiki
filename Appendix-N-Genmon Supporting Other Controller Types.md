@@ -69,6 +69,44 @@ Other types of objects:
 * "run_hours" - This defines the run hours as an integer or float.
 * "buttons"  Optional. This list of objects defines the buttons displayed on the maintenance page and the modbus write commands that are issued if the button is pressed.
 
+### gauges
+
+    ```json
+      "gauges": [
+        {
+            "reg": "0405",
+            "mask": "ffff",
+            "multiplier": 0.1,
+            "type": "float",
+            "title": "Battery Voltage",
+            "units": "V",
+            "sensor": "batteryvolts",
+            "nominal": 24,
+            "values": [0, 8, 10, 34, 36, 44],
+            "maximum": 44
+        },
+        {
+            "reg": "0424",
+            "mask": "ffff",
+            "multiplier": 1,
+            "type": "int",
+            "title": "Utility Voltage",
+            "units": "V",
+            "sensor": "linevolts",
+            "nominal": 240
+        },
+        {
+            "reg": "0408",
+            "mask": "ffff",
+            "multiplier": 1,
+            "type": "int",
+            "title": "Output Voltage",
+            "units": "V",
+            "sensor": "linevolts",
+            "nominal": 240
+        }
+      '''
+
 ## Currently Supported via the Custom Controller Interface:
 
 | Controller | JSON File | Description |
