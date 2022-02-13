@@ -22,12 +22,12 @@ On the About page of the web interface there is a mechanism to backup your genmo
 [This script](https://gist.github.com/mharizanov/5325450) can be used to reconnect the wifi on a linux based system if the wifi signal has been lost. The script can be executed via the a crontab entry so the script is run every 5 minutes. If the script detects wifi is not connected it will attempt to reconnect. [This thread](https://github.com/jgyates/genmon/issues/457) has additional information on this topic.
 
 ## Optical Isolation for longer RS-232 lengths
-[This thread](https://github.com/jgyates/genmon/issues/474) has info on using an optically isolated RS-232 link to resovled some RS-232 issue with the Evolution controller. Also, [this wiki article](https://github.com/jgyates/genmon/wiki/Appendix-O-RS-232-Greater-Than-100-Feet) has info on the topic.
+[This thread](https://github.com/jgyates/genmon/issues/474) has info on using an optically isolated RS-232 link to resolved some RS-232 issue with the Evolution controller. Also, [this wiki article](https://github.com/jgyates/genmon/wiki/Appendix-O-RS-232-Greater-Than-100-Feet) has info on the topic.
 
 ## Restoring settings from a Backup
 The following assumes you are using the default settings (i.e. your config files are stored in the /etc/genmon folder on the pi:
 
-First take the file that you downloaded from the web interface and transfer it to your pi. You can do this in a few different steps but I like to use the scp program. This commaond will copy the file genmon_backup.tar.gz to the /home/pi folder on a pi at IP address 192.168.1.10
+First take the file that you downloaded from the web interface and transfer it to your pi. You can do this in a few different steps but I like to use the scp program. This command will copy the file genmon_backup.tar.gz to the /home/pi folder on a pi at IP address 192.168.1.10
 
      scp genmon_backup.tar.gz pi@192.168.1.10:./
 
