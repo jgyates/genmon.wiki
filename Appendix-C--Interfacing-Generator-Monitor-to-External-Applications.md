@@ -66,3 +66,24 @@ You can get all the info that is displayed in the web app with these commands:
          status_json, maint_json, outage_json, logs_json, monitor_json
 
 If you enter the url with your ip address in your browser you will see the output in JSON format. This can easily be used in most programming languages hat support sockets and JSON.
+
+## Extend genserv.py
+
+You can also extend the server urls provided by the internal web server (Flask server).
+
+genserv.py will look for a file in the genmon folder named genservext.py, if it is present it will import that file.
+
+The file genservext.py should look something like this:
+
+     from __future__ import print_function
+     from __main__ import app
+     from genserv import ServePage
+
+     #-------------------------------------------------------------------------------
+     @app.route('/testit', methods=['GET'])
+     def testit():
+         return ServePage("myhtml.html")
+
+This will load the file myhtml.html from the ./genmon/static folder if you use the http://192.168.1.10:8000/testit URL.
+
+From here you can create a new html (myhtml.html) in the ./genmon/static folder that loads a javascrsipt (also in the static folder) file and add additional python commands (GPIO, etc) to genservext.py.
