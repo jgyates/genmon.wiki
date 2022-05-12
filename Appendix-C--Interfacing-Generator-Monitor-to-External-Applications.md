@@ -134,3 +134,5 @@ Similar to the above method, this approach allows you to extend genmon by monito
             except Exception as e1:
                 self.LogErrorLine("Error in PreProcessCommand: " + str(e1))
             return
+
+**NOTE**: This interface does not allow commands to be changed, only monitored.
