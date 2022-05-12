@@ -87,3 +87,50 @@ The file genservext.py should look something like this:
 This will load the file myhtml.html from the ./genmon/static folder if you use the http://192.168.1.10:8000/testit URL.
 
 From here you can create a new html (myhtml.html) in the ./genmon/static folder that loads a javascrsipt (also in the static folder) file and add additional python commands (GPIO, etc) to genservext.py.
+
+## Extend genmon.py
+
+Similar to the above method, this approach allows you to extend genmon by monitoring and acting on commands sent to genmon by the socket interface. genmon.py will look for a file in the genmon folder named genmonext.py, if it is present it will import that file and load a python class named GenmonExt. For external command recieved on the socket interface, genmon will call the GenmonExt member function namded PreProcessCommand. Here is an example genmonext.py:
+
+
+
+    from genmonlib.mysupport import MySupport
+
+
+    #------------ GenmonExt class --------------------------------------------------
+    class GenmonExt(MySupport):
+        def __init__(self,
+            log = None):
+
+            self.log = log
+
+            self.LogError("GENMONEXT Loaded")
+            # init class
+
+        #-------------------------------------------------------------------------------
+        # called before any command is processed
+        def PreProcessCommand(self, command_string):
+
+            try:
+                # parse command
+                if not isinstance(command_string, str):
+                    # invalid command
+                    return
+                if not (command_string.lower().startswith == "generator:"):
+                    return
+
+                if not "setremote=" in  command_string.lower():
+                    return
+                if "=starttransfer" in command_string.lower():
+                    return
+                if "=start" in command_string.lower():
+                    # start command
+                    self.LogError("Set remote start")
+                    return
+                if "=stop" in command_string.lower():
+                    # stop command
+                    self.LogError("Set remote stop")
+                    return
+            except Exception as e1:
+                self.LogErrorLine("Error in PreProcessCommand: " + str(e1))
+            return
