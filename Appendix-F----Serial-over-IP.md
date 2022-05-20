@@ -1,13 +1,13 @@
 ## Serial communications over TCP/IP
 
-The software communicates with the generator using the Modbus protocol. There are two protcol variants of Modbus: Modbus RTU and Modbus TCP. Modbus RTU is typeically used over a serial link and Modbus TCP is over a TCP/IP network. It is possible to transport Modbus RTU over TCP/IP. So this resuls in three options.
+The software communicates with the generator using the Modbus protocol. There are two protocol variants of Modbus: Modbus RTU and Modbus TCP. Modbus RTU is typeically used over a serial link and Modbus TCP is over a TCP/IP network. It is possible to transport Modbus RTU over TCP/IP. So this results in three options.
 
 1) Modbus RTU over serial
-2) Modbus RTU over TCP/IP (serial over TCP/IP. This includds the CRC found in Modbus RTU)
+2) Modbus RTU over TCP/IP (serial over TCP/IP. This includes the CRC found in Modbus RTU)
 3) Modbus TCP (addtional header is added to Modbus RTU and no Modbus CRC is used since TCP/IP has error checking)
 
 ### Serial Over TCP/IP
-If you want to use the Serial over TCP/IP feature you must have a device that is connected to the serial port that will transfer TCP/IP socket data to and from the serial port. Many companies make these devices. The device use in testing is the [USR-W610](https://www.usriot.com/products/serial-to-wifi-converter.html). This device is inexpensive and does work however the documentation and web based setup is a bit lacking due to the language translation to English from Chinese. These models have been tested and also work : USR-TCP232-410S and a USR-TCP232-306
+If you want to use the Serial over TCP/IP feature you must have a device that is connected to the serial port that will transfer TCP/IP socket data to and from the serial port. Many companies make these devices. The device use in testing is the [USR-W610](https://www.pusr.com/products/1-ports-wifi-to-serial-converters-usr-w630.html). This device is inexpensive and does work however the documentation and web based setup is a bit lacking due to the language translation to English from Chinese. These models have been tested and also work : USR-TCP232-410S and a USR-TCP232-306
 
 The entries required for enabling serial over IP are in the [/etc/genmon.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-genmonpy) file or in the web interface.
 
