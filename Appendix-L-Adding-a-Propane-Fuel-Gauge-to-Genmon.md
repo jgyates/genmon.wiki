@@ -29,7 +29,7 @@ Once enabled, verify the ADC is active on the I2C bus with the i2cdetect command
 
     sudo i2cdetect -y 1
 
-This allows you to veryif the ADS1115 was connected at address 0x48.  
+This allows you to verify the ADS1115 was connected at address 0x48.  
 
 You can validate your hardware is working by using the program i2cget from the command line (installed with I2C tools). To test the ADC you can use a 1.5 AA battery and a pair of batteries for 3.0 volts to validate the readings were correct.
 
