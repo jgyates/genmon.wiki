@@ -1269,9 +1269,9 @@ gentankdiy.py is a python program that will retrieve tank data from a custom fue
     nb_tanks = 1
 
     ######### Gauge Type 1 Settings ######################
-    # millivolts per step. Calibration constant for ADC conversion
-    # This value must be a decimal integer
-    mv_per_step = 125
+    # microvolts per step. Calibration constant for ADC conversion
+    # This value must be a floating point value
+    mv_per_step = 187.5
 
     # multiplier to convert volts to percentage, for 5V range this is 20.0
     volts_to_percent_multiplier = 20.0
