@@ -30,3 +30,7 @@ You will need to configure the software from the web interface or by editing the
 
 ### Modbus TCP
 The Genmon software also supports Modbus TCP (starting with V1.16.00). This has only been tested with PowerZone controllers. This can be enabled on the settings page in the web interface.
+
+### DIY Serial over IP Using and ESP32
+
+User @gregmac used a unique approach to serial over IP with genmon. He used an ESP32 as the serial to IP server over WiFi. His approach is described [here](https://gist.github.com/gregmac/d56281e91b91972e3eab288c4336c9de).
