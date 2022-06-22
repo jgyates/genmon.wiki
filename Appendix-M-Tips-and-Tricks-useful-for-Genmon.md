@@ -83,3 +83,8 @@ Save and exit (CTRL+O, CTRL+X)
 Power off the Pi, insert the USB Wifi and power up the Pi.
 
 Note: If you've reserved an IP address already for your PI, the will not be working as the MAC address has changed. It should get a new address from DHCP. You'll need to make a new IP address reservation for the new MAC.
+
+
+## Access the Dealer Menu
+
+For Evolution Controllers, some functions, like reseting the maintenance timers can only be done by accessing the the dealer menu. To access Dealer Menu on the Evolution controller, from the top menu selection (SYSTEM, DATE/TIME,BATTERY, SUB-MENUS) enter (for air cooled models) UP UP ESC DOWN UP ESC UP, then go to the dealer menu and press enter. For liquid cooled models a level 2 dealer code can be entered, ESC UP UP DOWN DOWN ESC ESC, then navigate to the dealer menu and press enter. Passcode for Nexus controller is ESC, UP, UP ESC, DOWN, UP, ESC, UP, UP, ENTER.
