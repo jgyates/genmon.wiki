@@ -18,7 +18,6 @@ There are several examples of this on the web. [This link](https://gist.github.c
 ## Perform a backup on your genmon settings
 On the About page of the web interface there is a mechanism to backup your genmon settings and data files. This would come in handy if your Pi died for any reason.
 
-
 ## Optical Isolation for longer RS-232 lengths
 [This thread](https://github.com/jgyates/genmon/issues/474) has info on using an optically isolated RS-232 link to resolved some RS-232 issue with the Evolution controller. Also, [this wiki article](https://github.com/jgyates/genmon/wiki/Appendix-O-RS-232-Greater-Than-100-Feet) has info on the topic.
 
