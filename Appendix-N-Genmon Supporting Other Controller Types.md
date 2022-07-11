@@ -26,14 +26,14 @@ The file format is standard JSON format. The file can be validated using an onli
 
 The file contains a single JSON object. Within the objects are several other objects. Presently there are no nested objects past the first level objects supported. The high level objects supported are:
 
-"controller_name" - The name displayed for the controller in the software
-“rated_max_output_power_kw" - Integer value. For example a 22kW system would use 22 for this value
-“rated_nominal_voltage" - Integer value. This is typically 240 for US singled phase. For three phase put the maximum voltage of the combined phase. This value is used to set the gauge markings.
-"rated_nominal_rpm” - Integer value, typically 1500, 1800, 3000 or 3600
-"rated_nominal_freq" - Integer value. Typically 60 or 50
-"nominal_battery_voltage" - Integer value. Typically 12 or 24
-"generator_phase" - The phase of the generator (i.e. 1 or 3). This is an integer value
-"base_registers"  - an object of registers (4 digit hex values) and the length of each register. Each register length must be multiples of 2. This must contain all the registers that are read by the software. If another object in the JSON file references a register to read it must be defined in this object. These registers are read using the modbus read multiple register command (0x03).
+* "controller_name" - The name displayed for the controller in the software
+* “rated_max_output_power_kw" - Integer value. For example a 22kW system would use 22 for this value
+* “rated_nominal_voltage" - Integer value. This is typically 240 for US singled phase. For three phase put the maximum voltage of the combined phase. This value is used to set the gauge markings.
+* "rated_nominal_rpm” - Integer value, typically 1500, 1800, 3000 or 3600
+* "rated_nominal_freq" - Integer value. Typically 60 or 50
+* "nominal_battery_voltage" - Integer value. Typically 12 or 24
+* "generator_phase" - The phase of the generator (i.e. 1 or 3). This is an integer value
+* "base_registers"  - an object of registers (4 digit hex values) and the length of each register. Each register length must be multiples of 2. This must contain all the registers that are read by the software. If another object in the JSON file references a register to read it must be defined in this object. These registers are read using the modbus read multiple register command (0x03). The modbus command to read input registers (0x04) can be used if the Advanced setting "Use Modbus FC4 instead of FC3" is enabled.
 
 The following JSON objects define logic conditions that can be performed on the resulting modbus data. All of the following objects consist of a single list of one or more condition objects. Some lists are evaluated as a single logic operation with multiple conditions (e.g. switch_state) and others are a list of multiple logic operations (e.g. status). A condition object is defined as a JSON object with the following members:
 
