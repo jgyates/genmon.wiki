@@ -2,6 +2,14 @@
 
 Beginning with genmon V1.17.0, to support other types of generator controllers the software supports an extensible architecture that will allow for additional controllers to be defined in a JSON format file based on modbus registers and numeric and bit definitions within the modbus registers. If new controllers are defined feel free to submit them to the project. New JSON files can be added to genmon/data/controllers and the advanced page will display them as a configuration option.
 
+## Currently Supported via the Custom Controller Interface:
+
+| Controller | JSON File | Description |
+|---|---|---|
+| Evolution Liquid Cooled  | evo_lc.json | Generac Evolution Liquid Cooled (Diesel)|
+| Deep See Electronics Genset Controller | Deepsea_controller.json | https://www.deepseaelectronics.com/genset |
+| Briggs & Strattong GC-1032 Controller | Briggs_Stratton_GC-1032.json | https://www.briggsandstratton.com/na/en_us/products/home-generators.html |
+
 ## How to Create Support for Additional Controllers
 
 ### Know the modbus addresses
@@ -153,11 +161,3 @@ The members of each gauge object provide information that helps the software dis
   * 'title' - This defines the text on the button that is displayed on the Maintenance page in the web interface.
   * 'command_sequence' - This is a list that defines write commands that are sent to the controller. The list must have at least one object. Each object in the list defines a single modbus write command. The 'reg' member of each command object contains a hex string that represent the modbus address to write using modubs Write Multiple Registers (0x10) command. This register value does not have to be in the 'base_registers' object listed above since this register is written, not read. The 'value' item in each command object can either be a decimal value (i.e. no quotes) or a quoted hex string (e.g "8b"). The 'value' item can also be a list of decimal or quoted hex strings. The list is used to force the command to be issued in one modbus command (i.e. write multiple registers with more than one 16 bit value written at a time). If the non-list version is used and multiple commands are in the 'command_sequence' each command will be issued back to back, but not as a single modbus transaction. This flexibility is offered since some controllers expect the commands to be issued in different write sequences.
 
-
-## Currently Supported via the Custom Controller Interface:
-
-| Controller | JSON File | Description |
-|---|---|---|
-| Evolution Liquid Cooled  | evo_lc.json | Generac Evolution Liquid Cooled (Diesel)|
-| Deep See Electronics Genset Controller | Deepsea_controller.json | https://www.deepseaelectronics.com/genset |
-| Briggs & Strattong GC-1032 Controller | Briggs_Stratton_GC-1032.json | https://www.briggsandstratton.com/na/en_us/products/home-generators.html |
