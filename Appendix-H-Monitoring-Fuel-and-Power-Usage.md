@@ -14,7 +14,7 @@ Fuel consumption is not currently supported on Liquid Cooled Natural Gas generat
 
 On the advanced settings page (click the icon in the upper left twice for advanced settings) you can set the "Subtract Fuel" parameter to subtract from the fuel level reported in the tank to allow for estimating fuel levels on tank was that was not full when the software was initially setup.
 
-Also on the advancded settings page, the is a setting named "Estimated Load". This value is a decimal representation (e.g. 0.50 = 50%) of the generator load assumed when calcualting the remainging run time until the tank is empty.
+Also on the advanced settings page, the is a setting named "Estimated Load". This value is a decimal representation (e.g. 0.50 = 50%) of the generator load assumed when calculating the remaining run time until the tank is empty.
 
 In addition, Industrial, Nexus and Custom Controllers must have the three settings on the advanced page correctly set up for your specific controller: Fuel consumption rate at half the rated load, Fuel consumption at the full rated load, and the units of volume (gal, or cubic feet) the consumption parameters. These parameters are located on the advanced page.
 

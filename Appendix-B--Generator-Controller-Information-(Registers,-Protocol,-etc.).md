@@ -4,7 +4,7 @@ Some of the information displayed by genmon.py and genserv.py can be read from t
 
 To access Dealer Menu on the controller, from the top menu selection (SYSTEM, DATE/TIME, BATTERY, SUB-MENUS)
 enter UP UP ESC DOWN UP ESC UP, then navigate to the dealer menu and press enter.
-For liquid cooled models a level 2 dealer code can be entered, ESC UP UP DOWN DOWN ESC ESC, then naviagte to 
+For liquid cooled models a level 2 dealer code can be entered, ESC UP UP DOWN DOWN ESC ESC, then navigate to 
 the dealer menu and press enter.
 
 # Modbus Protocol

@@ -86,11 +86,11 @@ The file genservext.py should look something like this:
 
 This will load the file myhtml.html from the ./genmon/static folder if you use the http://192.168.1.10:8000/testit URL.
 
-From here you can create a new html (myhtml.html) in the ./genmon/static folder that loads a javascrsipt (also in the static folder) file and add additional python commands (GPIO, etc) to genservext.py.
+From here you can create a new html (myhtml.html) in the ./genmon/static folder that loads a javascript (also in the static folder) file and add additional python commands (GPIO, etc) to genservext.py.
 
 ## Extend genmon.py
 
-Similar to the above method, this approach allows you to extend genmon by monitoring and acting on commands sent to genmon by the socket interface. genmon.py will look for a file in the genmon folder named genmonext.py, if it is present it will import that file and load a python class named GenmonExt. For external command recieved on the socket interface, genmon will call the GenmonExt member function named PreProcessCommand. Here is an example genmonext.py:
+Similar to the above method, this approach allows you to extend genmon by monitoring and acting on commands sent to genmon by the socket interface. genmon.py will look for a file in the genmon folder named genmonext.py, if it is present it will import that file and load a python class named GenmonExt. For external command received on the socket interface, genmon will call the GenmonExt member function named PreProcessCommand. Here is an example genmonext.py:
 
 
 

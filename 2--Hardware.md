@@ -33,7 +33,7 @@ User @evanevery created a 3D printed case to be used with a Pi4 and the [HAT ava
     enclosure to the inside of my generator housing but your generator may be different.
 * [18 or 20 AWG Wire (for cable)](https://smile.amazon.com/gp/product/B00N51OT6C/ref=oh_aui_search_detailpage?ie=UTF8&psc=1)
 * [Tubing for cable](https://smile.amazon.com/gp/product/B00542XWXG/ref=oh_aui_detailpage_o04_s00?ie=UTF8&psc=1)  (not recommended, possibly use a smaller diameter tube)
-* An alternate method for the cable sleeve is to have an [inner shield for EMI protection](https://www.amazon.com/gp/product/B06VYFGKKY/ref=crt_ewc_title_huc_11?ie=UTF8&psc=1&smid=A38Z015AJ7I755) and an [outter layer for environmental protection](https://www.amazon.com/gp/product/B071WF5K2X/ref=crt_ewc_title_dp_1?ie=UTF8&psc=1&smid=A2N7NRZ9X3BHHN).
+* An alternate method for the cable sleeve is to have an [inner shield for EMI protection](https://www.amazon.com/gp/product/B06VYFGKKY/ref=crt_ewc_title_huc_11?ie=UTF8&psc=1&smid=A38Z015AJ7I755) and an [outer layer for environmental protection](https://www.amazon.com/gp/product/B071WF5K2X/ref=crt_ewc_title_dp_1?ie=UTF8&psc=1&smid=A2N7NRZ9X3BHHN).
 
 
     The cable I used connects the Molex connector on the Generator Controller to a DB-9 break-out
@@ -49,7 +49,7 @@ NOTE: [This project](https://github.com/lmamakos/RPi-pHat-Thermocouple) provides
 * Break out DB-9 ([male](https://smile.amazon.com/gp/product/B00WW6YU5G/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1
 ) or [female](https://smile.amazon.com/gp/product/B01736DOS8/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1), depending on the above level converter you use)
 
-* I used the following Digi-key part numbers for the molex connectors for the cable. The Evolution /Nexus controller uses a molex type receptacle:
+* I used the following Digikey part numbers for the molex connectors for the cable. The Evolution /Nexus controller uses a molex type receptacle:
 
 This is the DigiKey part number of the connector that you will use on your cable (plug). This is required.
    * Receptacle = WM3703-ND - [DigiKey Link](https://www.digikey.com/product-detail/en/molex-llc/39-01-2080/WM3703-ND/61382)

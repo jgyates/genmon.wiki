@@ -6,7 +6,7 @@
 ## DIY Tank Method 1
 Thanks to @zekyl314 for the following:
 
-While there are other propane tank monitors you can purchase, you can also create one of your own. The first step is to get a guage that is compatible with your tank. For this project the tank already had the gauge at [this link](https://rochestergauges.com/product/r3d-lp/). If you are interested in changing your tank gauge see [this guide](http://gens.generac.com/GeneracCorporate/media/Library/content/all-products/parts-and-accessories/Tank%20Utility/Generac-Dial-Replacement-Guide.pdf).
+While there are other propane tank monitors you can purchase, you can also create one of your own. The first step is to get a gauge that is compatible with your tank. For this project the tank already had the gauge at [this link](https://rochestergauges.com/product/r3d-lp/). If you are interested in changing your tank gauge see [this guide](http://gens.generac.com/GeneracCorporate/media/Library/content/all-products/parts-and-accessories/Tank%20Utility/Generac-Dial-Replacement-Guide.pdf).
 
 The tank reference above has the ability read the gauge via a sensor like [this one](https://rochestergauges.com/product/ds-1828/).
 
@@ -16,7 +16,7 @@ The following diagram shows how the gauge, sensor, ADC and pi are connected:
 
 ![Wiring Diagram](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/propane_fuel_gauge.png)
 
-[This page](http://www.bristolwatch.com/rpi/ads1115.html) contains inforamtion about using the ADS1115 ADC with I2C on the raspberry pi.
+[This page](http://www.bristolwatch.com/rpi/ads1115.html) contains information about using the ADS1115 ADC with I2C on the raspberry pi.
 
 Follow the instruction [here](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/configuring-i2c) to enable I2C on the Raspberry Pi.
 
@@ -52,17 +52,17 @@ If your propane tank does not already have a [R3D Ready dial](https://estore.fei
 
 The [TLE5501 TMR-Based Angle Sensor](https://www.infineon.com/dgdl/Infineon-Infineon-TLE5501-DS-v01_00--DS-v01_00-EN.pdf?fileId=5546d46264a8de7e0164eca986da1a32) from Infineon is used to read the angle of the magnet in the dial. This on may also work: [KMZ60](http://www.farnell.com/datasheets/2342509.pdf) from NXP, I have not tried it.
 
-I bought several of the TLE5501’s (for experimenting) from [Digi-Key](https://www.digikey.com/en/products/detail/infineon-technologies/TLE5501E0001XUMA1/9663740) @ $2.74 ea.  It is a very small SOIC-8 package, but big enough to be able to solder four 28AWG wires to.  Only 4 of the 8 connections are needed.
+I bought several of the TLE5501’s (for experimenting) from [DigiKey](https://www.digikey.com/en/products/detail/infineon-technologies/TLE5501E0001XUMA1/9663740) @ $2.74 ea.  It is a very small SOIC-8 package, but big enough to be able to solder four 28AWG wires to.  Only 4 of the 8 connections are needed.
 
 ![R3D Gauge](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/gauge/gauge02.jpg)
 
-I used [this](https://www.amazon.com/gp/product/B089SGFYK6/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1) wire to connect to the TLE5501, likely could use a heavier gauge too.   Pins 1 (yellow) and 8 (red) for sin and cos output values, pin 6 (black) for VDD (3.3V) and 3 and/or 4 to ground (white).
+I used [this](https://www.amazon.com/gp/product/B089SGFYK6/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1) wire to connect to the TLE5501, likely could use a heavier gauge too.  Pins 1 (yellow) and 8 (red) for sin and cos output values, pin 6 (black) for VDD (3.3V) and 3 and/or 4 to ground (white).
 
 Next, Drill hole in Remote Ready cover for the wire to pass through.
 
 ![R3D Gauge](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/gauge/gauge03.jpg)
 
- Feed wire through hole and position the TLE5501 as squarely as possible in the Remote Ready cover and as flush as possible to then bottom of it.  Does not have to be perfect, an angle to percentage calibration table will be used in the Python code to convert the TLE5501 output to the tank percentage reading and correct any variances. I already had some [Bondic](https://notaglue.com/), so I used that for potting the TLE5501 into the plastic Remote Ready cover, but Epoxy could work too. The Bondic is especially easy to use for this and I’d recommend it.
+Feed wire through hole and position the TLE5501 as squarely as possible in the Remote Ready cover and as flush as possible to then bottom of it.  Does not have to be perfect, an angle to percentage calibration table will be used in the Python code to convert the TLE5501 output to the tank percentage reading and correct any variances. I already had some [Bondic](https://notaglue.com/), so I used that for potting the TLE5501 into the plastic Remote Ready cover, but Epoxy could work too. The Bondic is especially easy to use for this and I’d recommend it.
 
 ![R3D Gauge](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/gauge/gauge04.jpg)
 

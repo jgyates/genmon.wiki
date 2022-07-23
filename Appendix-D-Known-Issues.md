@@ -18,7 +18,7 @@
 
 6) ***Some 2008 and Earlier Residential Models***- Some models from around 2008 have a controller that looks a lot like a Nexus controller, except they do not have the word "Nexus" on the front. [This picture](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/2008-PreNexusController.jpg) shows the controller. Testing has shown that these controllers respond over the serial link in a non-modbus compatible way. To support these controllers you must set "Modbus slave transmit address" on the advanced setting page in the web interface (or response_address in /etc/genmon.conf).
 
-7) The outage log is supported for Evolution and Nexus controllers. This is implemented by monitoring the utility voltage in the software. The software will look for the outage start and stop times and once the outage is complete the outage log will be updated. If the software or hardware is restarted during an outage the start time of the outage will be lost since the outlog is only updated after the outage is over.
+7) The outage log is supported for Evolution and Nexus controllers. This is implemented by monitoring the utility voltage in the software. The software will look for the outage start and stop times and once the outage is complete the outage log will be updated. If the software or hardware is restarted during an outage the start time of the outage will be lost since the outage is only updated after the outage is over.
 
 8) The web interface has been tested on most popular browsers, however not all features are known to work on Internet Explorer 11. Chrome, Firefox, Edge and Safari are know to work well with the web interface.
 
@@ -30,7 +30,7 @@
 
 12) Once genmon is installed the python files can not be moved without manually updating the crontab file for the root user. If you move the python files then the crontab entry will not point to the correct path and genmon will not start on boot automatically. If you rename the user pi this will also rename the /home/pi directory so if you rename the pi user then you will need to manually edit the crontab for root to correct the /home/pi/genmon path.
 
-13) Some Nexus Liquid cooled models report the frequency differently. If your frequency is report incorrectly (half or doubled the expected value), try changing the "Use Nexus Legacy Frequency" setting on the advnaced page.
+13) Some Nexus Liquid cooled models report the frequency differently. If your frequency is report incorrectly (half or doubled the expected value), try changing the "Use Nexus Legacy Frequency" setting on the advanced page.
 
 14) Some Nexus firmware versions may reset the Quiet Mode Exercise settings if you change the exercise time and date via genmon. Setting quiet mode on Nexus controllers is not supported by genmon.
 
@@ -38,6 +38,6 @@
 
 16) If a communication timeout (not receiving a response from the controller) occurs ( the default timeout value is about 3 seconds) and genmon moves on to send the next packet, the controller can send the response to the initial packet which will cause invalid data to be received. This can cause the software to think that conditions are occurring that are not valid, like an outage. If you are experiencing invalid conditions (e.g. outage notices, etc), check your cabling and see if this issue still occurs. Unfortunately this is a limit of the modbus protocol (no defined timeout, no way to cancel a response and no way to identify mismatched responses). To mitigate this you can try it to increase the modbus timeout value on the advanced settings page (double click the gear icon in the upper right of the web interface to access the settings page). You can add a value of 2 or 3 to the "Additional Modbus Timeout (sec)" setting on this page, then save your settings at the bottom of the page.
 
-17) ***Early Version of Evolution Fimrware*** - Early version of the Evolution Air Cooled  (V1.07) and Liquid Cooled Firmware (V??) only supported the older / legacy method of setting the exercise time and date. If setting the exercise time and date is not working for you you may want to try editing /etc/genmon/genmon.conf and changing the existing setting uselegacysetexercise from False to True, save the file and restart genmon for this setting to take effect.
+17) ***Early Version of Evolution Firmware*** - Early version of the Evolution Air Cooled  (V1.07) and Liquid Cooled Firmware (V??) only supported the older / legacy method of setting the exercise time and date. If setting the exercise time and date is not working for you you may want to try editing /etc/genmon/genmon.conf and changing the existing setting uselegacysetexercise from False to True, save the file and restart genmon for this setting to take effect.
 
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.

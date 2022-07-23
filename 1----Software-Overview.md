@@ -73,7 +73,7 @@ To stop genmon.py as a foreground application type Ctrl+C. The following command
 
     sudo pkill -f genmon.py
 
-Note the above will work if you are running a signle instance of genmon. If you are monitoring multiple generators then you should kill the process by the process ID (pid).
+Note the above will work if you are running a single instance of genmon. If you are monitoring multiple generators then you should kill the process by the process ID (pid).
 
 # Configuring genmon.py
 The configuration file genmon.conf is used to set options for the genmon.py program. The genmon.py will auto-detect your controller type but you can override that in genmon.conf.
@@ -100,7 +100,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # a TCP socket connection, it will not setup the port. The software expects
     # the TCP connection to be a passthrough (i.e. not process modbus protocol).
     # The project software will process the modbus protocol.
-    # If modbus_tcp is enabled the inststead of serial passthrough over TCP, the
+    # If modbus_tcp is enabled the instead of serial passthrough over TCP, the
     # modbus TCP protocol will be used.
     use_serial_tcp = False
 
@@ -112,7 +112,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
 
     # enable to use Modbus TCP protocol over TCP/IP. Note serial_tcp_address and
     # serial_tcp_port must be set. Typically serial_tcp_port is set to 502 to be
-    # compiant with modbus tcp standards
+    # compliant with modbus tcp standards
     modbus_tcp = False
 
     # If this option is set to true, weekly exercise time and remote start / stop
@@ -258,7 +258,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # applicable to the web app and is not presented in the settings UI.
     # Be sure you understand the risks of utilizing a username and password
     # in clear-text and do not use a username and password that you use
-    # on any ohter systems.
+    # on any other systems.
 
     # (Optional) This parameter is used with usehttps. If
     # userhttps is true, then this option will signal the type of certificate

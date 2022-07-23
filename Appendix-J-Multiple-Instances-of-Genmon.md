@@ -1,7 +1,7 @@
 
 This page describes how to run multiple instances of genmon on one system. As of version 1.13.08 genmon supports multiple instances running simultaneously. You are limited by system memory and resources as the the number of instances.
 
-The genmon program typically runs out of the /home/pi/genmon/ direcotry and the configruation data is stored in /etc/genmon/. To run another instance of genmon an additional set of configuration data must be created in a separate directory. The [installation process](https://github.com/jgyates/genmon/wiki/3.3--Setup-genmon-software) will :
+The genmon program typically runs out of the /home/pi/genmon/ directory and the configuration data is stored in /etc/genmon/. To run another instance of genmon an additional set of configuration data must be created in a separate directory. The [installation process](https://github.com/jgyates/genmon/wiki/3.3--Setup-genmon-software) will :
 
 1) Install the required libraries needed to run genmon
 2) Create a set of configuration files in the /etc/genmon/ folder by default.
@@ -14,7 +14,7 @@ The default settings for the initial installation uses the following relevant pa
 * /etc/genmon/genmon.conf - http_port = 8000 (or https_port=443 if secure web interface is used)
 * /etc/genmon/genmon.conf - multi_instance = True
 
-The firr three parameters listed above and the location of all of the configuration files ***must*** be unique for each instance of gennmon. The final parameter (multi_instance) must be True in all copies of genmon.conf
+The first three parameters listed above and the location of all of the configuration files ***must*** be unique for each instance of gennmon. The final parameter (multi_instance) must be True in all copies of genmon.conf
 
 To create a separate instance of genmon you will need to address 2 and 3 from the list above for ***each*** new instance of genmon.
 
