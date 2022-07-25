@@ -1465,6 +1465,7 @@ To monitor the health of your Raspberry Pi and the GenMon software, you can use 
 | 1.0.17 | Estimated Hours of Fuel Remaining based on current load |
 | 1.0.18 | Fuel In Tank (Sensor) |
 | 1.0.19 | Fuel Level State |
+| 1.0.20 | Run Hours in the last year |
 |||
 | 1.1.1 | Calibrate Current 1 |
 | 1.1.2 | Calibrate Current 2 |
