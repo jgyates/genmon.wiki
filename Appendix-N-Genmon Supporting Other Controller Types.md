@@ -56,6 +56,8 @@ The following JSON objects define logic conditions that can be performed on the 
      * "default" - For single logic operations, if not condition is evaluated as true, this type of condition's "text" field will be used.
   * "mask" - This is a string representing a hex number. A logical AND operation is performed between the mask value value and the value read from the modbus register. The result of this is used to get the end value of the modbus register. This "mask" allows bits that are zero to be ignored in further calculations.
   * "value" - Used for type "bits", see above
+  * "temperature" - if the value is an "int" or "float" this optional value can be "celsius" or "fahrenheit". This value will be converted, if necessary based on the "Use Metric Units" global setting.
+  * "format" for list values, elements in the list can contain a format string (e.g. "%02d") in order to format minutes or seconds in time formats
   * "text" - The text string returned if type "bits" or type "regex" result in a True state
   * "sensor" - Used for gauge and sensor objects. Defines the type of sensor. Valid sensor types are: batteryvolts,linevolts,current,power,frequency,rpm,fuel,level,position,temperature,pressure,powergraph. These values determine the type of gauge or graph displayed. Only one powergraph is supported.
   * "nominal" - Used for gauge and sensor objects. Defines the nominal value of a gauge.
