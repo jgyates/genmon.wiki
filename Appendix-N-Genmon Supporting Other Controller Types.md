@@ -74,7 +74,7 @@ The following are the types of multiple condition lists (i.e. all true entries a
 
 Other types of objects:
 * "gauges" This list of objects defines the gauges displayed and the modbus values displayed.
-* "power" - Optional. This is defines the power output in kW.
+* "power" - Optional. This is defines the power output in kW. This is required to use the power log and estimated fuel consumption.
 * "fuel" - Optional. This defines the fuel level as a percentage.
 * "run_hours" - This defines the run hours as an integer or float.
 * "buttons"  Optional. This list of objects defines the buttons displayed on the maintenance page and the modbus write commands that are issued if the button is pressed.
