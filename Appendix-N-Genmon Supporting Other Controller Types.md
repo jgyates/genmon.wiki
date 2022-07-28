@@ -35,7 +35,7 @@ The file format is standard JSON format. The file can be validated using an onli
 The file contains a single JSON object. Within the objects are several other objects. Presently there are no nested objects past the first level objects supported. The high level objects supported are:
 
 * "controller_name" - The name displayed for the controller in the software
-* “rated_max_output_power_kw" - Integer value. For example a 22kW system would use 22 for this value
+* “rated_max_output_power_kw" - This can be an Integer value or a JSON object defining a register value (see examples in the repository). For example a 22kW system would use 22 for this value
 * “rated_nominal_voltage" - Integer value. This is typically 240 for US singled phase. For three phase put the maximum voltage of the combined phase. This value is used to set the gauge markings.
 * "rated_nominal_rpm” - Integer value, typically 1500, 1800, 3000 or 3600
 * "rated_nominal_freq" - Integer value. Typically 60 or 50
@@ -50,7 +50,7 @@ The following JSON objects define logic conditions that can be performed on the 
   * "type" - The describes the type of interpretation on the modbus data. Valid entries for this field are:
      * "bits" - The modbus value is AND-ed with the mask. If the result is equal to the "value" field, the the "text" field is displayed.
      * "int" - Integer value. The modbus value is AND-ed with the mask and the resulting integer value is returned.
-     * "float" - Float value. The "multiplier" value is multiplied by the modbus value and a floating point value is returned.
+     * "float" - Float value. The "multiplier" value is multiplied by the modbus value and a floating point value is returned. If you need to shift values that are formatted as hex you can use decimal multipliers, for example a multiplier of 0.00390625 is the same as 1/256 or dividing by 0x100 hex or shifting right by 8 bits)
      * "regex" - If the regex type is specified a "regex" field is used. The "regex" field contains a regular expression string (e.g. "^(1[0-9a-f]|[1-9a-f])$") to compare against the modbus results. The modbus results are stored in a hex string (e.g. "00a4"). If the regular expression evaluation is a match the "text" field is returned.
      * "list" - This denotes that a JSON list of other types listed is used. If type "list" is used then a "separator" value can be used to seperate the values in the list. See the evo_lc.json example for details.
      * "default" - For single logic operations, if not condition is evaluated as true, this type of condition's "text" field will be used.
