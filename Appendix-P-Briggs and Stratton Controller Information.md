@@ -36,6 +36,7 @@ You will need to obtain a few parameters from the configuration menu on the cont
 - Baud Rate
 - Parity Bit
 
+
 Make note the settings in this menu as you will need them later.
 
 [Video walkthrough of how to view the settings](https://youtu.be/QFlJR5U6lzo)
@@ -49,6 +50,7 @@ Access the Advanced Settings menu by clicking the wrench in the top right corner
 - Enable "Use Modbus FC4 instead of FC3"
 - Controller Type "Custom"
 - Custom Controller Config File "Briggs_Stratton_GC-1032.json"
+- If you are using direct serial communications (not serial over TCP) you may need to set the Serial Parity setting on the Advanced Page to Even, depending on your controller setting.
 
 Optional - If you wish to track your fuel level, enter the "Fuel Units" and Half/Full Load consumption rates from the generator spec sheet while in this menu.
 
