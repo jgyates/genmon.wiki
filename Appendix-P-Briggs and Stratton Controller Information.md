@@ -19,7 +19,6 @@ The GC-1030 Controller uses the RS-485 standard for serial communication and the
 ### RS-485 Information
 RS-485 allows for communication over long distances and therefore you have many options on placement of the physical hardware needed for genmon.  There are two main options for hardware to facilitate communication with the Raspberry Pi:
 - Connect a [RS-485 HAT](https://www.amazon.com/Isolated-Expansion-Raspberry-SC16IS752-921600bps/dp/B09VFLQQFK "RS-485 HAT") expansion board directly to the Raspberry Pi.  
-*Support for the RS-485 HAT is not yet available in genmon but will be coming soon.  Please let us know if you are interested in this feature.
 - Use a network based [RS485 converter](https://www.amazon.com/USR-W630-Industrial-Ethernet-Converter-Supports/dp/B07N42GDSX "RS485 converter") device.
 	*This type of device is easier for users who are less familiar with Linux.  See [Appendix F](https://github.com/jgyates/genmon/wiki/Appendix-F----Serial-over-IP "Appendix F") for details on Serial over TCP/IP.
 
