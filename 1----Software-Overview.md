@@ -1739,11 +1739,17 @@ Command line options
 * -e  Enable serial port
 * -r  Restore modified files
 * -c  Check status of serial port
+* -b  Allow bluetooth to be used with genmon (set this with both -c and -e options if enabling or checking)
 
 Example:
 
     sudo python3 serialconfig.py -e
 
     sudo python3 serialconfig.py -c
+
+    sudo python3 serialconfig.py -e -b
+    
+    sudo python3 serialconfig.py -c -b
+
 
 This program is intended to supplement the install process. Full details on the serial port setup process can be found in the project wiki. This program must be run with "root" privileges (e.g. sudo).
