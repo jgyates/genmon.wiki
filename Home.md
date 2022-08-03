@@ -62,7 +62,7 @@ The software supports the following features:
 - Service Journal for logging maintenance, repair, etc
 - Backup configuration files
 - Enhanced Exercise options for Evolution/Nexus controllers (Exercise Transfer Switch)
-- Optional low bandwidth URL  (http://ipaddress:8000/low)
+- Optional low bandwidth URL (http://ipaddress:8000/low)
 - Firmware update notification for Evolution 2.0
 - SNMP monitoring
 - Optional LDAP authentication to web interface
