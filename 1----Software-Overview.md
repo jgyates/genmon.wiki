@@ -464,7 +464,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # Set to either 12 or 24 depending if your generator has 1 or 2 batteries
     nominalbattery = 24
 
-    # Set to true if you use a HTS/MTS/STS transfer  switch to enable readiing
+    # Set to true if you use a HTS/MTS/STS transfer  switch to enable reading
     # additional data from the switch
     hts_transfer_switch = False
 
@@ -1664,7 +1664,7 @@ The issue thread on this program for this project is located [here](https://gith
 
 ## gencthat.py (optional)
 
-gencthat.py is a python program that allow data from current transformers to be imported into genmon. The program is configured by copying the file gencthat.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentemp.conf file has the following parameters.
+gencthat.py is a python program that allow data from current transformers to be imported into genmon. The program is configured by copying the file gencthat.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gencthat.conf file has the following parameters.
 
      [gencthat]
 
@@ -1704,6 +1704,53 @@ Once enabled, the add on will import the CT reading in amps (current). Genmon wi
 If you are running a controller that does not support fuel estimation (e.g. Nexus) then you can use this add and HAT to get both the power graph and fuel estimations. To enable fuel estimations you will need to setup the three fuel parameters on the advanced page as described [here](https://github.com/jgyates/genmon/wiki/Appendix-H-Monitoring-Fuel-and-Power-Usage).
 
 The model SCT-013-000 (100A input per 1V output) current transformer was used for testing however the HAT was designed to facilitate other size CTs. If another size CT is desired, ***you must use a voltage output model, not a current output model***. There is also support in the HAT to change the burden resistor, which may be required depending on the type of CT you use.
+
+This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
+
+## genmopeka.py (optional)
+
+genmopeka.py is a python program that allow data from the [Mopeka Pro propane tank sensor](https://mopeka.com/product-category/sensor/) into genmon. The program is configured by copying the file genmopeka.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genmopeka.conf file has the following parameters.
+
+    # tank address
+    # This value is MAC address of the sensor. It must be in a format using 
+    # hex numbers separated by colons (i.e. 9a:03:2b:67:25:12).
+    # multiple tank sensors (up to 4) may be used with commas 
+    # between each address
+    tank_address =
+
+    # specifiy the tank type
+    # 20_LB, 30_LB, 40_LB, 100_LB, 100_GAL, 250_GAL, 500_GAL, or Custom
+    # Custom relies on user defined values of min_mm and max_mm
+    tank_type = 
+
+    # optional - integer - Tank min millimeters - minimum millimeter reading of sensor
+    min_mm = 
+
+    # optional - integer - Tank max millimeters - maximium millimeter reading of sensor
+    max_mm = 
+
+The propane tank sensor used is the Pro model. The Standard model is not supported by the [Mopeka Pro python libarary](https://github.com/spbrogan/mopeka_pro_check).
+
+There are two additional programs that are need to be used before you can successfully use the sensor, /genmon/OtherApps/mopeka_utility.py and [/genmon/OtherApps/serialconfig.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsserialconfigpy-optional).
+
+**NOTE:** To use the mopeka sensor the Bluetooth interface must be enabled on the raspberry pi. Normally, the Bluetooth device on the pi would default to using the onboard serial port, however genmon typically uses the onboard serial port so the serial setup program serialconfig.py disables the Bluetooth device. Since Bluetooth is required to communicate with the mopeka sensor the Bluetooth device needs to be enabled, but mapped to the secondary serial port. To do this run the following command in the /genmon/OtherApps folder from the console on your pi:
+
+      sudo python3 serialconfig.py-e -b
+
+Once this command is executed the status should be displayed and a reboot of your pi would be required for the changes to take effect. Once the system has rebooted you can long in and check the settings with this command in the /genmon/OtherApps folder:
+
+      sudo python3 serialconfig.py -c -b
+
+
+Once Bluetooth has been setup you will need to find your sensor and obtain the Bluetooth MAC address of the sensor. This address is used as the sensor / tank address in the Mopeka Add On program. To obtain this address run the following command from the /genmon/OtherApps folder ***while holding down the SYNC button on your modeka pro sensor***:
+
+      sudo python3 mopeka_utility.py 
+
+If your pi can communicate over Bluetooth with your sensor you will see and output indicating that a sensor was found. The sensor address will be printed to the console output. This address will need to be input as the "Sensor Address" parameter for the genmon Mopeka Pro Add On. 
+
+The size your tank must be setup on the Settings Page under "Fuel Tank Size" and "Fuel Type" must also be set to Propane. This allows genmon to calculate the amount of fuel left in your tank.
+
+Multiple sensors / tanks can be used with the Add On. Up to four sensors are supported. There is a caveat that all the tanks must be the same size. To use multiple sensors, add each sensor address to the "Sensor Address" field in the add on web interface (same parameter as tank_address in the conf file) separating each sensor address with commas.
 
 This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
