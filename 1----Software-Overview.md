@@ -1719,11 +1719,14 @@ genmopeka.py is a python program that allow data from the [Mopeka Pro propane ta
     tank_address =
 
     # specifiy the tank type
-    # 20_LB, 30_LB, 40_LB, 100_LB, 100_GAL, 250_GAL, 500_GAL, or Custom
-    # Custom relies on user defined values of min_mm and max_mm
+    # Valid types: 20_LB, 30_LB, 40_LB, 100_LB, Custom
+    # These types will be supported once I get feedback from users on the appropriate
+    #  min and max millimeter values should be: 100_GAL, 250_GAL, 500_GAL
+    # Custom tank type relies on user defined values of min_mm and max_mm
     tank_type = 
 
     # optional - integer - Tank min millimeters - minimum millimeter reading of sensor
+    # used with Custom Tank type
     min_mm = 
 
     # optional - integer - Tank max millimeters - maximium millimeter reading of sensor
