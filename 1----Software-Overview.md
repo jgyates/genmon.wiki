@@ -1731,6 +1731,11 @@ genmopeka.py is a python program that allow data from the [Mopeka Pro propane ta
     # optional - integer - Tank max millimeters - maximium millimeter reading of sensor
     max_mm = 
 
+    # optional boolean
+    # this value, if true will send an email notice if the sensor batter is low or if
+    # no Bluetooth sensors are detected. Outbound email must be setup and working
+    # with genmon for this feature to work
+    send_notices = False
 
 The propane tank sensor used is the Pro model. The Standard model is not supported by the [Mopeka Pro python libarary](https://github.com/spbrogan/mopeka_pro_check).
 
