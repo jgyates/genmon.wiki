@@ -6,7 +6,7 @@ Beginning with genmon V1.17.0, to support other types of generator controllers t
 
 | Controller | JSON File | Description |
 |---|---|---|
-| Evolution Liquid Cooled  | evo_lc.json | Generac Evolution Liquid Cooled (Diesel)|
+| Evolution Liquid Cooled  | Evolution_Liquid_Cooled.json | Generac Evolution Liquid Cooled (Diesel)|
 | Deep See Electronics Genset Controller | Deepsea_controller.json | https://www.deepseaelectronics.com/genset |
 | Briggs & Stratton GC-1032 Controller | Briggs_Stratton_GC-1032.json | https://www.briggsandstratton.com/na/en_us/products/home-generators.html |
 
