@@ -91,9 +91,15 @@ The following are the types of multiple condition lists (i.e. all true entries a
 Other types of objects:
 * "gauges" This list of objects defines the gauges displayed and the modbus values displayed.
 * "power" - Optional. This is defines the power output in kW. This is required to use the power log and estimated fuel consumption.
-* "fuel" - Optional. This defines the fuel level as a percentage.
-* "run_hours" - This defines the run hours as an integer or float.
+* "fuel" - Optional. This defines the fuel level as a percentage. If this object is included then a fuel gauge will be added to sensors.
+* "run_hours" - This defines the run hours as an integer or float. This value provides the default run hours for the Service Journal.
 * "buttons"  Optional. This list of objects defines the buttons displayed on the maintenance page and the modbus write commands that are issued if the button is pressed.
+* "linevoltage" - Optional. Utility line voltage. This value is used for determining when an outage occurs.
+* "outputvoltage" - Optional. Generator output voltage. This value is used if using external Current Transformers (CTs) to provide power. The current reading from the CT along with the generator output voltage is used to convert to power (assuming power is not provided by the controller registers)
+* "thresholdvoltage" - Optional. Can be an integer value or a JSON object defining a modbus register. This defines the line voltage level that signals the begining of an outage
+* "pickupvoltage" - Optional. Can be an integer value or a JSON object defining a modbus register. This defines the line voltage level that signals the end of and outage
+
+***Outage log***: The outage log is enable if linevoltage, thresholdvoltage and pickupvoltage are defined.
 
 ### gauges
 
