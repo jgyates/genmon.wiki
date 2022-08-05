@@ -1745,10 +1745,27 @@ There are two additional programs that are need to be used before you can succes
 
       sudo python3 serialconfig.py-e -b
 
-Once this command is executed the status should be displayed and a reboot of your pi would be required for the changes to take effect. Once the system has rebooted you can long in and check the settings with this command in the /genmon/OtherApps folder:
+Once this command is executed the status should be displayed and a reboot of your pi would be required for the changes to take effect. ***Once the system has rebooted*** you can log in and check the settings with this command in the /genmon/OtherApps folder:
 
       sudo python3 serialconfig.py -c -b
 
+
+You can also validate that Bluetooth is enabled with this command:
+
+      sudo bluetoothctl
+
+This should show the MAC address of your controller if Bluetooth is enabled like this:
+
+     Agent registered
+     [CHG] Controller E4:5F:01:2E:3D:ac Pairable: yes
+     [bluetooth]# 
+     
+To exit, type 'exit'. If a valid controller address does not display, then Bluetooth is not enabled on your pi. You may need to restore your serialconfig.py settings then try enabling again with these commands:
+
+     sudo python3 seiralconfig.py -r
+     sudo python3 serialconfig -e -b
+
+Once you reboot after running serialconfig.py, try to validate that Bluetooth is enabled agina by running "sudo bluetoothctl" as described above.
 
 Once Bluetooth has been setup you will need to find your sensor and obtain the Bluetooth MAC address of the sensor. This address is used as the sensor / tank address in the Mopeka Add On program. To obtain this address run the following command from the /genmon/OtherApps folder ***while holding down the SYNC button on your modeka pro sensor***:
 
