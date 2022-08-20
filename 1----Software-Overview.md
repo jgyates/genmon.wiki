@@ -823,7 +823,7 @@ The genloader.py program is used to start and stop genmon and the supporting pro
 
 The genloader.py program uses a configuration file to determine which program to load. The conf file has the following syntax:
 
-    module - python module name with no path (assumed to be the same directory as genloader.py)
+    module - python module name with no path (assumed to be the same directory as genloader.py or in the ./addon directory)
     enable - True or false, True will load the module, false will ignore the module
     hardstop - Use with caution, does not wait for the process to end gracefully before stopping
     conffile - config file name with no path (assumed to be /etc/genmon/)
