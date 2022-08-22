@@ -85,3 +85,15 @@ Note: If you've reserved an IP address already for your PI, the will not be work
 ## Access the Dealer Menu
 
 For Evolution Controllers, some functions, like resetting the maintenance timers can only be done by accessing the the dealer menu. To access Dealer Menu on the Evolution controller, from the top menu selection (SYSTEM, DATE/TIME,BATTERY, SUB-MENUS) enter (for air cooled models) UP UP ESC DOWN UP ESC UP, then go to the dealer menu and press enter. For liquid cooled models a level 2 dealer code can be entered, ESC UP UP DOWN DOWN ESC ESC, then navigate to the dealer menu and press enter. Passcode for Nexus controller is ESC, UP, UP ESC, DOWN, UP, ESC, UP, UP, ENTER.
+
+
+## Updating your pi system software 
+As with most open source software, it is a good practice to update the system software. To update the system software on your pi type the following form the console:
+
+     sudo apt-get update
+     sudo apt-get upgrade
+
+If you want to also update the system kernel then instead of "upgrade" use "dist-upgrade":
+
+     sudo apt-get update
+     sudo apt-get dist-upgrade
