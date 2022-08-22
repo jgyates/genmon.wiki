@@ -1743,7 +1743,7 @@ To use the mopeka pro sensor with genmon you must install the mopeka_pro_check p
 
       sudo ./genmonmaint.sh -i 
 
-NOTE: The above command will install both the mopeka_pro_check library and the fluids python library. Both are requried and this plug in will not work unless you have them installed. 
+***NOTE***: The above command will install both the mopeka_pro_check library and the fluids python library. Both are requried and this plug in will not work unless you have them installed. 
 
 If you have already ran the installation script you before the mopeka pro sensor add was created (prior to V1.18.13), then you can just run this command to install the libarary:
 
