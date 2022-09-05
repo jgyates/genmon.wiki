@@ -905,7 +905,7 @@ The SMS implementation utilizes a [Twilio](www.twilio.com) account for sending S
 
 The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE.
 
-These are the conditions that are notified. These are handled via the /genmon/genmonlib/mynotify.py module. These short message notices are used with [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional), [gensms_modem](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensms_modempy-optional), [genpushover](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genpushoverpy-optional), [genslack](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genslackpy-optional) and [gensyslog](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensyslogpy-optional) add-ons:
+These are the conditions that are notified. These are handled via the [/genmon/genmonlib/mynotify.py](https://github.com/jgyates/genmon/blob/master/genmonlib/mynotify.py) module. These short message notices are used with [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional), [gensms_modem](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensms_modempy-optional), [genpushover](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genpushoverpy-optional), [genslack](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genslackpy-optional) and [gensyslog](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensyslogpy-optional) add-ons:
 
 * Alarm - when alarms or warnings are reported by the controller
 * Software Update - When a software update is available
