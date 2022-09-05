@@ -905,6 +905,16 @@ The SMS implementation utilizes a [Twilio](www.twilio.com) account for sending S
 
 The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE.
 
+These are the conditions that are notified. These are handled via the /genmon/genmonlib/mynotify.py module. These short message notices are used with [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional), [gensms_modem](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensms_modempy-optional), [genpushover](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genpushoverpy-optional), [genslack](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genslackpy-optional) and [gensyslog](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensyslogpy-optional) add-ons:
+
+* Alarm - when alarms or warnings are reported by the controller
+* Software Update - When a software update is available
+* System Health - This is the reported when there is a change in the Monitor - > Generator Monitor Stats -> Monitor Health state. Things like serial communication problems or internal genmon software errors are reported
+* Fuel - If your controller supports fuel consumption calculation low (below 20%) this state is active
+* Outage - If your controller supports utility voltage then this is active if there is a change in the outage state. Outage is reported if the utility voltage drops below the threshold voltage and is normal if the utility voltage is above the pickup voltage
+* Run State - Ready(not running but in Auto mode), Running, Exercise or Running in Manual Mode are the run states. A change in run state is notified
+* Service State - Active is service is due with the controller (Evolution and Nexus only)
+
 To install the Twilio support library type:
 
      apt-get install build-essential libssl-dev libffi-dev python3-dev
@@ -946,6 +956,8 @@ A [SIM card](https://en.wikipedia.org/wiki/Subscriber_identity_module) is also r
 ***If you are using the expansion card to send SMS messages, the Hat card will use the built in serial port of the pi, therefore you must use a USB serial port for the generator monitor software.***
 
 ***NOTE***: To use the modem you must install the rpirtscts program located [here](https://github.com/mholling/rpirtscts). This program source files must be downloaded and built however the process is straightforward and is described on the rpirtscts project page. Starting with version 1.10.3 the command "bash ./genmonmaint.sh install" will install all required libraries including rpirtscts.
+
+This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
 The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE. Changes in the utility power status will also be reported vis SMS.
 
@@ -1001,6 +1013,8 @@ Copy genpushover.conf to /etc/genmon/ and configure as following:
 
   * pushsound - This is the custom sound field. I want my genmon to sound different than other alerts, so I don't choose the default. There is a link to the list of options in the .conf file.
 
+This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
+
 This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 ## genslack.py (Optional)
@@ -1023,11 +1037,15 @@ Copy genslack.conf to /etc and configure as following:
 
 See /etc/genmon/genslack.conf for additional formatting details.
 
+This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
+
 This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
 ## gensyslog.py (Optional)
 
 The gensyslog.py module will send generator notifications to the system log (syslog). The application requires modules in the genmonlib directory.
+
+This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
 This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
 
