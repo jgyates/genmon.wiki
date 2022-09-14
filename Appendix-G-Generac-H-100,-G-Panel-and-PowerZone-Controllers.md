@@ -27,3 +27,5 @@ The PowerZone controller has been tested with Modbus TCP. To enabler Modbus TCP 
 On the Advanced page (double click the gear icon in the top right of the web interface), then set "Controller Type" to "powerzone"
 
 The Powerzone controller must be on the same TCP/IP network as the pi.
+
+ Generac has added modbus over RS485 support to the powerzone sync display. You have to explicitly enable it in the UI of the display. There is a 4 pin header and pins 3 and 4 are RS485A and RS485B respectively. You should be able to communicate with genmon over the RS485 port as well, assuming you have a RS-485 add on HAT or converter on the pi.
