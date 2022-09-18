@@ -914,6 +914,7 @@ These are the conditions that are notified. These are handled via the [/genmon/g
 * Outage - If your controller supports utility voltage then this is active if there is a change in the outage state. Outage is reported if the utility voltage drops below the threshold voltage and is normal if the utility voltage is above the pickup voltage
 * Run State - Ready(not running but in Auto mode), Running, Exercise or Running in Manual Mode are the run states. A change in run state is notified
 * Service State - Active is service is due with the controller (Evolution and Nexus only)
+* Pi Hardware Sensor State - OK if all is good, otherwise it will report if CPU Throttling, CPU Undervoltage or CPU Frequency cap conditions have occured on the pi. These are indicators of overheating or power supply voltage problems and can cause issues with the operation of your pi.
 
 To install the Twilio support library type:
 
