@@ -31,11 +31,11 @@ where filename.json is a JSON formatted file (see below) in the genmon/data/cont
 
 To facilitate communication differences is some controllers the following settings are available if the default values of 9600,N,8 and 1 are not compatible with your controller: 
 
-* Enable "Use Modbus FC4 instead of FC3"
-* [Modbus TCP and serial over IP variants](https://github.com/jgyates/genmon/wiki/Appendix-F----Serial-over-IP)
-* Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_baud_rate' and set it to the desired baud rate (e.g. serial_baud_rate=11520)
-* Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_parity' and set it to 1 for odd parity and 2 for even parity. Remove the entry for no parity 
-* Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_one_point_five_stop_bits' and set it to True to use 1.5 stop bits. Remove the entry or set it to False for 1 stop bit
+* Optionally, enable "Use Modbus FC4 instead of FC3" on the Advanced Setting page - This allows the use fo modbus function 4 instead of function 3 to read modbus registers (Used for Briggs and Stratton controllers)
+* Use serial over network connections instead of direct serial connections. This includes [Modbus TCP and serial over IP variants](https://github.com/jgyates/genmon/wiki/Appendix-F----Serial-over-IP)
+* Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_baud_rate' and set it to the desired baud rate (e.g. serial_baud_rate=11520)
+* Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_parity' and set it to 1 for odd parity and 2 for even parity. Remove the entry for no parity 
+* Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_one_point_five_stop_bits' and set it to True to use 1.5 stop bits. Remove the entry or set it to False for 1 stop bit
 
 
 ## JSON File Syntax
