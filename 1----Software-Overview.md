@@ -1012,11 +1012,12 @@ Copy genpushover.conf to /etc/genmon/ and configure as following:
 
   * userid - This is your user key and is provided when you log into pushover.net.
 
-  * pushsound - This is the custom sound field. I want my genmon to sound different than other alerts, so I don't choose the default. There is a link to the list of options in the .conf file.
+  * pushsound - This is the custom sound field. I want my genmon to sound different than other alerts, so I don't choose the default. There is a link to the list of options in the .conf file. These must be lower case and the list of sounds is located here: https://pushover.net/api#sounds
+
 
 This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
-This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
 ## genslack.py (Optional)
 
