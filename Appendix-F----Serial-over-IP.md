@@ -34,3 +34,24 @@ The Genmon software also supports Modbus TCP (starting with V1.16.00). This has 
 ### DIY Serial over IP Using and ESP32
 
 User @gregmac used a unique approach to serial over IP with genmon. He used an ESP32 as the serial to IP server over WiFi. His approach is described [here](https://github.com/gregmac/Genmon-ESP32-Serial-Bridge).
+
+### Troubleshooting
+When using serial over TCP, especially over WiFi with a less than perfect signal quality, packet loss can occur. The resulting loss in packets will translate to MODBUS timeout errors while genmon is communication with the controller. Depending on the timeout values and the WiFi packet retry timing, this can cause problems with the modbus communication which can result in invalid data. This occurs when the follow happens:
+
+1) Genmon attempts to read a given register x
+2) Genmon waits for a response for register x for a fixed timeout period
+3) Genmon times out waiting for register x response from the controller (bad wifi signal causes this not to happen)
+4) After the timeout, Genmon moves on to attempt to read the next register y
+5) Genmon waits for a response for register y
+6) The Controllers response to the read of register x is delayed due to wifi retries so it arrives late
+7) Genmon interprets this response a a value for register y (not x) resulting in invalid data
+
+This problem is exists because the modbus protocol does not have a built in timeout or packet cancelation method and wifi is an inherently noisy medium.
+
+The symptoms of this can be seen in genmon as timeout errors (on the Monitor page), invalid random short outages (only a few seconds long) being reported by genmon and other short lived anomalies. The best solution is to improve your wifi signal quality. If that is not possible you can mitigate this problem with changes to the following settings. On the Advanced Settings Page (double click the gear icon in the upper right for the Advanced Settings Page) and modify these settings:
+
+* Minimum Outage Duration - outage must be x seconds (put around 10 sec)
+* Additional Modbus Timeout (sec) - Try putting 5 or 10 in this setting
+* Minimum Outage Duration - Set to at least 4 seconds
+
+
