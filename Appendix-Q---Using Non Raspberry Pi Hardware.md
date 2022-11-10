@@ -6,7 +6,26 @@ Genmon was originally tested with the Raspberry Pi platform however nothing in i
 * Pin mappings and function indexes (GPIO-07 vs GPIO-04, UART0 vs UART2, I2C-0 vs I2C-1) may be different even if the pins are physically in the same location.
 * Raspberry Pi OS adds the default user to a ton of groups that provide all GPIO related access, these permissions are not typically granted on any other OS.
 
-## Renaming Users
+## Setup with the NanoPi Neo Plus 2
+
+The following setup was used with the NanoPi Neo Plus 2 using DietPi for the operating system. 
+
+1) Download dietpi for the NanoPi Neo Plus 2 from here:
+
+     https://dietpi.com/docs/hardware/#nanopi-series-friendlyarm
+
+2) Load the NanoPi Neo Plus 2 image on an SD card with the Raspberry Pi Imager app using the option for a user specified image 
+3) boot the NanoPi and log in as root, let the install of the operation system finish by updating the operating system software
+4) The install script informed me that the serial device (/dev/ttyS0) was enabled and I allowed it to remain enabled 
+5) Restarted and used dietpi-config (Advanced Options->Serial UART) to configure the serial port and set ttyS0 to NOT use the console
+6) Logged in as the dietpi user, ran the genmon setup per the standard install, do not setup the serial port with the script
+7) Modify the /etc/genmon/genmon.conf file to use /dev/ttyS0 instead of /dev/serial0 for the serial device. If you do not modify the config file before starting genmon, the software will not be able to open the non-existent serial device and will exit.
+
+The main difference in alternative Raspberry Pi hardware is the peripherals, specifically serial, I2C, SPI, Bluetooth and GPIO. The Raspberry Pi OS comes with a program named raspi-config to help manage peripherals and other system settings. For DietPi the program that does this is named dietpi-config. **Using the operating system supplied program to modify configuration files to enable or disable peripherals is the preferred method for managing the build in I/O on these devices.**
+
+**If you plan on using the PintSize.me HAT the pin numbers for the UART may not match. The remainder of this page describes using the HAT with NanoPi.**
+
+## Renaming Users (optional)
 Most non-Rasperry Pi's use usernames other than pi. You can use the default, or if you want to change it you can use the following lines. If you do, you may have to adjust other commands in provided scripts. If you want to change the username, it is highly recommended to do it before doing any other changes as if the account is in use it cannot be renamed.
 * `usermod -l mynewusername -d /home/mynewusername -m myoldusername`
 * `groupmod --new-name mynewusername myoldusername`
@@ -18,13 +37,13 @@ Most non-Rasperry Pi's use usernames other than pi. You can use the default, or 
 * execute `sed -Ei 's/^(overlays=.*)/\1 uart1/' /boot/armbianEnv.txt` to enable UART1
 * execute `cat /proc/tty/driver/serial` to verify that it is enabled, a reboot may be required and this can be run later
 
-#### Get cryptography working
-Cryptography doesn't install correctly or get recognized if this is done during the genmon install or as the regular user with or without sudo.  Install compilers and then install SSH and GIT while at it.
+#### Some users report issues with the cryptography library
+Some users have reported issues installing the Cryptography module. If Cryptography doesn't install correctly or get recognized during the genmon install use the following steps to correct the issue.
 * execute `apt install -y git build-essential cargo gfortran libffi-dev libopenblas-dev libssl-dev openssh-client python3-dev python3-pip`
 * upgrade pip to a newer version `pip3 install --upgrade pip`
 * install pyopenssl which will compile cryptography, this can take up to 60 minutes. `pip3 install pyopenssl`
 
-#### Add user to sudo and serial groups
+#### Add user to sudo and serial groups (optional)
 `usermod -a -G sudo,dialout dietpi`
 
 ### GenMon install differences
