@@ -79,3 +79,7 @@ Installed on propane tank: (Optional: laundry detergent plastic cup makes a perf
 My setup for genmon and tank monitor, using Raspberry Pi ZeroW:
 
 ![R3D Gauge](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/gauge/gauge07.jpg)
+
+## Arduino ESP32
+
+[This link](https://github.com/bdwilson/esp-propane-sensor) shows how to use an old TankUtility enclosure to use an arduino ESP32s
