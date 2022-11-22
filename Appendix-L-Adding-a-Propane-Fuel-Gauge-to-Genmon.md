@@ -82,4 +82,4 @@ My setup for genmon and tank monitor, using Raspberry Pi ZeroW:
 
 ## Arduino ESP32
 
-[This link](https://github.com/bdwilson/esp-propane-sensor) shows how to use an old TankUtility enclosure to use an arduino ESP32s
+[This link](https://github.com/bdwilson/esp-propane-sensor) shows how to use an old TankUtility enclosure with an arduino ESP32 to monitor the propane tank.
