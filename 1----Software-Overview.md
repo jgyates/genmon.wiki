@@ -1851,7 +1851,7 @@ gencustomgpio.py is a python program that allows GPIO state to be displayed on t
     activename = On
     inactivename = Off
 
-**This program, unlike other add on programs, is not configured via the web interfact. It must be manually configured by editing the /etc/genmongencustomgpio.conf file abd enabled via the /etc/genmon/genloader.conf file.**
+**This program, unlike other add on programs, is not configured via the web interfact. It must be manually configured by editing the /etc/genmon/gencustomgpio.conf file abd enabled via the /etc/genmon/genloader.conf file.**
 
 ## /OtherApps/kwlog2csv.py (Optional)
 
