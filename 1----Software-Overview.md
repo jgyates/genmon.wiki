@@ -1813,6 +1813,46 @@ Multiple sensors / tanks can be used with the Add On. Up to four sensors are sup
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
+## gencustomgpio.py (optional)
+
+gencustomgpio.py is a python program that allows GPIO state to be displayed on the genmon Monitor page in the web interface. This data can also be sent over MQTT wity the genmqtt add on. The program is configured by copying the file gencustomgpio.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files however to enable the add on you must manually edit the /etc/genmon/geloader.conf file and set enable = True in the gencustomgpio section of the conf file. The configuration can be set via manually editing the /etc/genmon/gencustomgpio.conf file. The gencustomgpio.conf file has the following parameters.
+
+    [gencustomgpio]
+    # The interval to poll the GPIO pin state. The genmon UI only updates every 5 seconds
+    poll_interval=5
+    # the path location the program will write the file userdefined.json
+    output_path=/home/pi/genmon/
+    groupname = Custom GPIO Inputs
+    # only set this to true in a temperary basis as this increases writes to the SD card
+    debug = False
+
+    # NOTE: Each of the following sections will represent one GPIO input. Each input 
+    # will have the following:
+    #   [pin number]    - This is the section name and must be the integer pin number
+    #                      This is not the GPIO number, but the pi header pin number
+    #                      This entery with brackets marks the section begining
+    #    title = "GPIO Pin 13" - This entry is the name of the GPIO pin to be displayed
+    #    activename = "Active" - This entry represents what is desplayed if the GPIO 
+    #                      pin is active. Must be a quoted string
+    #    inactivename = "Inactive" - This entry represents what is desplayed if the GPIO 
+    #                      pin is inactive. Must be a quoted string
+
+    # NOTE: The GPIO pin values specified must not conflict with any other program 
+    # using GPIO on the rapsberry pi. The pin numbers are not validated by the 
+    # software
+
+    [13]
+    title = GPIO Pin 13
+    activename = Active
+    inactivename = Inactive
+
+    [11]
+    title = GPIO Pin 11
+    activename = On
+    inactivename = Off
+
+**This program, unlike other add on programs, is not configured via the web interfact. It must be manually configured by editing the /etc/genmongencustomgpio.conf file abd enabled via the /etc/genmon/genloader.conf file.**
+
 ## /OtherApps/kwlog2csv.py (Optional)
 
 This python program will extract the power log (if current output is supported by your controller) and store it as a CSV (comma separated value) format file. CSV format files can be opened with a spread sheet application like Excel. This will
