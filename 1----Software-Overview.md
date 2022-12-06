@@ -1836,7 +1836,9 @@ gencustomgpio.py is a python program that allows GPIO state to be displayed on t
     #                      pin is active. Must be a quoted string
     #    inactivename = "Inactive" - This entry represents what is desplayed if the GPIO 
     #                      pin is inactive. Must be a quoted string
-
+    #
+    #  Add or remove pin sections to add or remove GPIO pins
+    #
     # NOTE: The GPIO pin values specified must not conflict with any other program 
     # using GPIO on the rapsberry pi. The pin numbers are not validated by the 
     # software
