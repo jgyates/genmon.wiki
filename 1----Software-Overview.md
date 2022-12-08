@@ -1102,6 +1102,10 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     # Industrial models.
     numeric_json = False
 
+    # Optional. This value, if true will return a JSON list for any list of strings.
+    # typically the outage log falls into this category.
+    strlist_json = False
+
     # Optional. By default the program will attempt to export all text data that
     # is exported by genmon (see the web interface for details). The blacklist
     # entry is a way to skip some values that are updated frequently that may not
