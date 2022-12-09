@@ -905,7 +905,7 @@ The SMS implementation utilizes a [Twilio](www.twilio.com) account for sending S
 
 The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE.
 
-These are the conditions that are notified. These are handled via the [/genmon/genmonlib/mynotify.py](https://github.com/jgyates/genmon/blob/master/genmonlib/mynotify.py) module. These short message notices are used with [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional), [gensms_modem](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensms_modempy-optional), [genpushover](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genpushoverpy-optional), [genslack](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genslackpy-optional) and [gensyslog](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensyslogpy-optional) add-ons:
+These are the conditions that are notified. These are handled via the [/genmon/genmonlib/mynotify.py](https://github.com/jgyates/genmon/blob/master/genmonlib/mynotify.py) module. These short message notices are used with [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional), [gensms_modem](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensms_modempy-optional), [genpushover](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genpushoverpy-optional), [genslack](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genslackpy-optional),  [gensms_voip](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensms_voippy-optional) and [gensyslog](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensyslogpy-optional) add-ons:
 
 * Alarm - when alarms or warnings are reported by the controller
 * Software Update - When a software update is available
@@ -990,6 +990,40 @@ The following entries must be present in the /etc/genmon/mymodem.conf file:
     message_level = error
 
 Any errors will be logged to /etc/genmon/gensms_modem.log
+
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+
+## gensms_voip.py (Optional)
+
+The gensms_voip.py add on  To use this module:
+
+Create an account at [voip.ms](https://voip.ms).
+
+The application requires modules in the genmonlib directory.
+
+Copy gensms_voip.conf to /etc/genmon/ and configure as following:
+
+    [gensms_voip]
+    # voip.ms account username. 
+    username = 
+
+    # voip.ms API password. This is NOT the account login, but rather then API 
+    # password
+    password = 
+
+    # DID number for your voip.ms account to send the SMS. i.e. 5551234567
+    did = 
+
+    # Number to send SMS message to. This can be any mobile number
+    destination = 
+
+    # number of seconds to retry sending a failed message
+    max_retry_time = 600
+
+    # the number of seconds to wait before sending a failed message
+    default_wait = 120
+
+This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
