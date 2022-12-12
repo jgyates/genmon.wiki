@@ -877,7 +877,7 @@ The web interfacea uses this program to update the software and backup configura
     -C     Remove *.pyc files (clean pre-compiled python files)
     -n     Do not prompt for Y/N, assume yes
     -c     Used to specify the full path to config file directory
-    -p     Use python 3 instead of python 2.7
+    -p     Specify 2 to use python 2, 3 is the default
     -s     Just copy config files to config directory
     -h     Display help
 
