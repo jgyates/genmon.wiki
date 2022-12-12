@@ -30,18 +30,3 @@ The script file named "genmonmaint.sh" in the repository will perform the "git r
 
     bash ./genmonmaint.sh -u
 
-
-## Errors that Can Occur When Updating
-
-Once the update is complete and you restart genmon, if you see any errors when loading the program it may be caused by needing to install an python library. The following commands add python libraries that were added in subsequent revisions of genmon.
-
-     sudo pip install pytz
-
-And
-
-     sudo pip install configparser
-
-
-These two modules (pytz and configparser) were added with new features around November 2017 (version 1.4).
-
-You will need to refresh your browser to view the updated web pages. Some users have reported need to clear their browsing history, however I have not seen this to be the case in my experience.
