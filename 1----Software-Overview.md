@@ -999,6 +999,10 @@ The gensms_voip.py add on  To use this module:
 
 Create an account at [voip.ms](https://voip.ms).
 
+The WAN IP address (not the local IP address) of the system running genmon must be entered into your VoIP.ms account at Main Menu - > SOAP and REST/JSON API. You can get your WAN IP address by running this command on the console of your pi:
+
+    curl http://ipinfo.io/json
+
 The application requires modules in the genmonlib directory.
 
 Copy gensms_voip.conf to /etc/genmon/ and configure as following:
