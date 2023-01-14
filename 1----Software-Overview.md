@@ -1695,6 +1695,16 @@ gentemp.py is a python program that allow data from 1 wire temperature sensors t
     # enumerated. Device labels are in that order.
     device_labels =
 
+    # command separated list of maximum values for each sensor. The order must
+    # match the device_lables list. This value is used to set the bounds on the 
+    # gauge. Leave blank to disable the display of the guage
+    device_max_values =
+
+    # command separated list of nominal values for each sensor. The order must
+    # match the device_lables list. This value is used to set the bounds on the 
+    # gauge. Leave blank to disable the display of the guage
+    device_nominal_values = 
+
     # use metric units in diplay
     use_metric = False
 
