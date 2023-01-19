@@ -2,6 +2,8 @@
 ## H-100 or G-Panel
 The default configuration of the software supports the Evolution and Nexus controllers. To enable support for the H-100 or G-Panel Controller modify your /etc/genmon.conf file in the following way. Note that you can modify these parameters on the advanced page (click the icon in the upper right corner of the web interface twice for the advanced page).
 
+***NOTE:  The following two parameters needed for the H-100 controller can be modified via the Advanced settings page. To access the Advanced Settings page, double click the gear icon in the upper right of the web interface.***
+
 ***Change the Modbus address used*** - The modbus address used by the software can be changed in the /etc/genmon.conf file or on the advanced page. The default value is the address used by the Evolution and Nexus controllers so this parameter will need to be changed. The H-100 has a configurable modbus slave address, the default is 100 decimal ( 64 hex). Change the following entry in the configuration file:
 
     address = 64
