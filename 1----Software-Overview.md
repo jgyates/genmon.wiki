@@ -143,13 +143,6 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # location of log files (required)
     loglocation = /var/log/
 
-    # enable enable code to support reverse engineering of registers. This option,
-    # when True creates a thread that will monitor registers in the controller and
-    # send notifications of changed registers. This option is not used in normal
-    # operation and enabling it will decrease the responsiveness of the software
-    # to changing generator conditions.
-    enabledebug = False
-
     # This option will display the contents of additional registers that appear to
     # be associated with sensors of some type, for example one register outputs
     # almost half of the frequency. I assume this is used internally by the
