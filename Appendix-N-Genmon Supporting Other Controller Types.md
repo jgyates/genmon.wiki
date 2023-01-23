@@ -40,6 +40,8 @@ To facilitate communication differences is some controllers the following settin
 
 ## JSON File Syntax
 
+***NOTE: Before you start to develop an new JSON file for a generator that is not currently supported, the first thing to do is to make a copy and rename an existing JSON file and change the name of the "controller_name" entry in the file. If you do not  change the name of the file your changes will be overwritten when the software is updated.***
+
 The file format is standard JSON format. The file can be validated using an online JSON format checker like [this one](https://jsonlint.com/). If the format does not conform to the JSON standard genmon will not load properly.
 
 The file contains a single JSON object. Within the objects are several other objects. Presently there are no nested objects past the first level objects supported. The high level objects supported are:
