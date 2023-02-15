@@ -1784,8 +1784,8 @@ genmopeka.py is a python program that allow data from the [Mopeka Pro propane ta
     tank_address =
 
     # specifiy the tank type
-    # Valid types: 20_LB, 30_LB, 40_LB, 100_LB, 200_LB, 120_GAL, 250_GAL, 
-    # 500_GAL, 1000_GAL and Custom
+    # Valid types: 20_LB, 30_LB, 40_LB, 100_LB, 200_LB, 120_GAL, 120_GAL_HORIZ, 
+    # 250_GAL, 500_GAL, 1000_GAL and Custom
     # Custom tank type relies on user defined values of min_mm and max_mm
     tank_type = 
 
