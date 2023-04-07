@@ -40,4 +40,6 @@
 
 17) ***Early Version of Evolution Firmware*** - Early version of the Evolution Air Cooled  (V1.07) and Liquid Cooled Firmware (V??) only supported the older / legacy method of setting the exercise time and date. If setting the exercise time and date is not working for you you may want to try editing /etc/genmon/genmon.conf and changing the existing setting uselegacysetexercise from False to True, save the file and restart genmon for this setting to take effect.
 
+18) Newer models Evolution Liquid Cooled Gas units with a 4.5L engine (e.g. RG04845ANAX) may need to set the serial data rate to 115200 instead of the default 9600. This can be done on the Advanced Settings page. Double click the gear icon in the top right of the web interface to access the Advanced Settings, the modify the "Serial Data Rate" parameter to 115200 instead of 9600. Presently this is the only know controller that does not operate at 9600 baud.
+
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.
