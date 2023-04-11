@@ -16,6 +16,9 @@
 
  * Evolution 22kw controllers do not have a means to measure current therefore the reported power consumption on these units is invalid. Power consumption reporting can be disabled on the settings page with the "Disable Power / Current Display" setting.
 
+ * If the calculation of the current is greater than the rated output of the generator the software will only return the maximum rated current output, for example a 48kW generator that generates 240V will only return a maximum current output of 200A. If the calculation is more than 200, it will return 200. If it is a negative value it will return the absolute value of that calculation.
+
+
 6) ***Some 2008 and Earlier Residential Models***- Some models from around 2008 have a controller that looks a lot like a Nexus controller, except they do not have the word "Nexus" on the front. [This picture](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/2008-PreNexusController.jpg) shows the controller. Testing has shown that these controllers respond over the serial link in a non-modbus compatible way. To support these controllers you must set "Modbus slave transmit address" on the advanced setting page in the web interface (or response_address in /etc/genmon.conf).
 
 7) The outage log is supported for Evolution and Nexus controllers. This is implemented by monitoring the utility voltage in the software. The software will look for the outage start and stop times and once the outage is complete the outage log will be updated. If the software or hardware is restarted during an outage the start time of the outage will be lost since the outage is only updated after the outage is over.
