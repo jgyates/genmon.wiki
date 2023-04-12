@@ -97,3 +97,7 @@ If you want to also update the system kernel then instead of "upgrade" use "dist
 
      sudo apt-get update
      sudo apt-get dist-upgrade
+
+Depending on the modules that are upgraded, you may need to restart your pi. To restart your pi type:
+
+     sudo reboot reboot
