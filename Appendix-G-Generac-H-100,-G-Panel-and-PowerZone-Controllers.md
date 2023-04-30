@@ -1,4 +1,7 @@
 
+## Additional Info
+The github project issue forum for this project can be searched for topic labels. [Search](https://github.com/jgyates/genmon/issues?q=label%3AIndustrial+) for the the label named "Industrial" for topics related the controllers listed on this page.
+
 ## H-100 or G-Panel
 The default configuration of the software supports the Evolution and Nexus controllers. To enable support for the H-100 or G-Panel Controller modify your /etc/genmon.conf file in the following way. Note that you can modify these parameters on the advanced page (click the icon in the upper right corner of the web interface twice for the advanced page).
 
