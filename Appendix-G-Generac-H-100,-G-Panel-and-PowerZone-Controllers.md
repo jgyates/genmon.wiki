@@ -21,6 +21,8 @@ The default configuration of the software supports the Evolution and Nexus contr
 
  ***Other Parameters*** - All other H-100 specific parameters are set from the web interface Settings page.
 
+***NOTE:*** One user has reported that attempting to set the time on an older H-100 causes the controller to stop communicating with Genmon. The Modbus menu on the H-100 will show T- R* E*, indicating that it is receiving data but is in an error state and refusing to transmit. Genmon will show a communications failure. To reset the controller, open the front panel and pull and reinsert the middle fuse (this will NOT reset the H-100's memory or even affect its clock; all internal logs and settings will persist). The current suggested workaround is to refrain from setting the time on these older controllers and ensure that both "Sync Time" and "Sync Daylight Savings Time" options are disabled in settings. Genmon will otherwise operate normally. To date all other H-100 users have not reported any issues so this appears to be an issue with the older hardware / firmware. 
+
 ## PowerZone
 The PowerZone controller has been tested with Modbus TCP. To enabler Modbus TCP support, on the Settings page these values must be set:
 
