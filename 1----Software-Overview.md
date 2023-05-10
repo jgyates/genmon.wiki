@@ -1187,13 +1187,15 @@ You can validate settings with the mosquitto_sub program, which is included with
 
 The above command will dump all topics. Each generator type has different set of topics, however you can easily get a feel for the names of the topics by looking at the web interface. The Status, Maintenance, Outage, and Monitor pages of the web interface show data, presented in a structured form. This form is parsed directly into MQTT topics and "generator" is used for the root topic. For example if you look at the Monitor page, the first entry is 
 
-Monitor :
-    Generator Monitor Stats :
-        Monitor Health : OK
+        Monitor :
+            Generator Monitor Stats :
+                Monitor Health : OK
 
 The MQTT topic would be
 
      /generator/Monitor/Generator Monitor Stats/Monitor Health/"OK"
+
+
 The MQTT last will and testament topic is "generator/client_status" and the valid states are "Online" and "Offline". The MQTT keep alive value is 60 seconds.
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
