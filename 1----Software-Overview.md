@@ -1176,6 +1176,7 @@ In addition to publishing genmon data to MQTT topics, the ability to send comman
 
 The above will start an Evolution controller. For more commads see [the genmon.py overview.](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonpy-required)
 
+
 The genmqtt.py program requires the paho-mqtt python library. To install this library run the following command:
 
     sudo pip3 install paho-mqtt
@@ -1184,6 +1185,15 @@ You can validate settings with the mosquitto_sub program, which is included with
 
     mosquitto_sub -h localhost -t generator/# -u username -P password -F %t:%p
 
+The above command will dump all topics. Each generator type has different set of topics, however you can easily get a feel for the names of the topics by looking at the web interface. The Status, Maintenance, Outage, and Monitor pages of the web interface show data, presented in a structured form. This form is parsed directly into MQTT topics and "generator" is used for the root topic. For example if you look at the Monitor page, the first entry is 
+
+Monitor :
+    Generator Monitor Stats :
+        Monitor Health : OK
+
+The MQTT topic would be
+
+     /generator/Monitor/Generator Monitor Stats/Monitor Health/"OK"
 The MQTT last will and testament topic is "generator/client_status" and the valid states are "Online" and "Offline". The MQTT keep alive value is 60 seconds.
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
@@ -1860,7 +1870,7 @@ Multiple sensors / tanks can be used with the Add On. Up to four sensors are sup
 
 ## gencustomgpio.py (optional)
 
-gencustomgpio.py is a python program that allows GPIO state to be displayed on the genmon Monitor page in the web interface. This data can also be sent over MQTT wity the genmqtt add on. The program is configured by copying the file gencustomgpio.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files however to enable the add on you must manually edit the /etc/genmon/geloader.conf file and set enable = True in the gencustomgpio section of the conf file. The configuration can be set via manually editing the /etc/genmon/gencustomgpio.conf file. The gencustomgpio.conf file has the following parameters.
+gencustomgpio.py is a python program that allows GPIO state to be displayed on the genmon Monitor page in the web interface. This data can also be sent over MQTT with the genmqtt add on. The program is configured by copying the file gencustomgpio.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files however to enable the add on you must manually edit the /etc/genmon/geloader.conf file and set enable = True in the gencustomgpio section of the conf file. The configuration can be set via manually editing the /etc/genmon/gencustomgpio.conf file. The gencustomgpio.conf file has the following parameters.
 
     [gencustomgpio]
     # The interval to poll the GPIO pin state. The genmon UI only updates every 5 seconds
