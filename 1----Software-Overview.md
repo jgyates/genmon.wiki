@@ -1832,7 +1832,7 @@ There are two additional programs that are need to be used before you can succes
 
 **NOTE:** To use the mopeka sensor the Bluetooth interface must be enabled on the raspberry pi. Normally, the Bluetooth device on the pi would default to using the onboard serial port, however genmon typically uses the onboard serial port so the serial setup program serialconfig.py disables the Bluetooth device. Since Bluetooth is required to communicate with the mopeka sensor the Bluetooth device needs to be enabled, but mapped to the secondary serial port. To do this run the following command in the /genmon/OtherApps folder from the console on your pi:
 
-      sudo python3 serialconfig.py-e -b
+      sudo python3 serialconfig.py -e -b
 
 Once this command is executed the status should be displayed and a reboot of your pi would be required for the changes to take effect. ***Once the system has rebooted*** you can log in and check the settings with this command in the /genmon/OtherApps folder:
 
