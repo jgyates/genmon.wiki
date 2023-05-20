@@ -2,6 +2,8 @@
 ## Additional Info
 The github project issue forum for this project can be searched for topic labels. [Search](https://github.com/jgyates/genmon/issues?q=label%3AIndustrial+) for the the label named "Industrial" for topics related the controllers listed on this page.
 
+The Advanced Settings page can be accessed by clicking the gear in the upper right corner of the web interface twice.
+
 ## H-100 or G-Panel
 The default configuration of the software supports the Evolution and Nexus controllers. To enable support for the H-100 or G-Panel Controller modify your /etc/genmon.conf file in the following way. Note that you can modify these parameters on the advanced page (click the icon in the upper right corner of the web interface twice for the advanced page).
 
@@ -23,8 +25,8 @@ The default configuration of the software supports the Evolution and Nexus contr
 
 ***NOTE:*** One user has reported that attempting to set the time on an older H-100 causes the controller to stop communicating with Genmon. The Modbus menu on the H-100 will show T- R* E*, indicating that it is receiving data but is in an error state and refusing to transmit. Genmon will show a communications failure. To reset the controller, open the front panel and pull and reinsert the middle fuse (this will NOT reset the H-100's memory or even affect its clock; all internal logs and settings will persist). The current suggested workaround is to refrain from setting the time on these older controllers and ensure that both "Sync Time" and "Sync Daylight Savings Time" options are disabled in settings. Genmon will otherwise operate normally. To date all other H-100 users have not reported any issues so this appears to be an issue with the older hardware / firmware. 
 
-## PowerZone
-The PowerZone controller has been tested with Modbus TCP. To enabler Modbus TCP support, on the Settings page these values must be set:
+## PowerZone Pro/Sync
+The PowerZone Pro/Sync controller has been tested with Modbus TCP. To enabler Modbus TCP support, on the Settings page these values must be set:
 
      "Enable Serial over TCP/IP"  must be enabled
      "Serial Server TCP/IP Address" must be set to the IP address of the PowerZone controller
@@ -40,3 +42,6 @@ The Powerzone controller must be on the same TCP/IP network as the pi.
  ![PowerZone Enable Settings](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/powerzoneenable.PNG)
 
  Note that the baud rate must be 9600.
+
+## PowerZone 410
+The PowerZone 410 controller is a different type compare the to PowerZone Pro/Sync. To enable support for the PowerZone 410 set the "Controller Type" parameter on the Advanced Settings page to "custom" and then set the "Custom Controller Config File" parameter to "Power_Zone_410.json". Also, on the Main Settings page set the Rated Frequency, Nominal RPM and Maximum kW Output parameters to match your generator.

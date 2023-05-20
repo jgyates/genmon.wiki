@@ -9,6 +9,7 @@ Beginning with genmon V1.17.0, to support other types of generator controllers t
 | Evolution Liquid Cooled  | Evolution_Liquid_Cooled.json | Generac Evolution Liquid Cooled (Diesel)|
 | Deep See Electronics Genset Controller | Deepsea_controller.json | https://www.deepseaelectronics.com/genset |
 | Briggs & Stratton GC-1032 Controller | Briggs_Stratton_GC-1032.json | https://www.briggsandstratton.com/na/en_us/products/home-generators.html |
+| Generac PowerZone 410 Controller | Power_Zone_410.json | https://www.generac.com/Industrial/GeneracIndustrialPower/media/library/A0001371117.pdf |
 
 ## How to Create Support for Additional Controllers
 
@@ -67,7 +68,13 @@ In addition to integer values the values of “rated_max_output_power_kw", “ra
       }
 ```
 
+If the values “rated_max_output_power_kw", “rated_nominal_voltage", "rated_nominal_rpm”, "rated_nominal_freq", "nominal_battery_voltage"  can be set to non integer values, then the values for nominal kW, nominal line voltage, RPM, frequency and battery voltage will be used from the settings and advanced settings pages. For example if the JSON file looks like this:
 
+```json
+    "nominal_battery_voltage": "Unknown"
+```
+
+then the value for nominal battery voltage will be set via the Advanced page.
 
 The following JSON objects define logic conditions that can be performed on the resulting modbus data. All of the following objects consist of a single list of one or more condition objects. Some lists are evaluated as a single logic operation with multiple conditions (e.g. switch_state) and others are a list of multiple logic operations (e.g. status). A condition object is defined as a JSON object with the following members:
 
@@ -108,7 +115,7 @@ Other types of objects:
 * "buttons"  Optional. This list of objects defines the buttons displayed on the maintenance page and the modbus write commands that are issued if the button is pressed.
 * "linevoltage" - Optional. Utility line voltage. This value is used for determining when an outage occurs.
 * "outputvoltage" - Optional. Generator output voltage. This value is used if using external Current Transformers (CTs) to provide power. The current reading from the CT along with the generator output voltage is used to convert to power (assuming power is not provided by the controller registers)
-* "thresholdvoltage" - Optional. Can be an integer value or a JSON object defining a modbus register. This defines the line voltage level that signals the begining of an outage
+* "thresholdvoltage" - Optional. Can be an integer value or a JSON object defining a modbus register. This defines the line voltage level that signals the beginning of an outage
 * "pickupvoltage" - Optional. Can be an integer value or a JSON object defining a modbus register. This defines the line voltage level that signals the end of and outage
 
 ***Outage log***: The outage log is enable if linevoltage, thresholdvoltage and pickupvoltage are defined.
@@ -153,7 +160,9 @@ The gauges member of the JSON object is an array of objects. Each object in the 
       }
 ```
 
-The 'sensor' member of each gauge in the list must be one of the following values: batteryvolts, linevolts, current, power, frequency, fuel, level, position, temperature, pressure, powergraph or wifi.
+The 'sensor' member of each gauge in the list must be one of the following values: batteryvolts, linevolts, current, power, frequency, fuel, level, position, temperature, pressure, powergraph, rpm or wifi.
+
+For a sensor of type "batteryvolts", "linevolts", "power"/"powergraph" or "frequency", the the nominal value is "Unknown" then the unknown value will attempt to be substituted for "nominal_battery_voltage", "rated_nominal_voltage", “rated_max_output_power_kw" or "rated_nominal_freq". If type "current"  has a nominal value of "Unknown" then rated_nominal_voltage and “rated_max_output_power_kw will be used to calculate the rated current.
 
 There can only be one gauge with a sensor value of 'powergraph'. The register value of the 'powergraph' must correspond to the power output power of the generator.
 
