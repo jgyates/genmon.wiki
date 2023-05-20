@@ -1080,6 +1080,8 @@ When used with the genmon project, the configuration file, gencallmebot.conf wil
     # the number of seconds to wait before sending a failed message
     default_wait = 120
 
+***NOTE:*** Facebook and Signal support has not been tested. 
+
 This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
