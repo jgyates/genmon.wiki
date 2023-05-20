@@ -898,7 +898,7 @@ The SMS implementation utilizes a [Twilio](www.twilio.com) account for sending S
 
 The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE.
 
-These are the conditions that are notified. These are handled via the [/genmon/genmonlib/mynotify.py](https://github.com/jgyates/genmon/blob/master/genmonlib/mynotify.py) module. These short message notices are used with [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional), [gensms_modem](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensms_modempy-optional), [genpushover](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genpushoverpy-optional), [genslack](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genslackpy-optional),  [gensms_voip](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensms_voippy-optional) and [gensyslog](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensyslogpy-optional) add-ons:
+These are the conditions that are notified. These are handled via the [/genmon/genmonlib/mynotify.py](https://github.com/jgyates/genmon/blob/master/genmonlib/mynotify.py) module. These short message notices are used with [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional), [gensms_modem](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensms_modempy-optional), [genpushover](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genpushoverpy-optional), [genslack](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genslackpy-optional), [gencallmebot](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gencallmebotpy-optional),  [gensms_voip](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensms_voippy-optional) and [gensyslog](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensyslogpy-optional) add-ons:
 
 * Alarm - when alarms or warnings are reported by the controller
 * Software Update - When a software update is available
@@ -1044,6 +1044,41 @@ Copy genpushover.conf to /etc/genmon/ and configure as following:
   * userid - This is your user key and is provided when you log into pushover.net.
 
   * pushsound - This is the custom sound field. I want my genmon to sound different than other alerts, so I don't choose the default. There is a link to the list of options in the .conf file. These must be lower case and the list of sounds is located here: https://pushover.net/api#sounds
+
+
+This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
+
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+
+## gencallmebot.py (Optional)
+
+The gencallmebot.py module, provided by @buschauer, will send push notifications via the [CallMeBot](https://www.callmebot.com/) Application Framework to a the messaging service from either WhatsApp, Facebook Telegram or Signal. To use this module:
+
+Follow the instructions at Create an account at [callmebot.net](https://www.callmebot.com).
+
+This add, like the other add on programs, requires modules in the genmonlib directory.
+
+When used with the genmon project, the configuration file, gencallmebot.conf will be copied to to /etc/genmon/ by the loader program (genloader.py). The add on program has the following parameter that can be set via the Add On page in the web interface:
+
+    [gencallmebot]
+    # CallMeBot Notifcation type, must be either WhatsApp, Facebook, Signal, TelegramCall or TelegramText
+    notification_type = WhatsApp
+
+    # CallMeBot API Key, required for WhatsApp and Facebook
+    api_key =
+
+    # Username, required for TelegramCall or TelegramText
+    username =
+
+    # Receipient Phone Number, Must start with a "+" and inclide the country
+    # code, but not inclduign any spaces, so eg +12121211234
+    recipient_number =
+
+    # number of seconds to retry sending a failed message
+    max_retry_time = 600
+
+    # the number of seconds to wait before sending a failed message
+    default_wait = 120
 
 
 This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
