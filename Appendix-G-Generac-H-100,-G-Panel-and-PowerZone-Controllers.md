@@ -5,6 +5,9 @@ The github project issue forum for this project can be searched for topic labels
 The Advanced Settings page can be accessed by clicking the gear in the upper right corner of the web interface twice.
 
 ## H-100 or G-Panel
+
+An example setup with the H-100 controller is shown [here](https://github.com/jgyates/genmon/issues/889).
+
 The default configuration of the software supports the Evolution and Nexus controllers. To enable support for the H-100 or G-Panel Controller modify your /etc/genmon.conf file in the following way. Note that you can modify these parameters on the advanced page (click the icon in the upper right corner of the web interface twice for the advanced page).
 
 ***NOTE:  The following two parameters needed for the H-100 controller can be modified via the Advanced settings page. To access the Advanced Settings page, double click the gear icon in the upper right of the web interface.***
