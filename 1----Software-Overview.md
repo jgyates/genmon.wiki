@@ -32,6 +32,12 @@ A few notes about commands:
 
 The setremote command issues commands directly to the controller. Start and stop commands should be back to back, i.e. is is not recommended to issue start followed by starttransfer, you should have a stop after each start command. Also, when the starttransfer command is used, once a stop command is issued the controller will set the transfer switch back to "utility" but the generator will continue to run in "cool down" mode for few minutes. This is normal and the behavior is controlled by the controller.
 
+Remote commands that start and stop the generator engine will ***not*** work if the following conditions are true:
+
+* Mains power is disconnected, in any mode
+* The generator is in 'off'
+* The generator is running in 'Manual'
+
 The setexercise command can not set an exercise time that is within a few minutes of the current generator time. This is a limitation of the controller.
 
 The settime command will set the generator time to the time of the Raspberry Pi. If you Raspberry Pi is setup to your correct time zone and your Linux distribution (e.i. Raspbian ) uses network time protocol (NTP) then this will set your generator time to the accurate time. Since the register interface to the generator controller does not expose seconds, genmon.py will wait until the Raspberry Pi time seconds are zero before setting the command. This allow the time to be accurate within a minute and the seconds that are off from the exact time are consistent. For this reason the time may not be update for one minute when this command is used.
