@@ -30,11 +30,11 @@ Here is the old cable, showing the 8-pin controller connector (only two pins are
 
 7) Make sure you understand the existing wiring for the MobileLink before proceeding - you will be reusing the existing cable. If you want to make your own cable from scratch see [Making a Cable](https://github.com/jgyates/genmon/wiki/3.1--Making-a-Cable) in the project wiki.
 
-![Mobile Link Cable Wiring](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/casestudy/MLPinout.jpeg)
+![Mobile Link Cable Wiring](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/casestudy/MLPinout.png)
 
 8) For reference, here is the pinout for the PintSize.Me Molex connector:
 
-![PintSize.Me Hat Pinout](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/casestudy/PintSizeMePinout.jpeg)
+![PintSize.Me Hat Pinout](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/casestudy/PintSizeMePinout.png)
 
 9) You are going to be cutting the wires going into the 6-pin Molex connector that was plugged into the MobileLink. You will need several items: wire cutters, wire strippers, a Molex-compatible crimping tool, a set of Molex Minifit Jr female pins (at least 5), and a Molex Minifit Jr male shell. A kit of Molex parts is available here, or you can get them from sources like Mouser or Digikey.
 
@@ -44,7 +44,7 @@ Here is the old cable, showing the 8-pin controller connector (only two pins are
 
 1) You will be re-pinning the wires from the old 6-pin connector and inserting them into the new 8-pin connector as follows:
 
-![Re-pinning the cable](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/casestudy/repinning-cable.jpeg)
+![Re-pinning the cable](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/casestudy/repinning-cable.png)
 
 2) Note that as in other Genmon installations, the TX OUT from the controller goes to the RX IN on the Genmon, and the TX OUT from the Genmon goes to the RX IN on the controller. This is the "null modem" wiring used for RS232 connections.
 
