@@ -101,3 +101,6 @@ If you want to also update the system kernel then instead of "upgrade" use "dist
 Depending on the modules that are upgraded, you may need to restart your pi. To restart your pi type:
 
      sudo reboot reboot
+
+## Pi Locator
+[This website](https://rpilocator.com/) can be used to locate sites that have raspberry pis in stock.
