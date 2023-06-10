@@ -17,7 +17,7 @@ It makes sense to re-use the existing cable because it has shielded signal leads
 
 2) Gain access to the battery compartment inside the generator by removing the two screws holding the metal partition in place.
 3) Verify that there is an 8-pin Molex Minifit Jr connector on the underside of the controller (referred to as the accessory port) where the cable from the MobileLink plugs in. This will ensure the rest of the procedure has a good chance of success.
-4) If you have not already done so, obtain a Raspberry Pi. Recently (mid-2023), availability of Pis has been improving. You can track availability here. You should also obtain a Hat interface module from the PintSize.Me store. Install the Genmon software according to the setup instructions in the wiki and test the setup before connecting to the generator, including the serial loopback test. This example uses a Pi Zero W (built-in Wifi) and the PintSize.Me pHat:
+4) If you have not already done so, obtain a Raspberry Pi. Recently (mid-2023), availability of Pis has been improving. You can track availability [here](https://rpilocator.com/[). You should also obtain a Hat interface module from the [PintSize.Me store](https://pintsize.me/store/ols/products/generator-hat/v/ZGI-Gc). Install the Genmon software according to the [setup instructions in the wiki](https://github.com/jgyates/genmon/wiki/3.3--Setup-genmon-software) and test the setup before connecting to the generator, including the [serial loopback test](https://github.com/jgyates/genmon/wiki/3.6---Serial-Troubleshooting). This example uses a Pi Zero W (built-in Wifi) and the PintSize.Me pHat:
 
 ![PintSize.Me pHat](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/casestudy/PintSizeMeHat.jpeg)
 
@@ -36,7 +36,7 @@ Here is the old cable, showing the 8-pin controller connector (only two pins are
 
 ![PintSize.Me Hat Pinout](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/casestudy/PintSizeMePinout.png)
 
-9) You are going to be cutting the wires going into the 6-pin Molex connector that was plugged into the MobileLink. You will need several items: wire cutters, wire strippers, a Molex-compatible crimping tool, a set of Molex Minifit Jr female pins (at least 5), and a Molex Minifit Jr male shell. A kit of Molex parts is available here, or you can get them from sources like Mouser or Digikey.
+9) You are going to be cutting the wires going into the 6-pin Molex connector that was plugged into the MobileLink. You will need several items: wire cutters, wire strippers, a Molex-compatible crimping tool, a set of Molex Minifit Jr female pins (at least 5), and a Molex Minifit Jr male shell. A kit of Molex parts is available [here](https://www.amazon.com/gp/product/B07517JSZ3), or you can get them from sources like Mouser or Digikey.
 
 ![Tools](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/casestudy/Tools.jpeg)
 
@@ -56,11 +56,11 @@ Here is the old cable, showing the 8-pin controller connector (only two pins are
 
 # Finishing Up
 
-1) If you are using a Pi Zero W, it is recommended that it is installed outside of the generator enclosure due to its limited antenna range. Here is an example of a watertight enclosure mounted on the outside using the same mounting hole as the old MobileLink. This uses the old conduit fitting supplied with the MobileLink, along with a 1" nut on the inside of the case, along with rubber washers between the enclosure and the generator. This example case was obtained here.
+1) If you are using a Pi Zero W, it is recommended that it is installed outside of the generator enclosure due to its limited antenna range. Here is an example of a watertight enclosure mounted on the outside using the same mounting hole as the old MobileLink. This uses the old conduit fitting supplied with the MobileLink, along with a 1" nut on the inside of the case, along with rubber washers between the enclosure and the generator. This example case was obtained [here](https://www.amazon.com/gp/product/B07KXRW62F?th=1).
 
 ![Mounted Enclosure](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/casestudy/pizero-enclosure.jpeg)
 
-2) There are several examples of alternative mounting schemes and external antennas (using wifi dongles) on the issues page of the project GitHub.
+2) There are several examples of alternative mounting schemes and external antennas (using wifi dongles) on the [issues page](https://github.com/jgyates/genmon/issues) of the project GitHub.
 
 3) If you need to boost the wifi signal due to the distance to your router, this tp-link repeater is one example that has been used successfully:
 
