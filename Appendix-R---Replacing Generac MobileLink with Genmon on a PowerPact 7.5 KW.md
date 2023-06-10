@@ -1,6 +1,4 @@
-# Replacing Generac MobileLink with Genmon on a PowerPact 7.5 KW
-
-## Overview
+# Overview
 
 Generac supplied a MobileLink cellular modem for remote monitoring of many of its generator models. The original MobileLink module was made obsolete by the sunsetting of 2G networks starting in 2022.
 
@@ -12,7 +10,7 @@ It makes sense to re-use the existing cable because it has shielded signal leads
 
 ***NOTE: You will be proceeding at your own risk. The authors assume no responsibility for damage or injury if you make a mistake. If you are not sure you want to undertake this project alone, seek professional help, such as a licensed electrician.***
 
-## Initial Steps
+# Initial Steps
 1) Verify that the PowerPact has a compatible controller - the panel should resemble this:
 
 ![Power Pact Controller](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/casestudy/PowerPactController.jpeg)
@@ -42,7 +40,7 @@ Here is the old cable, showing the 8-pin controller connector (only two pins are
 
 ![Tools](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/casestudy/Tools.jpeg)
 
-## Re-pinning the Cable
+# Re-pinning the Cable
 
 1) You will be re-pinning the wires from the old 6-pin connector and inserting them into the new 8-pin connector as follows:
 
@@ -56,7 +54,7 @@ Here is the old cable, showing the 8-pin controller connector (only two pins are
 
 4) Once the new connector is wired in, verify the connections one more time for correctness. Plug in the Pi/Hat combo, ensuring it does not touch any metal, reconnect the battery + terminal, turn on the circuit breaker, and reinstall the panel fuse. The LED on the Pi should light up and the Pi should boot. Verify that the software is running with a browser. If you have connected the serial signals correctly, you should see data coming from the controller, such as battery voltage and utility voltage. After letting it run for a while, check the monitor tab in the web UI and verify that you are not seeing CRC errors in the Communication Stats section.
 
-## Finishing Up
+# Finishing Up
 
 1) If you are using a Pi Zero W, it is recommended that it is installed outside of the generator enclosure due to its limited antenna range. Here is an example of a watertight enclosure mounted on the outside using the same mounting hole as the old MobileLink. This uses the old conduit fitting supplied with the MobileLink, along with a 1" nut on the inside of the case, along with rubber washers between the enclosure and the generator. This example case was obtained here.
 
