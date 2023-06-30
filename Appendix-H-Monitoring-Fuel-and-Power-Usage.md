@@ -16,6 +16,9 @@ On the advanced settings page (click the icon in the upper left twice for advanc
 
 Also on the advanced settings page, the is a setting named "Estimated Load". This value is a decimal representation (e.g. 0.50 = 50%) of the generator load assumed when calculating the remaining run time until the tank is empty.
 
+If you do not have a supported controller or your custom controller does not support a power reading from the controller you could add an external current transformer (CT) to monitor the generator output lines. The add on [gencthat.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gencthatpy-optional) allows CT to be added to a raspberry pi with an external Hat board ([see link](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gencthatpy-optional)).
+
 In addition, Industrial, Nexus and Custom Controllers must have the three settings on the advanced page correctly set up for your specific controller: Fuel consumption rate at half the rated load, Fuel consumption at the full rated load, and the units of volume (gal, or cubic feet) the consumption parameters. These parameters are located on the advanced page.
+
 
 ***NOTE*** Evolution Liquid Cooled Diesel Units have a fuel sensor that can be used for the Fuel Gauge. To enable this see the settings page.
