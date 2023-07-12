@@ -1474,7 +1474,7 @@ This project has a registered SNMP enterprise ID of 58399. You have the ability 
 
      .1.3.6.1.4.1.58399.x.y.z.a  
 
-Parameter X is used to split the OID tree between Genmon itself (0), Evolution/Nexus (1), H100(2), and PowerZone (3).  Parameter Y and Z further split the OID tree into sections and subsections, ex. Status/Engine (0,0), Status/Controller(0/1) and generally sticks to the UI's representation.  For more information, consult the OID tables below.
+Parameter X is used to split the OID tree between Genmon itself (0), Evolution/Nexus (1), H100(2), and PowerZone (3). [Custom defined controllers using the JSON config file method](https://github.com/jgyates/genmon/wiki/Appendix-N-Genmon-Supporting-Other-Controller-Types) use the value of 4 for this value.  Parameter Y and Z further split the OID tree into sections and subsections, ex. Status/Engine (0,0), Status/Controller(0/1) and generally sticks to the UI's representation.  For more information, consult the OID tables below.
 
 ### GenMon MIB
 
