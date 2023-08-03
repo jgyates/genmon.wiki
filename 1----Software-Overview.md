@@ -594,7 +594,7 @@ The following are the default values for the GPIO pin assignment. These values c
 * Generator OFF GPIO 9 (pin 21)   (Off with Switch Off or Manual)
 * Genmon Health GPIO 2 (pin3) (Off when system OK)
 * Internet Connection GPIO 3 (pin 5) (Off when internet connection OK)
-* Raspberry PI CPU Temp (see conf file for details)
+* Raspberry PI CPU Temp (see gengpio.conf file for details)
 
 The following GPIO will be activated on Evolution Controllers:
 
