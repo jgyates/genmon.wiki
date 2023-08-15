@@ -128,7 +128,7 @@ Outbound Emails from Genmon
 
 Setting up Inbound Emails to Send Generator Commands
      1. In Genmon Settings, just turn it on and imap.gmail.com is fine, and the default folders are fine
-     .1 You must create those folders in the Gmail account yourself, and create a filter to move received emails to that folder. Be advised Gmail now calls folders "Labels" so your are actually working with Labels in Gmail
+     1. You must create those folders in the Gmail account yourself, and create a filter to move received emails to that folder. Be advised Gmail now calls folders "Labels" so your are actually working with Labels in Gmail
      1. Go to Gmail for that account, and on the left side click the + next to Labels
      1. Create a Label called Generator and do not nest it under any other labels. By default, IMAP access for this folder will be on
      1. Click the + again, and create another label, nest it under Generator, and call it Processed
