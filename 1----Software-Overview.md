@@ -563,7 +563,7 @@ For sending email, SMTP is used. The email recipient can be any valid email. Man
 
 ***Application Specific Passwords***. - This method is preferred and requires two factor auth (2FA) to be enabled on the email provider account settings. More info on application specific passwords for gmail is provided [here](https://support.google.com/accounts/answer/185833?hl=en).
 
-See the [Tips and Tricks wiki page]((https://github.com/jgyates/genmon/wiki/Appendix-M-Tips-and-Tricks-useful-for-Genmon#setup-gmail-for-use-with-genmon)) on how to setup genmon mail with a gmail account. 
+See the [Tips and Tricks wiki page](https://github.com/jgyates/genmon/wiki/Appendix-M-Tips-and-Tricks-useful-for-Genmon#setup-gmail-for-use-with-genmon) on how to setup genmon mail with a gmail account. 
 
 ## ClientInterface.py
 
