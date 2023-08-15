@@ -107,40 +107,40 @@ Depending on the modules that are upgraded, you may need to restart your pi. To 
 
 ## Setup Gmail for use with Genmon
 
-# Outbound Emails from Genmon
+### Outbound Emails from Genmon
 
-     1. Sign-in to the Google account you want to use on a PC browser
-     2. Select your account picture and click on Manage you Google Account
-     3. Click the Security tab, then scroll down and click on 2-Step Verification
-     4. Turn it on if it is not already on (no way around this, if you really can't use MFA then stop here)
-     5. Scroll down to the bottom and click on App passwords
-     6. Select an app (Other is good) and give it a name (Genmon is good, or gmail SMTP is good, you can use this password for all IoT devices that need to send emails, not just Genmon)
-     7. Click on Generate and copy the password to your clipboard, or write it down (even though it tells you not to write it down, do it anyway, you will need to put it in your Genmon Settings
-     8. Log into Genmon and click on the Settings link
-     9. Scroll down to Outbound Email Settings and turn it on
-     10. Enter the email account you are using, the one you generated the application password in
-     11. Enter the application password you generated in your Google account settings
-     12. Sender address can be no-reply@gmail.com or you can put in your email if you want, if you have trouble getting emails delivered to your inbox directly, try putting your email address as the sender
-     13. Sender name can be whatever you want, Genmon is fine
-     14. SMTP server is smpt.gmail.com
-     15. Leave port at 587
-     16. Click the Test Email Settings button, you should receive a test email
-     17. Click the Save link at the bottom of the page, Genmon will restart and you should get an email in a couple minutes saying that Genmon was started
+1. Sign-in to the Google account you want to use on a PC browser
+2. Select your account picture and click on Manage you Google Account
+3. Click the Security tab, then scroll down and click on 2-Step Verification
+4. Turn it on if it is not already on (no way around this, if you really can't use MFA then stop here)
+5. Scroll down to the bottom and click on App passwords
+6. Select an app (Other is good) and give it a name (Genmon is good, or gmail SMTP is good, you can use this password for all IoT devices that need to send emails, not just Genmon)
+7. Click on Generate and copy the password to your clipboard, or write it down (even though it tells you not to write it down, do it anyway, you will need to put it in your Genmon Settings
+8. Log into Genmon and click on the Settings link
+9. Scroll down to Outbound Email Settings and turn it on
+10. Enter the email account you are using, the one you generated the application password in
+11. Enter the application password you generated in your Google account settings
+12. Sender address can be no-reply@gmail.com or you can put in your email if you want, if you have trouble getting emails delivered to your inbox directly, try putting your email address as the sender
+13. Sender name can be whatever you want, Genmon is fine
+14. SMTP server is smpt.gmail.com
+15. Leave port at 587
+16. Click the Test Email Settings button, you should receive a test email
+17. Click the Save link at the bottom of the page, Genmon will restart and you should get an email in a couple minutes saying that Genmon was started
 
-# Setting up Inbound Emails to Send Generator Commands
+### Setting up Inbound Emails to Send Generator Commands
 
-     1. In Genmon Settings, just turn it on and imap.gmail.com is fine, and the default folders are fine
-     2. You must create those folders in the Gmail account yourself, and create a filter to move received emails to that folder. Be advised Gmail now calls folders "Labels" so your are actually working with Labels in Gmail
-     3. Go to Gmail for that account, and on the left side click the + next to Labels
-     4. Create a Label called Generator and do not nest it under any other labels. By default, IMAP access for this folder will be on
-     5. Click the + again, and create another label, nest it under Generator, and call it Processed
-     6. Now you need a filter to move any received emails to the Generator folder. Click the Settings wheel at the top right of your Gmail, and click on See all settings
-     7. Click the Filters and Blocked Addresses tab
-     8. Scroll down and click the Create a new filter link
-     9. In the Subject line, enter generator: and click Create filter
-     10. Under When a message is an exact match, check the Apply the label box and click the drop-down arrow and select Generator
-     11. Click the blue Create filter button
-     12. Send a test email from any email address to your Gmail email address you set this up on with generator: status in the subject line and you should get a response. The email does not need any text, just the subject line
-     13. You can now use the rest of the commands as shown in the wiki, or send generator: help for a list of commands
+1. In Genmon Settings, just turn it on and imap.gmail.com is fine, and the default folders are fine
+2. You must create those folders in the Gmail account yourself, and create a filter to move received emails to that folder. Be advised Gmail now calls folders "Labels" so your are actually working with Labels in Gmail
+3. Go to Gmail for that account, and on the left side click the + next to Labels
+4. Create a Label called Generator and do not nest it under any other labels. By default, IMAP access for this folder will be on
+5. Click the + again, and create another label, nest it under Generator, and call it Processed
+6. Now you need a filter to move any received emails to the Generator folder. Click the Settings wheel at the top right of your Gmail, and click on See all settings
+7. Click the Filters and Blocked Addresses tab
+8. Scroll down and click the Create a new filter link
+9. In the Subject line, enter generator: and click Create filter
+10. Under When a message is an exact match, check the Apply the label box and click the drop-down arrow and select Generator
+11. Click the blue Create filter button
+12. Send a test email from any email address to your Gmail email address you set this up on with generator: status in the subject line and you should get a response. The email does not need any text, just the subject line
+13. You can now use the rest of the commands as shown in the wiki, or send generator: help for a list of commands
 
  
