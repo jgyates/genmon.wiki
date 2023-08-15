@@ -107,7 +107,8 @@ Depending on the modules that are upgraded, you may need to restart your pi. To 
 
 ## Setup Gmail for use with Genmon
 
-Outbound Emails from Genmon
+# Outbound Emails from Genmon
+
      1. Sign-in to the Google account you want to use on a PC browser
      2. Select your account picture and click on Manage you Google Account
      3. Click the Security tab, then scroll down and click on 2-Step Verification
@@ -126,7 +127,8 @@ Outbound Emails from Genmon
      16. Click the Test Email Settings button, you should receive a test email
      17. Click the Save link at the bottom of the page, Genmon will restart and you should get an email in a couple minutes saying that Genmon was started
 
-Setting up Inbound Emails to Send Generator Commands
+# Setting up Inbound Emails to Send Generator Commands
+
      1. In Genmon Settings, just turn it on and imap.gmail.com is fine, and the default folders are fine
      2. You must create those folders in the Gmail account yourself, and create a filter to move received emails to that folder. Be advised Gmail now calls folders "Labels" so your are actually working with Labels in Gmail
      3. Go to Gmail for that account, and on the left side click the + next to Labels
@@ -141,7 +143,4 @@ Setting up Inbound Emails to Send Generator Commands
      12. Send a test email from any email address to your Gmail email address you set this up on with generator: status in the subject line and you should get a response. The email does not need any text, just the subject line
      13. You can now use the rest of the commands as shown in the wiki, or send generator: help for a list of commands
 
- Markup : 1. A numbered list
-              1. A nested numbered list
-              2. Which is numbered
-          2. Which is numbered
+ 
