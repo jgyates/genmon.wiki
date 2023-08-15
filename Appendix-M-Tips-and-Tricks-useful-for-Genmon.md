@@ -107,6 +107,8 @@ Depending on the modules that are upgraded, you may need to restart your pi. To 
 
 ## Setup Gmail for use with Genmon
 
+Thanks to @mac1-131 for the following info.
+
 ### Outbound Emails from Genmon
 
 1. Sign-in to the Google account you want to use on a PC browser
