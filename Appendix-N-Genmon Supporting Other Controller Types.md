@@ -54,7 +54,7 @@ The file contains a single JSON object. Within the objects are several other obj
 * "rated_nominal_freq" - Integer value. Typically 60 or 50
 * "nominal_battery_voltage" - Integer value. Typically 12 or 24
 * "generator_phase" - The phase of the generator (i.e. 1 or 3). This is an integer value
-* "base_registers"  - an object of registers (4 digit hex values) and the length of each register. Each register length must be multiples of 2. This must contain all the registers that are read by the software. If another object in the JSON file references a register to read it must be defined in this object. These registers are read using the modbus read multiple register command (0x03). The modbus command to read input registers (0x04) can be used if the Advanced setting "Use Modbus FC4 instead of FC3" is enabled.
+* "base_registers"  - an object of registers (4 digit hex values) and the second parameter describing the register. At a minimum the second parameter must be an integer specifying the length of each register. Each register length must be multiples of 2. For additional data in the user interface the second parameter can be a nested object that contains "length" and "text". The "base_registers" dict must contain all the registers that are read by the software. If another object in the JSON file references a register to read it must be defined in this object. These registers are read using the modbus read multiple register command (0x03). The modbus command to read input registers (0x04) can be used if the Advanced setting "Use Modbus FC4 instead of FC3" is enabled. 
 
 In addition to integer values the values of “rated_max_output_power_kw", “rated_nominal_voltage", "rated_nominal_rpm”, "rated_nominal_freq", "nominal_battery_voltage", and "generator_phase" can alternatively be a JSON object defining a register value (see examples in the repository). For example: 
 
@@ -86,6 +86,7 @@ The following JSON objects define logic conditions that can be performed on the 
      * "float" - Float value. The "multiplier" value is multiplied by the modbus value and a floating point value is returned. If you need to shift values that are formatted as hex you can use decimal multipliers, for example a multiplier of 0.00390625 is the same as 1/256 or dividing by 0x100 hex or shifting right by 8 bits)
      * "regex" - If the regex type is specified a "regex" field is used. The "regex" field contains a regular expression string (e.g. "^(1[0-9a-f]|[1-9a-f])$") to compare against the modbus results. The modbus results are stored in a hex string (e.g. "00a4"). If the regular expression evaluation is a match the "text" field is returned.
      * "list" - This denotes that a JSON list of other types listed is used. If type "list" is used then a "separator" value can be used to seperate the values in the list. See the evo_lc.json example for details.
+     * "object_int_index" - This denotes an integer that is a look up into a specified object. See the evo_lc.json example for details.
      * "default" - For single logic operations, if not condition is evaluated as true, this type of condition's "text" field will be used.
   * "mask" - This is a string representing a hex number. A logical AND operation is performed between the mask value value and the value read from the modbus register. The result of this is used to get the end value of the modbus register. This "mask" allows bits that are zero to be ignored in further calculations.
   * "value" - Used for type "bits", see above
@@ -117,6 +118,10 @@ Other types of objects:
 * "outputvoltage" - Optional. Generator output voltage. This value is used if using external Current Transformers (CTs) to provide power. The current reading from the CT along with the generator output voltage is used to convert to power (assuming power is not provided by the controller registers)
 * "thresholdvoltage" - Optional. Can be an integer value or a JSON object defining a modbus register. This defines the line voltage level that signals the beginning of an outage
 * "pickupvoltage" - Optional. Can be an integer value or a JSON object defining a modbus register. This defines the line voltage level that signals the end of and outage
+* "datetime" - Optional. This is an object that describes the generator date and time. This can be in any format, but typically this is in "DayOfWeek Month DayofMonth, Year Hour:Min 
+* "log_registers" - Optional. This object describes a range of registers that contain logs (e.g. alarm, run and service logs). This entry instructs genmon to read the described registers. The "logs" entry describes how the registers are displayed on the logs page in the user interface. See the file [./genmon/data/mib/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/mib/Evolution_Liquid_Cooled.json)
+* "logs" - Optional. This object describes how the log registers are displayed on the Logs page in the user interface. See the file [./genmon/data/mib/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/mib/Evolution_Liquid_Cooled.json) 
+* "identity" - Optional. This is a register used to help identify the controller with a unique signature in the modbus registers. See the file [./genmon/data/mib/Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/mib/Power_Zone_410.json) 
 
 ***Outage log***: The outage log is enable if linevoltage, thresholdvoltage and pickupvoltage are defined.
 
