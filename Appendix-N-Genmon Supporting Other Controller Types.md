@@ -87,6 +87,7 @@ The following JSON objects define logic conditions that can be performed on the 
      * "regex" - If the regex type is specified a "regex" field is used. The "regex" field contains a regular expression string (e.g. "^(1[0-9a-f]|[1-9a-f])$") to compare against the modbus results. The modbus results are stored in a hex string (e.g. "00a4"). If the regular expression evaluation is a match the "text" field is returned.
      * "list" - This denotes that a JSON list of other types listed is used. If type "list" is used then a "separator" value can be used to seperate the values in the list. See the evo_lc.json example for details.
      * "object_int_index" - This denotes an integer that is a look up into a specified object. See the evo_lc.json example for details.
+     * "ascii" - This denotes an ASCII string or a series of ASCII characters.
      * "default" - For single logic operations, if not condition is evaluated as true, this type of condition's "text" field will be used.
   * "mask" - This is a string representing a hex number. A logical AND operation is performed between the mask value value and the value read from the modbus register. The result of this is used to get the end value of the modbus register. This "mask" allows bits that are zero to be ignored in further calculations.
   * "value" - Used for type "bits", see above
