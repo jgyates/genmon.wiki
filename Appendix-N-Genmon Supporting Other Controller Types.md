@@ -83,17 +83,21 @@ The following JSON objects define logic conditions that can be performed on the 
   * "type" - The describes the type of interpretation on the modbus data. Valid entries for this field are:
      * "bits" - The modbus value is AND-ed with the mask. If the result is equal to the "value" field, the the "text" field is displayed.
      * "int" - Integer value. The modbus value is AND-ed with the mask and the resulting integer value is returned.
-     * "float" - Float value. The "multiplier" value is multiplied by the modbus value and a floating point value is returned. If you need to shift values that are formatted as hex you can use decimal multipliers, for example a multiplier of 0.00390625 is the same as 1/256 or dividing by 0x100 hex or shifting right by 8 bits)
-     * "regex" - If the regex type is specified a "regex" field is used. The "regex" field contains a regular expression string (e.g. "^(1[0-9a-f]|[1-9a-f])$") to compare against the modbus results. The modbus results are stored in a hex string (e.g. "00a4"). If the regular expression evaluation is a match the "text" field is returned.
-     * "list" - This denotes that a JSON list of other types listed is used. If type "list" is used then a "separator" value can be used to seperate the values in the list. See the evo_lc.json example for details.
+     * "float" - Float value. Both "float" and "int" types can use the following modifiers: "multiplier", "shiftleft" and "shiftright". 
+        * "multiplier" -  an integer or floating point value that multiplied by the modbus value and an int or floating point value is returned. If you need to shift values that are formatted as hex you can use decimal multipliers, for example a multiplier of 0.00390625 is the same as 1/256 or dividing by 0x100 hex or shifting right by 8 bits)
+        * "shiftright" - shifts the modbus register right by the specified number of bits
+        * "shiftleft" - shifts the modbus register left by the specified number of bits
+     * "regex" - If the regex type is specified a "regex" field is used. The "regex" field contains a regular expression string (e.g. "^(1[0-9a-f]|[1-9a-f])$") to compare against the modbus results. The modbus results are stored in a hex string (e.g. "00a4"). If the regular expression evaluation is a match the "text" field is returned. Nothing is returned if the regular expression is evaluated to False unless a "default" value is specified.
+     * "list" - This denotes that a JSON list of other types listed is used. 
+        * "separator" -If type "list" is used then a "separator" value can be used to seperate the values in the list. See the file [./genmon/data/mib/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/mib/Evolution_Liquid_Cooled.json) 
+        * "format" - For list values, elements in the list can contain a format string (e.g. "%02d") in order to format values like minutes or seconds in time formats See the file [./genmon/data/mib/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/mib/Evolution_Liquid_Cooled.json) 
      * "object_int_index" - This denotes an integer that is a look up into a specified object. See the evo_lc.json example for details.
      * "ascii" - This denotes an ASCII string or a series of ASCII characters.
      * "default" - For single logic operations, if not condition is evaluated as true, this type of condition's "text" field will be used.
   * "mask" - This is a string representing a hex number. A logical AND operation is performed between the mask value value and the value read from the modbus register. The result of this is used to get the end value of the modbus register. This "mask" allows bits that are zero to be ignored in further calculations.
   * "value" - Used for type "bits", see above
   * "temperature" - if the value is an "int" or "float" this optional value can be "celsius" or "fahrenheit". This value will be converted, if necessary based on the "Use Metric Units" global setting.
-  * "format" for list values, elements in the list can contain a format string (e.g. "%02d") in order to format minutes or seconds in time formats
-  * "text" - The text string returned if type "bits" or type "regex" result in a True state
+  * "text" - The text string returned if type "bits" or type "regex" result in a True state. "text is also used with the "default" modifier in "list" and "object_int_index" types.
   * "sensor" - Used for gauge and sensor objects. Defines the type of sensor. Valid sensor types are: batteryvolts,linevolts,current,power,frequency,rpm,fuel,level,position,temperature,pressure,powergraph. These values determine the type of gauge or graph displayed. Only one powergraph is supported.
   * "nominal" - Used for gauge and sensor objects. Defines the nominal value of a gauge.
 
