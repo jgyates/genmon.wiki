@@ -83,7 +83,8 @@ The following JSON objects define logic conditions that can be performed on the 
   * "type" - The describes the type of interpretation on the modbus data. Valid entries for this field are:
      * "bits" - The modbus value is AND-ed with the mask. If the result is equal to the "value" field, the the "text" field is displayed.
      * "int" - Integer value. The modbus value is AND-ed with the mask and the resulting integer value is returned.
-     * "float" - Float value. Both "float" and "int" types can use the following modifiers: "multiplier", "shiftleft" and "shiftright". 
+     * "float" - Float value. Both "float" and "int" types can use the following modifiers: "exec", "multiplier", "shiftleft" and "shiftright". 
+        * "exec" - This modifier will allow a string representing python code to be executed. The python code must store the results in a local variable named 'exec_out'. For an example, see the file [./genmon/data/mib/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/mib/Evolution_Liquid_Cooled.json) 
         * "multiplier" -  an integer or floating point value that multiplied by the modbus value and an int or floating point value is returned. If you need to shift values that are formatted as hex you can use decimal multipliers, for example a multiplier of 0.00390625 is the same as 1/256 or dividing by 0x100 hex or shifting right by 8 bits)
         * "shiftright" - shifts the modbus register right by the specified number of bits
         * "shiftleft" - shifts the modbus register left by the specified number of bits
