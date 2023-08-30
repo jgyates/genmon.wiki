@@ -129,6 +129,7 @@ Other types of objects:
 * "log_registers" - Optional. This object describes a range of registers that contain logs (e.g. alarm, run and service logs). This entry instructs genmon to read the described registers. The "logs" entry describes how the registers are displayed on the logs page in the user interface. See the file [./genmon/data/mib/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/mib/Evolution_Liquid_Cooled.json)
 * "logs" - Optional. This object describes how the log registers are displayed on the Logs page in the user interface. See the file [./genmon/data/mib/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/mib/Evolution_Liquid_Cooled.json) 
 * "identity" - Optional. This is a register used to help identify the controller with a unique signature in the modbus registers. See the file [./genmon/data/mib/Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/mib/Power_Zone_410.json) 
+* "maintenance_due" - Optional. This object will evaluate to a returned string if maintenance is due, otherwise it will return nothing. See the file [./genmon/data/mib/Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/mib/Power_Zone_410.json) 
 
 ***Outage log***: The outage log is enable if linevoltage, thresholdvoltage and pickupvoltage are defined.
 
