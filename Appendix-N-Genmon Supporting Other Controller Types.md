@@ -100,6 +100,7 @@ The following JSON objects define logic conditions that can be performed on the 
   * "format" - For list values, elements in the list can contain a format string (e.g. "%02d") in order to format values like minutes or seconds in time formats. The entire list can also be use the "format" modifier. See the file [./genmon/data/mib/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/mib/Evolution_Liquid_Cooled.json) 
   * "exec" - This modifier will allow a string representing python code to be executed. The python code must store the results in a local variable named 'exec_out'. This modifier can be used with "int", "float", "list". For an example, see the file [./genmon/data/mib/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/mib/Evolution_Liquid_Cooled.json) 
 * "object_int_index" - This denotes an integer that is a look up into a specified object. See the evo_lc.json example for details.
+* signed16 or signed32 - These operators can be applied to a type "int" and will convert the integer to a signed 16 or 32 bit integer if the value is true. See the file [./genmon/data/mib/Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/mib/Power_Zone_410.json) 
 * "ascii" - This denotes an ASCII string or a series of ASCII characters.
 * "default" - For single logic operations or lists. If a condition is evaluated as false, or a list has a length of zero then this value is returned.true, otherwise the objects "text" field will be used.
 
@@ -130,6 +131,7 @@ Other types of objects:
 * "logs" - Optional. This object describes how the log registers are displayed on the Logs page in the user interface. See the file [./genmon/data/mib/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/mib/Evolution_Liquid_Cooled.json) 
 * "identity" - Optional. This is a register used to help identify the controller with a unique signature in the modbus registers. See the file [./genmon/data/mib/Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/mib/Power_Zone_410.json) 
 * "maintenance_due" - Optional. This object will evaluate to a returned string if maintenance is due, otherwise it will return nothing. See the file [./genmon/data/mib/Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/mib/Power_Zone_410.json) 
+
 
 ***Outage log***: The outage log is enable if linevoltage, thresholdvoltage and pickupvoltage are defined.
 
