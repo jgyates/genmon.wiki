@@ -1527,7 +1527,7 @@ To monitor the health of your Raspberry Pi and the GenMon software, you can use 
 
 ### Controller specific monitoring.
 
-**Evolution 2.0/Nexus (X=1)**
+**Evolution 1.0 and 2.0/Nexus (X=1)**
 
 | Ending OID (y.z.a) | Evolution / Nexus Data |
 | ------------- | ------------- |
