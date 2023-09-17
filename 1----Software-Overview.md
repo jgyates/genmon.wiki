@@ -1722,6 +1722,10 @@ The above command uses Nagios' builtin plugin to query GenMon and get the switch
 
 While configuring Nagios is beyond the scope of this document, this is just a simple example of how you can use the SNMP functionality and the MIB to write checks for Nagios for implementation.
 
+### Userdefined Data
+You can display user defined data in genmon as described on [this page](https://github.com/jgyates/genmon/wiki/Appendix-C--Interfacing-Generator-Monitor-to-External-Applications#displaying-external-information-in-the-web-ui). If you want to assign SNMP identifiers to your user defined data you can add a second file named userdefined.json to the ./genmon/data/mib folder. This second file, while named the same as the page linked above, has a different format. This file defines how the data will be displayed in the SNMP schema. See the file [gensnmp.py](https://github.com/jgyates/genmon/blob/master/addon/gensnmp.py) for more details.
+
+
 ## gentemp.py (optional)
 
 gentemp.py is a python program that allow data from 1 wire temperature sensors to be imported into genmon. The program is configured by copying the file gentemp.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentemp.conf file has the following parameters.
@@ -1959,6 +1963,8 @@ gencustomgpio.py is a python program that allows GPIO state to be displayed on t
     inactivename = Off
 
 **This program, unlike other add on programs, is not configured via the web interfact. It must be manually configured by editing the /etc/genmon/gencustomgpio.conf file abd enabled via the /etc/genmon/genloader.conf file.**
+
+For more info in the userdefined.json file see [this page](https://github.com/jgyates/genmon/wiki/Appendix-C--Interfacing-Generator-Monitor-to-External-Applications#displaying-external-information-in-the-web-ui)
 
 ## /OtherApps/kwlog2csv.py (Optional)
 
