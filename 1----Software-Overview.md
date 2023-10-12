@@ -447,7 +447,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
     # if custom controller type is used then this entry tells the software
     # the JSON filename containing the custom configuration. This file must be in
     # the genmon/data/controller folder
-    import_config_file = evo_lc.json
+    import_config_file = Evolution_Liquid_Cooled.json
 
     # Voltage Configuration is only valid for Industrial Controllers. Valid
     # settings are :  120/208
