@@ -6,7 +6,7 @@ This is a collection of miscellaneous tips and tricks that may be useful when us
 
 Using a raspberry pi as an always connected monitoring device can be tough on your SD card as the linux kernel and installed apps are continuously updating the system logs. One way to prolong your SD card is to use the application log2ram. This program will create a RAM based disk for the /var/log/ directory. This RAM disk is periodically flushed to your SD card. This reduces the number of writes to the SD card which extends the life of the Flash memory on the card.
 
-[This page](https://ostechnix.com/how-to-write-log-files-in-ram-using-log2ram-in-linux/) describes how to install log2ram.
+[This page](https://github.com/azlux/log2ram) describes how to install log2ram.
 
 ## Setting up your Raspberry Pi without a monitor or keyboard (Headless)
 
