@@ -27,5 +27,3 @@ To deactivate the python virtual environment type this command:
 
 
 
-
-
