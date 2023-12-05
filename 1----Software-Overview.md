@@ -1863,21 +1863,12 @@ genmopeka.py is a python program that allow data from the [Mopeka Pro propane ta
     # with genmon for this feature to work
     send_notices = False
 
-The propane tank sensor used is the Pro model. The Standard model is not supported by the [Mopeka Pro python libarary](https://github.com/spbrogan/mopeka_pro_check).
 
-To use the mopeka pro sensor with genmon you must install the mopeka_pro_check python library. This is done by the setup script with the following command:
+To use the mopeka pro sensor with genmon the python bleson library (this is installed with the install script) must be installed and your system must have a compatible Bluetooth controller.
 
-      sudo ./genmonmaint.sh -i 
+***NOTE***: The install script will install both the bleson library and the fluids python library. Both are requried and this plug in will not work unless you have them installed. 
 
-***NOTE***: The above command will install both the mopeka_pro_check library and the fluids python library. Both are requried and this plug in will not work unless you have them installed. 
-
-If you have already ran the installation script you before the mopeka pro sensor add was created (prior to V1.18.13), then you can just run this command to install the libarary:
-
-     sudo pip3 install mopeka_pro_check
-    
 There are two additional programs that are need to be used before you can successfully use the sensor, /genmon/OtherApps/mopeka_utility.py and [/genmon/OtherApps/serialconfig.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsserialconfigpy-optional).
-
-**NOTE:** the mopeka_pro_check python library requires python 3.7 at a minimum. If you are running a version of python below 3.7 the library will not install.
 
 **NOTE:** To use the mopeka sensor the Bluetooth interface must be enabled on the raspberry pi. Normally, the Bluetooth device on the pi would default to using the onboard serial port, however genmon typically uses the onboard serial port so the serial setup program serialconfig.py disables the Bluetooth device. Since Bluetooth is required to communicate with the mopeka sensor the Bluetooth device needs to be enabled, but mapped to the secondary serial port. To do this run the following command in the /genmon/OtherApps folder from the console on your pi:
 
