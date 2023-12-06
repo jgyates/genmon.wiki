@@ -1566,6 +1566,9 @@ To monitor the health of your Raspberry Pi and the GenMon software, you can use 
 | 1.0.6 | Nominal Frequency |
 | 1.0.7 | Fuel Type |
 | 1.0.8 | Fuel Level Sensor |
+| 1.0.8.1 | Fuel Level Sensor Tank 2 |
+| 1.0.8.2 | Fuel Level Sensor Tank 3 |
+| 1.0.8.3 | Fuel Level Sensor Tank 4 |
 | 1.0.9 | Estimated Fuel In Tank |
 | 1.0.10 | Engine Displacement |
 | 1.0.11 | Ambient Temperature Sensor |
