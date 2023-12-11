@@ -2006,3 +2006,36 @@ Example:
 
 
 This program is intended to supplement the install process. Full details on the serial port setup process can be found in the project wiki. This program must be run with "root" privileges (e.g. sudo).
+
+
+## /OtherApps/modbusdump.py
+
+The program modbusdump.py is a program used to direcetly read the modbus registers of a modbus device. To use this program genmon.py and any add on programs must not be running.  The modbusdump.py program requires the genmon project to be installed via the [genmonmaint.sh script](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonmaintsh) as it uses the same libaries that genmon does. The modbusdump.py program can read modbus registes using either serial or serial over TCP. 
+
+Serial Example using 9600 baud, no parity, 8 data bits, one stop bit, serial device /dev/serial0, modbus address 9d hex (157 decimal), starting register 5 (decimal), ending register 100 (decimal):
+
+     python3 modbusdump.py -r 9600 -p /dev/serial0 -a 9d -s 5 -e 100 
+
+
+Serial over TCP Example using IP address 192.168.1.10, port 9988, modbus address 64 hex (100 decimal), starting register 5 (decimal), ending register 100 (decimal): 
+
+     python3 modbusdump.py -i 192.168.1.10 -t 9988 -a 64 -s 5 -e 100 
+
+
+Command Line Options:
+
+      -r  Baud rate of serial port (9600, 115300, etc)
+      -p  Operating System device name of the serail port (/dev/serial0)
+      -a  Modbus address to query in hexidecimal, 0 - ff (e.g. 9d, 10, ff) or 'all' to probe all addresses
+      -s  Starting modbus register to read (decimal number)
+      -e  Ending modbus register to read (decimal number, must be greater than start register)
+      -b  Stop bits. If omitted 1 stop bit, if present use 1.5 stop bits
+      -x  Omit for no parity. -x 1 for odd parity, -x 2 for even parity
+      -w  write this value to register instead of read. Start register is used as register
+      -c  read coils (bits) instead of holding register
+      -i  IP address if modbus over TCP is used
+      -t  TCP port if modbus over TCP is used
+      -m  Use Modbus TCP, if omitted and IP and port provided then use Modbus RTU over TCP
+      -f  use modbus function 4 instead of function 3 to read input registers insteae of holding registers
+
+This program is primarly used to read the modbus registers when trying to add a custom controller support for an unsupported generator controller.
