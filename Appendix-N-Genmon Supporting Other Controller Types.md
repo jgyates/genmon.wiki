@@ -14,7 +14,7 @@ Beginning with genmon V1.17.0, to support other types of generator controllers t
 ## How to Create Support for Additional Controllers
 
 ### Know the modbus addresses
-Use the [modbusdump.py](https://github.com/jgyates/genmon/blob/master/OtherApps/modbusdump.py) program in the OtherApps folder to validate either serial or serial over TCP communications with the controller. If you do not know the modbus address the controller uses you can potentially use this program to help determine the modbus address used. The genmon software will need to know the modbus address.
+Use the [modbusdump.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsmodbusdumppy) program in the OtherApps folder to validate either serial or serial over TCP communications with the controller. If you do not know the modbus address the controller uses you can potentially use this program to help determine the modbus address used. The genmon software will need to know the modbus address.
 
 ### Obtain the modbus register definitions for your controller.
 Using this information you can create a JSON format file that can be added to the project that will allow the generator to be supported with genmon. Note that complex manipulation of modbus register data is not supported wit this method so displaying log files or operations that deal with time and date are not supported using the JSON method at this time. The JSON file format syntax is listed below.
