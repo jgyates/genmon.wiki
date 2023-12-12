@@ -23,6 +23,7 @@ Once this command is executed your prompt on the command line will show **genenv
       sudo ./genenv/bin/python3 ./OtherApps/serialtest.py 
       deactivate
 or
+
       cd genmon
       source ./genenv/bin/activate
       sudo ./genenv/bin/python3 ./OtherApps/mopeka_utility.py 
