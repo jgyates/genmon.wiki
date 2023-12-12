@@ -16,10 +16,18 @@ Once the virtual environment is installed and initialized by the setup script [g
 
      source ./genenv/bin/activate
 
-Once this command is executed your prompt on the command line will show **genenv**. Now you can execute python commands in the virtual environment, including in other directories like OtherApps. For example: 
+Once this command is executed your prompt on the command line will show **genenv**. Now you can execute python commands in the virtual environment, however you must use the python3 or pip3 binary in ./genmon/genenv/bin. For example: 
 
-      cd OtherApps
-      python3 serialtest.py
+      cd genmon
+      source ./genenv/bin/activate
+      sudo ./genenv/bin/python3 ./OtherApps/serialtest.py 
+      deactivate
+or
+      cd genmon
+      source ./genenv/bin/activate
+      sudo ./genenv/bin/python3 ./OtherApps/mopeka_utility.py 
+      deactivate
+
 
 To deactivate the python virtual environment type this command:
 
