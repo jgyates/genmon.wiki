@@ -65,7 +65,9 @@ You can get all the info that is displayed in the web app with these commands:
 
          status_json, maint_json, outage_json, logs_json, monitor_json
 
-If you enter the url with your ip address in your browser you will see the output in JSON format. This can easily be used in most programming languages hat support sockets and JSON.
+If you enter the url with your ip address in your browser you will see the output in JSON format. This can easily be used in most programming languages hat support sockets and JSON. From the Linux command line you can use the curl utility like this:
+
+         curl http://192.168.1.10:8000/cmd/status_json
 
 ## Extend genserv.py
 
