@@ -760,11 +760,11 @@ In normal instances, the genloader program is responsible for loading and unload
 
 ## /OtherApps/serialtest.py (optional)
 
-The program serialtest.py is a simple application that transmits test data out the serial port and attempts to read the same data back (loopback test). This test can be used to test the serial port and cable. The application takes one optional command line argument of the serial port you are testing with. The default is /dev/serial0. To test port /dev/serial0 type:
+The program serialtest.py is a simple application that transmits test data out the serial port and attempts to read the same data back (loopback test). This test can be used to test the serial port and cable. The application takes one optional command line argument of the serial port you are testing with. The default device name is /dev/serial0, unless on a Raspberry Pi5 or higher, then the default is /dev/ttyAMA0. To test with the default port name type:
 
      python3 serialtest.py
 
-To test a USB based serial port type:
+You can specifiy the serial device name on the command line, for example, to test a USB based serial port type:
 
      python3 serialtest.py /dev/ttyUSB0
 
