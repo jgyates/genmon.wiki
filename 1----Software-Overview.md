@@ -1063,7 +1063,7 @@ This program sends short notices using the same topics described in the [gensms]
 
 The gencallmebot.py module, provided by @buschauer, will send push notifications via the [CallMeBot](https://www.callmebot.com/) Application Framework to a the messaging service from either WhatsApp, Facebook, Telegram or Signal. To use this module:
 
-Follow the instructions at Create an account at [callmebot.net](https://www.callmebot.com).
+Follow the instructions at [callmebot.com](https://www.callmebot.com). Each service (Telegram, Signal, etc) must be enabled via the method descried at callmebot.com.
 
 This add, like the other add on programs, requires modules in the genmonlib directory.
 
@@ -1081,6 +1081,9 @@ When used with the genmon project, the configuration file, gencallmebot.conf wil
 
     # Receipient Phone Number, Must start with a "+" and inclide the country
     # code, but not inclduign any spaces, so eg +12121211234
+    # For signal, this must be the key sent from callmebot when enabling the 
+    # signal service with callmebot (numeric in the form 
+    # xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)
     recipient_number =
 
     # number of seconds to retry sending a failed message
