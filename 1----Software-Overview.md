@@ -1198,6 +1198,12 @@ genmqtt.py is a python program that allow genmon data to be imported into a MQTT
     # use SSL/TLS. If used port will be forced to 8883.
     cert_authority_path =
 
+    # Optional. Full path the client certificate file. Leave empty to not use MTLS
+    client_cert_path = 
+
+    # Optional. Full path the client key file. Leave empty to not use MTLS
+    client_key_path =
+
     # Optional. TLS version. Specify the TLS version used. Default is 1.
     # Must be 1.0, 1.1, or 1.2. This is ignored a CA cert file is not used.
     tls_version = 1.0
