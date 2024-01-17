@@ -2,9 +2,9 @@
 
 Beginning with genmon V1.17.0, to support other types of generator controllers the software supports an extensible architecture that will allow for additional controllers to be defined in a JSON format file based on modbus registers and numeric and bit definitions within the modbus registers. If new controllers are defined, please submit them to the project. New JSON files can be added to genmon/data/controllers and the advanced settings page will display them as a configuration option. Double click the gear icon in the upper right of the web interface to access the Advanced Settings page. To use an existing custom controller:
 
-    1) Set "Controller Type" to "custom" on the Advanced Settings page
-    2) Select the custom controller type from the "Custom Controller Config File" setting on the Advanced Settings page
-    3) Set the "Modbus slave address" to the modbus address used by the controller to communicate with genmon.
+1) Set "Controller Type" to "custom" on the Advanced Settings page
+2) Select the custom controller type from the "Custom Controller Config File" setting on the Advanced Settings page
+3) Set the "Modbus slave address" to the modbus address used by the controller to communicate with genmon.
 
 Some controllers, like the Briggs and Stratton GC-1032 may required additional settings to change on the controller. See [this page for more details](https://github.com/jgyates/genmon/wiki/Appendix-P-Briggs-and-Stratton-Controller-Information).
 
