@@ -1,6 +1,12 @@
 # Genmon Supporting Other Controller Types
 
-Beginning with genmon V1.17.0, to support other types of generator controllers the software supports an extensible architecture that will allow for additional controllers to be defined in a JSON format file based on modbus registers and numeric and bit definitions within the modbus registers. If new controllers are defined feel free to submit them to the project. New JSON files can be added to genmon/data/controllers and the advanced settings page will display them as a configuration option. Double click the gear icon in the upper right of the web interface to access the advanced settings page.
+Beginning with genmon V1.17.0, to support other types of generator controllers the software supports an extensible architecture that will allow for additional controllers to be defined in a JSON format file based on modbus registers and numeric and bit definitions within the modbus registers. If new controllers are defined, please submit them to the project. New JSON files can be added to genmon/data/controllers and the advanced settings page will display them as a configuration option. Double click the gear icon in the upper right of the web interface to access the Advanced Settings page. To use an existing custom controller:
+
+    1) Set "Controller Type" to "custom" on the Advanced Settings page
+    2) Select the custom controller type from the "Custom Controller Config File" setting on the Advanced Settings page
+    3) Set the "Modbus slave address" to the modbus address used by the controller to communicate with genmon.
+
+Some controllers, like the Briggs and Stratton GC-1032 may required additional settings to change on the controller. See [this page for more details](https://github.com/jgyates/genmon/wiki/Appendix-P-Briggs-and-Stratton-Controller-Information).
 
 ## Currently Supported via the Custom Controller Interface:
 
@@ -10,11 +16,12 @@ Beginning with genmon V1.17.0, to support other types of generator controllers t
 | Deep See Electronics Genset Controller | Deepsea_controller.json | https://www.deepseaelectronics.com/genset |
 | Briggs & Stratton GC-1032 Controller | Briggs_Stratton_GC-1032.json | https://www.briggsandstratton.com/na/en_us/products/home-generators.html |
 | Generac PowerZone 410 Controller | Power_Zone_410.json | https://www.generac.com/Industrial/GeneracIndustrialPower/media/library/A0001371117.pdf |
+| ComAP Controller | ComAp.json | https://www.comap-control.com/products/controllers/ . Tested with [ComAP IG-NT](https://www.comap-control.com/products/controllers/paralleling-gen-set-controllers/inteligen/inteligen-nt/) |
 
 ## How to Create Support for Additional Controllers
 
 ### Know the modbus addresses
-Use the [modbusdump.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsmodbusdumppy) program in the OtherApps folder to validate either serial or serial over TCP communications with the controller. If you do not know the modbus address the controller uses you can potentially use this program to help determine the modbus address used. The genmon software will need to know the modbus address.
+Use the [modbusdump.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsmodbusdumppy) program in the OtherApps folder to validate either serial or serial over TCP communications with the controller. If you do not know the modbus address the controller uses you can potentially use this program to help determine the modbus address used. The genmon software will need to know the modbus address. Once you have added support via a JSON file or if you are using an exiting JSON file, set the controller modbus address on the Advanced Settings page.
 
 ### Obtain the modbus register definitions for your controller.
 Using this information you can create a JSON format file that can be added to the project that will allow the generator to be supported with genmon. Note that complex manipulation of modbus register data is not supported wit this method so displaying log files or operations that deal with time and date are not supported using the JSON method at this time. The JSON file format syntax is listed below.
@@ -102,7 +109,10 @@ The following JSON objects define logic conditions that can be performed on the 
   * "separator" - If type "list" is used then a "separator" value can be used to join the items in the list into a string, separated by the characters specified in this entry. See the file [./genmon/data/controller/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/controller/Evolution_Liquid_Cooled.json) 
   * "format" - For list values, elements in the list can contain a format string (e.g. "%02d") in order to format values like minutes or seconds in time formats. The entire list can also be use the "format" modifier. See the file [./genmon/data/controller/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/controller/Evolution_Liquid_Cooled.json) 
   * "exec" - This modifier will allow a string representing python code to be executed. The python code must store the results in a local variable named 'exec_out'. This modifier can be used with "int", "float", "list". For an example, see the file [./genmon/data/controller/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/controller/Evolution_Liquid_Cooled.json) 
+  * "include" - This modifier will include entries from the a base object named "include". See the [./genmon/data/controller/ComAp.json](https://github.com/jgyates/genmon/blob/master/data/controller/ComAp.json) example for details.
+  * "prepend_text" - If the value output is a string for a given object, the text sepcified by this entry will be prepended to the output.
 * "object_int_index" - This denotes an integer that is a look up into a specified object. See the [./genmon/data/controller/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/controller/Evolution_Liquid_Cooled.json) example for details.
+* "object_bit_index" - This allows a bit position of an integer to define a state. For a given object multiple states can be active. See the [./genmon/data/controller/ComAp.json](https://github.com/jgyates/genmon/blob/master/data/controller/ComAp.json) example for details.
 * signed16 or signed32 - These operators can be applied to a type "int" and will convert the integer to a signed 16 or 32 bit integer if the value is true. See the file [./genmon/data/controller/Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/controller/Power_Zone_410.json) 
 * "ascii" - This denotes an ASCII string or a series of ASCII characters.
 * "default" - For single logic operations or lists. If a condition is evaluated as false, or a list has a length of zero then this value is returned.true, otherwise the objects "text" field will be used.
