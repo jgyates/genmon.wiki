@@ -18,6 +18,9 @@ Some controllers, like the Briggs and Stratton GC-1032 may required additional s
 | Generac PowerZone 410 Controller | Power_Zone_410.json | https://www.generac.com/Industrial/GeneracIndustrialPower/media/library/A0001371117.pdf |
 | ComAP Controller | ComAp.json | https://www.comap-control.com/products/controllers/ . Tested with [ComAP IG-NT](https://www.comap-control.com/products/controllers/paralleling-gen-set-controllers/inteligen/inteligen-nt/) |
 
+## Remote Commands
+Some controllers have remote commands for things like resetting alarms and remotely starting and stopping the generator. In some cases this functionality has been added to the custom controller configuration. Some controllers, for example the ComAp controller, require these commands to be enabled by the user via the controller interface before they can be used. If remote commands do not work on your controller, the consult your controller documentation.
+
 ## How to Create Support for Additional Controllers
 
 ### Know the modbus addresses
@@ -236,3 +239,4 @@ The members of each gauge object provide information that helps the software dis
 
 ## SNMP addon program
 SNMP is supported with custom controllers. To allow the custom controller to work with the [SNMP genmon add on program](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensnmppy-optional), another JSON file must be created in the ~./genmon/data/mib folder. This file must be named the same as the controller file, but the contents is formatted differently. See the file [./genmon/data/mib/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/mib/Evolution_Liquid_Cooled.json) for details on the format and the [wiki entry on the SNMP addon](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensnmppy-optional) for details on SNMP OID numbering. 
+
