@@ -100,6 +100,7 @@ The following JSON objects define logic conditions that can be performed on the 
      * "float" - Float value. Both "float" and "int" types can use the following modifiers: "exec", "multiplier", "shiftleft" and "shiftright". 
      * "regex" - If the regex type is specified a "regex" field is used. The "regex" field contains a regular expression string (e.g. "^(1[0-9a-f]|[1-9a-f])$") to compare against the modbus results. The modbus results are stored in a hex string (e.g. "00a4"). If the regular expression evaluation is a match the "text" field is returned. Nothing is returned if the regular expression is evaluated to False unless a "default" value is specified.
      * "list" - This denotes that a JSON list of other types listed is used. 
+     * "ascii" - This denotes an ASCII string or a series of ASCII characters.
   * "mask" - This is a string representing a hex number. A logical AND operation is performed between the mask value value and the value read from the modbus register. The result of this is used to get the end value of the modbus register. This "mask" allows bits that are zero to be ignored in further calculations.
   * "value" - Used for type "bits", see above
   * "temperature" - if the value is an "int" or "float" this optional value can be "celsius" or "fahrenheit". This value will be converted, if necessary based on the "Use Metric Units" global setting.
@@ -117,7 +118,6 @@ The following JSON objects define logic conditions that can be performed on the 
 * "object_int_index" - This denotes an integer that is a look up into a specified object. See the [./genmon/data/controller/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/controller/Evolution_Liquid_Cooled.json) example for details.
 * "object_bit_index" - This allows a bit position of an integer to define a state. For a given object multiple states can be active. See the [./genmon/data/controller/ComAp.json](https://github.com/jgyates/genmon/blob/master/data/controller/ComAp.json) example for details.
 * signed16 or signed32 - These operators can be applied to a type "int" and will convert the integer to a signed 16 or 32 bit integer if the value is true. See the file [./genmon/data/controller/Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/controller/Power_Zone_410.json) 
-* "ascii" - This denotes an ASCII string or a series of ASCII characters.
 * "default" - For single logic operations or lists. If a condition is evaluated as false, or a list has a length of zero then this value is returned.true, otherwise the objects "text" field will be used.
 
 The following are the types of single condition lists (i.e. only one item in each list of objects is evaluated as true):
