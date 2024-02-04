@@ -12,11 +12,12 @@ Some controllers, like the Briggs and Stratton GC-1032 may required additional s
 
 | Controller | JSON File | Description |
 |---|---|---|
-| Evolution Liquid Cooled  | Evolution_Liquid_Cooled.json | Generac Evolution Liquid Cooled (Diesel)|
-| Deep See Electronics Genset Controller | Deepsea_controller.json | https://www.deepseaelectronics.com/genset |
-| Briggs & Stratton GC-1032 Controller | Briggs_Stratton_GC-1032.json | https://www.briggsandstratton.com/na/en_us/products/home-generators.html |
-| Generac PowerZone 410 Controller | Power_Zone_410.json | https://www.generac.com/Industrial/GeneracIndustrialPower/media/library/A0001371117.pdf |
+| Evolution Liquid Cooled  | [Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/controller/Evolution_Liquid_Cooled.json) | Generac Evolution Liquid Cooled (Diesel)|
+| Deep See Electronics Genset Controller | [Deepsea_controller.json](https://github.com/jgyates/genmon/blob/master/data/controller/Deepsea_controller.json) | https://www.deepseaelectronics.com/genset |
+| Briggs & Stratton GC-1032 Controller | [Briggs_Stratton_GC-1032.json](https://github.com/jgyates/genmon/blob/master/data/controller/Briggs_Stratton_GC-1032.json) | https://www.briggsandstratton.com/na/en_us/products/home-generators.html |
+| Generac PowerZone 410 Controller | [Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/controller/Power_Zone_410.json) | https://www.generac.com/Industrial/GeneracIndustrialPower/media/library/A0001371117.pdf |
 | ComAP Controller | ComAp.json | https://www.comap-control.com/products/controllers/ . Tested with [ComAP IG-NT](https://www.comap-control.com/products/controllers/paralleling-gen-set-controllers/inteligen/inteligen-nt/) |
+| Kohler APM603  | Kohler_APM604.json | https://powersystems.kohlerenergy.com/en/product/apm603|
 
 ## Remote Commands
 Some controllers have remote commands for things like resetting alarms and remotely starting and stopping the generator. In some cases this functionality has been added to the custom controller configuration. Some controllers, for example the ComAp controller, require these commands to be enabled by the user via the controller interface before they can be used. If remote commands do not work on your controller, the consult your controller documentation.
