@@ -1,4 +1,4 @@
-Installing your own signed certificate on GENMON.
+## Installing your own signed certificate to use with Genmon
 
 Even though most GENMON users don’t make their sites available outside their local area network, having an actual (non-self) signed certificate makes Chrome and other browsers happy. The first step is to make sure that your generator has a resolvable domain name (even if it is on your 192.168.xx.xx network). For example, mine is genmon.mydomain.com with an A record of 192.168.2.209.
 

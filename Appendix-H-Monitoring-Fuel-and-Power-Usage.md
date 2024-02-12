@@ -1,3 +1,4 @@
+## Monitoring Fuel and Power Usage
 
 The Generator Monitor software has the ability to monitor the power of Evolution and Industrial Controllers as described on [this](https://github.com/jgyates/genmon/wiki/Appendix-D-Known-Issues) page. In addition, the software has the ability to estimate fuel usage for some models. Fuel usage is only supported on Evolution controllers  and only with generator models that have the fuel usage stats added to the software. For these models, a fuel gauge will show up on the main web page. ***To get an estimated reading of the fuel in the tank, the power log must be reset once the tank is filled (see the Maintenance page) and the tank size must be set by the user on the Settings page.***
 
