@@ -6,11 +6,11 @@
 ## DIY Tank Method 1
 Thanks to @zekyl314 for the following:
 
-While there are other propane tank monitors you can purchase, you can also create one of your own. The first step is to get a gauge that is compatible with your tank. For this project the tank already had the gauge at [this link](https://rochestergauges.com/product/r3d-lp/). If you are interested in changing your tank gauge see [this guide](http://gens.generac.com/GeneracCorporate/media/Library/content/all-products/parts-and-accessories/Tank%20Utility/Generac-Dial-Replacement-Guide.pdf).
+While there are other propane tank monitors you can purchase, you can also create one of your own. The first step is to get a gauge that is compatible with your tank. For this project the tank already had the gauge at [this link](https://rochestersensors.com/product/r3d-lp/). If you are interested in changing your tank gauge see [this guide](http://gens.generac.com/GeneracCorporate/media/Library/content/all-products/parts-and-accessories/Tank%20Utility/Generac-Dial-Replacement-Guide.pdf).
 
-The tank reference above has the ability read the gauge via a sensor like [this one](https://rochestergauges.com/product/ds-1828/).
+The tank reference above has the ability read the gauge via a sensor like [this one](https://rochestersensors.com/product/ds-1828/).
 
-Since the output of the sensor is analog, and analog to digial converter is needed to interface to the pi. [This Analog to Digital Converter (ADC)](https://smile.amazon.com/gp/product/B01DLHKMO2/ref=ppx_yo_dt_b_asin_title_o01_s00?ie=UTF8&psc=1) was used as it converts the analog signal to a digital format than can be read via I2C. Since the raspberry pi supports I2C this was a natural fit.
+Since the output of the sensor is analog, and analog to digital converter is needed to interface to the pi. [This Analog to Digital Converter (ADC)](https://smile.amazon.com/gp/product/B01DLHKMO2/ref=ppx_yo_dt_b_asin_title_o01_s00?ie=UTF8&psc=1) was used as it converts the analog signal to a digital format than can be read via I2C. Since the raspberry pi supports I2C this was a natural fit.
 
 The following diagram shows how the gauge, sensor, ADC and pi are connected:
 
@@ -44,7 +44,7 @@ For this gauge, 5 volts output is 100% full tank and zero volts is 0% (empty). T
 Thanks to @curtis1757 for the following:
 
 # Making an R3D Propane Gauge Module
-Note: This sensor module is NOT compatible with the existing ones you can [buy](https://rochestergauges.com/product/9701-right-angle-modules/) (but hard to find a supplier and ones I have seen cost $100+).  If you have that type of RD3 Module already, then see [here](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gentankdiypy-optional) and the DIY sensor listed above, the sensor has one direct voltage output for the reading, the one made below has two, being the sine and cosine of the angle of the gauge dial.  Using the sin and cos values it is then easy to calculate the angle to then get a percent value. The advantage to the sensor described below is mainly cost (less than $20) and ease of getting parts and the fun of building it!
+Note: This sensor module is NOT compatible with the existing ones you can [buy](https://rochestersensors.com/product/9701-right-angle-modules/) (but hard to find a supplier and ones I have seen cost $100+).  If you have that type of RD3 Module already, then see [here](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gentankdiypy-optional) and the DIY sensor listed above, the sensor has one direct voltage output for the reading, the one made below has two, being the sine and cosine of the angle of the gauge dial.  Using the sin and cos values it is then easy to calculate the angle to then get a percent value. The advantage to the sensor described below is mainly cost (less than $20) and ease of getting parts and the fun of building it!
 
 If your propane tank does not already have a [R3D Ready dial](https://estore.feiinc.com/shop/itemDetail.do?item-id=29543&order-quantity=1&customer-item=LP-130023&order-uom=&warehouse-id=2&item-number=LP-130023) you will need to purchase one. There are [several styles](https://estore.feiinc.com/shop/search.do?keyword=r3d&emailAddress=&searchType=keyword), make sure to get the right one for your propane tank, even [Amazon](https://www.amazon.com/5909S02772-Screw-remote-ready-propane/dp/B00GZE6DN8) has some. Make sure you get one with the standard Remote Ready removable cover that will be used to put the TLE5501 into.  
 
