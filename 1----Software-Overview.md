@@ -92,402 +92,7 @@ The configuration file genmon.conf is used to set options for the genmon.py prog
 
 These options are used for configuration and enabling debugging. genmon.conf has the following options:
 
-    [GenMon]
-
-    # name of the site, used in the web interface and email output (required)
-    sitename = SiteName
-
-    # the serial device name of your serial port. Normally  /dev/serial0 or
-    # /dev/ttyAMA0 for onboard Raspberry Pi Serial ports (required)
-    port = /dev/serial0
-
-    # Set to true to enable Serial over TCP. A hardware serial to TCP converter is
-    # required and must be setup for 9600,N,8,1 for most controllers. The software 
-    # will only make a TCP socket connection, it will not setup the port. The 
-    # software expects the TCP connection to be a passthrough (i.e. not process 
-    # modbus protocol). The project software will process the modbus protocol.
-    # If modbus_tcp is enabled the instead of serial passthrough over TCP, the
-    # modbus TCP protocol will be used.
-    use_serial_tcp = False
-
-    # if use_serial_tcp is enabled, this parameter sets the IP address used.
-    serial_tcp_address =
-
-    # if use_serial_tcp is enabled, this parameter sets the IP port used.
-    serial_tcp_port = 8899
-
-    # enable to use Modbus TCP protocol over TCP/IP. Note serial_tcp_address and
-    # serial_tcp_port must be set. Typically serial_tcp_port is set to 502 to be
-    # compliant with modbus tcp standards
-    modbus_tcp = False
-
-    # If this option is set to true, weekly exercise time and remote start / stop
-    # commands will be handled by the transfer switch and not the generator
-    # controller. As a result these options will not be supported by the software.
-    smart_transfer_switch = False
-
-    # the name of the folder in the mailbox for searching for incoming email
-    # commands (required)
-    incoming_mail_folder = Generator
-
-    # once an email command has been processed by genmon.py the email is moved to
-    # this mailbox folder (required)
-    processed_mail_folder = Generator/Processed
-
-    # The TCP port used for communicating with the other apps like
-    # ClientInterface.py and the web interface (required)
-    server_port = 9082
-
-    # the Modbus slave address. This *should* not need to be changed from 9d
-    # (required)
-    address = 9d
-
-    # Optional. This floating point value represents the additional seconds to add
-    # to the modbus timeout value
-    additional_modbus_timeout = 0.0
-
-    # location of log files (required)
-    loglocation = /var/log/
-
-    # This option will display the contents of additional registers that appear to
-    # be associated with sensors of some type, for example one register outputs
-    # almost half of the frequency. I assume this is used internally by the
-    # controller. (optional, default False)
-    displayunknown = False
-
-    # (optional) This option enables (when True) using and alternate method for
-    # writing the exercise time. Some version of the Evolution firmware only
-    # support the legacy method of writing the exercise time. The legacy method
-    # is a bit more convoluted and the current implementation may result in the
-    # exercise time being off by one or two minutes from the request set value.
-    # (optional, default False).  Note this option is forced True if a Nexus
-    # controller is detected or selected. (e.g. use legacy exercise write if
-    # using a Nexus controller). When using this method the exercise time must
-    # be at least three minutes or more from the current generator time.
-    uselegacysetexercise = False
-
-    # (optional) Disable the monitoring of the utility line voltage for detecting
-    # power outages. This will disable the sending of emails and logging to the
-    # outage log when a power outage is detected by the software. For Evolution
-    # and Nexus Controllers this option is typically false, unless you have
-    # a "smart" transfer switch. With "smart" transfer switches, the transfer
-    # switch (not the generator controller) will monitor the utility voltage
-    # and signal the generator to start (by 2-wire control). Non-smart transfer
-    # switches relay on the generator controller to monitor the utility line.
-    # With non-smart transfer  switches the generator controller will monitor
-    # the utility line and if an outage is detected the generator controller
-    # will signal the transfer switch to disconnect the utility line. Once the
-    # switch is activated the generator controller will start the generator.
-    # With smart transfer switches it is common for the utility line to not be
-    # to the generator controller. In this case the software would not be able to
-    # detect and outage (our detect it incorrectly) since there was no utility
-    # line connected.
-    disableoutagecheck = False
-
-    # (optional) The software will auto-detect the cooling type. This option
-    # is not needed unless you want to override to auto-detect feature. The
-    # auto-detect can be overridden with this setting. True if monitoring a
-    # liquid cooled generator, False if air cooled.
-    #liquidcooled = True
-
-    # (optional). The software will auto-detect the controller type. This option
-    # is not needed unless you want to override to auto-detect feature. The
-    # auto-detect can be overridden with this setting. True for Evolution
-    # controller, False for Nexus Controller.
-    #evolutioncontroller = True
-
-    # (optional). If you controller has been replaced the serial number is not
-    # present in replacement controllers. This option allows you to override a
-    # missing serial number. This is a numeric value that must be ten digits.
-    # Pad leading zeros if you serial number is less than 10 digits. This
-    # value must be ten numeric digits (Evolution, Nexus only)
-    serialnumberifmissing =
-
-    # (optional). Nexus controllers do not have the ability to set the run hours.
-    # If your controller has been replaced you can use this parameter to add hours
-    # to the Run Hours reported by the controller. Note: The Evolution controller
-    # has this functionality built into the dealer menu. Note: if this option is
-    # used it will only modify the run hours displayed in the web interface.
-    # modifying this value will not affect the controllers internal maintenance
-    # counters. This value must be a numeric value.
-    additionalrunhours = 0.0
-
-    # (optional) - Use fuel level sensor for fuel gauge. This option if for
-    # Evolution Liquid Cooled Diesel Units only. If enabled this option will use
-    # the fuel level sensor for the web interface fuel gauge.
-    # This setting is also used on H and G Panel controllers
-    usesensorforfuelgauge = True
-
-    # (optional). This parameter will specify the full path of a file that will log
-    # power outages. An outage is defined by the utility voltage dropping below the
-    # generator's programmed threshold voltage. Typically the generator has a hold
-    # off period (usually around 5 seconds) before the generator starts. If utility
-    # power is rises above the threshold voltage before the hold off timer has
-    # expired the generator will  not start, but the outage will still be logged.
-    # If this parameter is not present the outage log will be in the same directory
-    # as genmon.py. To reset the outage log manually delete the outage.txt file.
-    # (e.g. "sudo rm /etc/genmon/outage.txt" )
-    # outagelog = /etc/genmon/outage.txt
-
-    # (optional) This parameter will sync the generator time to the system time
-    # if there is a change in Daylight Savings Time. This does not change the system
-    # time, only the generator time.
-    syncdst = False
-
-    # (optional) This parameter will sync the generator time to the system time
-    # once every hour. This does not change the system time, only the generator
-    # time.
-    synctime = False
-
-    # (optional) This parameter will enable the functionality to support biweekly
-    # and monthly exercise times (weekly is the default). Note, your generator
-    # controller  must support this functionality before enabling this option.
-    enhancedexercise = False
-
-    # (Optional) This parameter, if true will enable the use of HTTPS
-    # (secure HTTP) in the Flask web app or user name and password
-    # authentication, depending on the options below. This option is only
-    # applicable to the web app. This option requires python-openssl library
-    # to be installed
-    usehttps = False
-
-    # NOTE: It is possible to have a username/password login but not use SSL
-    # is you set usehttps true, useselfsignedcert=false, and set keyfile
-    # and certfile to a file that does not exist. This option is only
-    # applicable to the web app and is not presented in the settings UI.
-    # Be sure you understand the risks of utilizing a username and password
-    # in clear-text and do not use a username and password that you use
-    # on any other systems.
-
-    # (Optional) This parameter is used with usehttps. If
-    # userhttps is true, then this option will signal the type of certificate
-    # to use. If this option is true  a self signed certificate (supplied by
-    # Flask library) will be used. If false, then the a key file (key.pem) and
-    # a certificate file (cert.pem) must be created and specified in the
-    # following entries (keyfile, certfile) below.
-    # For information on how to create your own
-    # certificate please see this site:
-    #     https://workaround.org/ispmail/jessie/create-certificate
-    useselfsignedcert = True
-
-    # (Optional) These parameters are used if useselfsignedcert is False. They
-    # specify the path and name of the key file and certificate file.
-    # example keyfile = /home/pi/genmon/cert.pem
-    #         certfile = /home/pi/genmon/cert.pem
-    keyfile =
-    certfile =
-
-    # (Optional) This parameter will allow a simple authentication to be used
-    # and it sets the username of the simple authentication. usehttps must
-    # be True to use this feature.
-    # This option is only applicable to the web app.
-    http_user =
-
-    # (Optional) This parameter will allow a simple authentication to be used
-    # and it sets the password of the simple authentication. usehttps must
-    # be True to use this feature.
-    # This option is only applicable to the web app.
-    http_pass =
-
-    # (Optional) This parameter will allow a simple authentication to be used
-    # and it sets the username of the simple authentication for a limited rights
-    # user. usehttps, https_user and https_pass must used before the limited user
-    # functionality is enabled.
-    # This option is only applicable to the web app.
-    http_user_ro =
-
-    # (Optional) This parameter will allow a simple authentication to be used
-    # and it sets the password of the simple authentication for a limited rights
-    # user. usehttps, https_user and https_pass must used before the limited user
-    # functionality is enabled.
-    # This option is only applicable to the web app.
-    http_pass_ro =
-
-    # (Optional) This parameter will allow the HTTP port to be set by the web
-    # interface. The default is 8000, but this setting will override that
-    # value. This option is only applicable to the web app.
-    http_port = 8000
-
-    # (optional) This parameter will override the default port for HTTPS, which is
-    # 443. Uncomment and change this value to use a non-standard port for HTTPS
-    https_port = 443
-
-    # (Optional) This parameter will allow the favicon on the http website to be
-    # set. Default is favicon.ico included with the project.
-    # examples   favicon=http://www.generac.com/favicon.ico
-    #            favicon=http://www.google.com/favicon.ico
-    favicon =
-
-    # (Optional) This parameter will allow the use of LDAP authentication. All
-    # of the LDAP options can only be configured manually in genmon.conf. This
-    # value will look like ldap://myserver.mydomain.com
-    # The ldap_base and either admin or readonly groups must be specified. If
-    # you do not understand any of these terms then you probably should ignore
-    # the ldap options.
-    ldap_server =
-
-    # (Optional) This parameter is required to use ldap and will look like
-    # mydomain
-    domain_netbios =
-
-    # (Optional) This parameter is required to use ldap and will look like
-    # dc=mydomain,dc=com
-    ldap_base =
-
-    # (Optional) When using LDAP, this parameter specifies the group users
-    # must belong to for admin rights to genmon. This is a short name
-    # such as "GenmonAdmins"
-    ldap_admingroup =
-
-    # (Optional) When using LDAP, this parameter specifies the group users
-    # must belong to for readonly rights to genmon. This is a short name
-    # such as "GenmonReadOnly"
-    ldap_readonlygroup =
-
-    # A user defined URL link to include in status emails sent from the
-    # software when the generator status changes
-    user_url =
-
-    # Optional. kwlog. If kW Output is supported for your controller, a log of the
-    # power is kept by genmon. The default file is named kwlog.txt and resides
-    # in the same directory as genmon.py. To disable the log uncomment this entry
-    # and leave the entry blank. To change the path and filename, uncomment and
-    # provide a full path and filename.
-    # kwlog=
-
-    # Enable to disable the power meter / current readings
-    disablepowerlog = False
-
-    # The maximum size of the kwlog in megabytes. The default value is 15MB.
-    # Uncomment and modify this value to override the maximum log file size. An
-    # email notification will be sent when the log file is 80% of the maximum.
-    # All log entries will be removed once the log limit is reached.
-    kwlogmax = 15
-
-    # This is a value to override the divisor used to calculate the current for
-    # evolution units. This value is expressed in floating point.
-    # This parameter is optional. This value must be greater than zero.
-    currentdivider =
-
-    # This is a value to add or subtract from the value used to calculate current
-    # evolution units. This value is expressed in floating point.
-    # This value can be positive or negative. This parameter is typically only
-    # needed if your generator was not calibrated during the install of your
-    # generator.
-    currentoffset =
-
-    # Set this to True prevent the software from reporting platform
-    # specific data such as CPU temp.
-    disableplatformstats = False
-
-    # If True, email commands that write to the controller will be disabled
-    # (settime, setexercise, setremote, etc.). The default is False
-    readonlyemailcommands = False
-
-    # If True, the software will make slight optimizations for slower CPUs.
-    # This is a design trade off for responsiveness vs CPU utilization
-    optimizeforslowercpu = False
-
-    # Weather information relies on the pyowm (Python Open Weather Map) python
-    # library. If you installed the Generator Monitor Software before
-    # version 1.9.6 and are upgrading you must run this command:
-    # "sudo pip3 install pyowm" from the console before the weather features will
-    # be functional
-
-    # if true, weather functionality will be disabled
-    disableweather = True
-
-    # to enable weather reporting in the UI you must have a weather API key from
-    # www.openweathermap.org and weatherlocation must be filled in. An API key
-    # can be obtained here: https://openweathermap.org/appid
-    weatherkey =
-
-    # Weather location. This can be a City, State, Country i.e. (Atlanta,GA,USA
-    # or London,GB) or this can be a city code from this site:
-    #   http://openweathermap.org/help/city_list.txt
-    weatherlocation =
-
-    # Display metric units for weather information if True. Default is False
-    # This also enables other units to be displayed as metric.
-    metricweather = False
-
-    # If set to True, the minimum information regarding the weather will be
-    # displayed. If set to False the maximum information will be
-    # displayed. The default is True
-    minimumweatherinfo = True
-
-    # fuel tank size in gallons (default) or liters, if metric units are enabled.
-    # This is used to estimate the fuel remaining the tank. Zero do disable fuel
-    # estimate
-    tanksize = 0
-
-    # set to true to use nominallinevolts to set nominal line volts value in
-    # the UI gauge. Evo and Nexus only.
-    usenominallinevolts = False
-
-    # this value can override the nominal line volts value of 240V. This is so
-    # countries with 220 or 230 volts is the norm instead of 240.
-    # Evo and Nexus only.
-    nominallinevolts = 240
-
-    # Set to True for Multiple Instances of Genmon on a single system, for use
-    # with multiple Generators with one server. If true the genmon and the add on
-    # programs will not check if and instance is already loaded.
-    multi_instance = False
-
-    #### BEGIN H-100 / G-Panel / PowerZone / Custom Specific Settings  #######
-    # This section is ignored for Nexus / Evolution
-    # set this value to h_100 to enable H-100 mode or G-Panel mode.
-    # set this value to powerzone to enable PowerZone support.
-    # Blank or omitted the software will default to Evolution / Nexus mode.
-    # The software will auto detect H-100 vs G-Panel if h_100 mode is selected
-    # valid options are generac_evo_nexus, h_100, powerzone or custom.
-    controllertype = generac_evo_nexus
-
-    # if custom controller type is used then this entry tells the software
-    # the JSON filename containing the custom configuration. This file must be in
-    # the genmon/data/controller folder
-    import_config_file = Evolution_Liquid_Cooled.json
-
-    # Voltage Configuration is only valid for Industrial Controllers. Valid
-    # settings are :  120/208
-    #                 120/240
-    #                 230/400
-    #                 240/415
-    #                 277/480
-    #                 347/600
-    # The first number represents the Line to Neutral Voltage, the second is the
-    # Line to Line Voltage. This parameter is ignored for Evolution and Nexus.
-    voltageconfiguration = 120/240
-
-    # Set to either 12 or 24 depending if your generator has 1 or 2 batteries
-    nominalbattery = 24
-
-    # Set to true if you use a HTS/MTS/STS transfer  switch to enable reading
-    # additional data from the switch
-    hts_transfer_switch = False
-
-    # Must be 'gal' or 'cubic feet'. the units of the next two settings
-    fuel_units = gal
-    # the volume of fuel used in one hour at half the rated load. Set to zero
-    # to  disable fuel estimation
-    full_rate = 0.0
-    # the volume of fuel used in one hour at full rated load. Set to zero to
-    # disable fuel estimation
-    half_rate = 0.0
-
-    #### END H-100 / G-Panel / PowerZone Specific Settings #######
-
-    # The following entries are written by genmon.py based on the generator
-    # settings, serial number and a one time lookup on the internet of the
-    # serial number. If you are not connected to the internet default
-    # settings will be used based values read from the generator. Some
-    # of these settings are editable via the web interface.
-    #    fueltype, model, nominalrpm, nominalkw, nominalFreq
-
-    # The following entries are written and maintained by genmon some of
-    # these are editable in via the web interface: version, autofeedback
-
+The parameters for genmon.conf are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genmon.conf)
 
 ***Note:*** Weather information relies on the pyowm (Python Open Weather Map) python library. If you installed the Generator Monitor Software before version 1.9.6 and are upgrading you must run this command:
 
@@ -499,57 +104,7 @@ If you installed version 1.9.6 or later then this library installation is includ
 
 Gmail IMAP has been tested with this application. It should be easy to test this other email providers. All mail processing is contained in mymail.py and mymail.conf.
 
-The following is a description of the options contained in mymail.conf, which is used to configure the mail support in mymail.py.
-
-    [MyMail]
-
-    # optionally disable email use by the program. set to true to disable all email functionality
-    disableemail = false
-
-    # optionally disable receiving mail
-    disableimap = false
-
-    # optionally disable sending mail
-    disablesmtp = false
-
-    # The password for the email account used for sending and receiving email
-    email_pw = mypassword
-
-    # the email account email address (sender email address)
-    email_account = mysender@gmail.com
-
-    # address that email are sent to
-    email_recipient = myrecipent@gmail.com
-
-    # the email from which the emails are sent (sender email address)
-    sender_account = mysender@gmail.com
-
-    # optional, name of the sender, i.e. Genmon or John Doe
-    sender_name = Genmon
-
-    # the SMTP mail server used for sending email, leave empty to disable SMTP, i.e. "smtp_server ="
-    smtp_server = smtp.gmail.com
-
-    # the IMAP server address used for receiving email, leave empty to disable IMAP, i.e. "imap_server ="
-    imap_server = imap.gmail.com
-
-    # the SMTP port used on the SMTP server for sending email
-    # Note about ports and email security: typically port 587 is used for
-    #  TLS and port 465 is used for SSL
-    smtp_port = 587
-
-    # use SSL encryption to send emails
-    ssl_enabled = false
-
-    # do not use TLS encryption if true, the default value is false (use TLS).
-    # This is parameter ignored if ssl_enable is true. Enabling this and disabling
-    # SSL encryption will result in no SMTP encryption.
-    tls_disable = false
-
-    # use BCC instead of To for sending mail
-    usebcc = False
-
-
+The parameters for mymail.conf are documented [here](https://github.com/jgyates/genmon/blob/master/conf/mymail.conf)
 
 Please note that if you use IMAP to receive email (i.e. allow genmon to receive commands via email) you will need to also set the incoming_mail_folder and processed_mail_folder options in genmon.conf.
 
@@ -587,6 +142,8 @@ ClientInterface.py logs errors to client.log in the current directory.
 The program gengpio.py is a console python application that will communicate with genmon.py and set or reset GPIO pins on the Raspberry Pi. The application requires modules in the genmonlib directory. The program takes one command line argument of the IP address of the system that genmon.py is running (localhost is default).
 
 The following are the default values for the GPIO pin assignment. These values can be modified by editing the /etc/genmon/gengpio.conf file. Set any value to zero in gengpio.conf to have this value ignored (no used) so you can free up GPIO for other uses
+
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gengpio.conf)
 
 * Generator READY GPIO 23 (pin 16)
 * Generator ALARM GPIO 24 (pin 18)
@@ -639,36 +196,7 @@ Where:
     -a  IP Address of your Pi running genmon.py or omit for localhost
     -c  path to the genmon.conf file (omit for the default of /etc/genmon/)
 
-The program uses an option configuration file. If the file /etc/gengpioin.conf is present it will use the following to set options:
-
-    [gengpioin]
-    # Trigger GPIO on rising or falling edge. Valid values are : rising, falling, both
-    trigger=falling
-
-    # Pull up/down resistor config for inputs : valid values are : up, down, off
-    resistorpull=up
-
-    # Use library callbacks if false, use event based thread if true
-    uselibcallbacks=False
-
-    # software debounce, integer value for length of software debounce in
-    #  milliseconds
-    bounce = 200
-
-    # Optional . Set to True to use GPIO lib callbacks. Set to False to use
-    # gengpioin.py callbacks.
-    uselibcallbacks=True
-
-    # These are used to change the GPIO pin used
-    # STOP GPIO 17, pin 11
-    INPUT_STOP = 11
-
-    # START GPIO 27
-    INPUT_START = 13
-
-    # START/TRANSFER GPIO 22
-    INPUT_START_TRANSFER = 15
-
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gengpioin.conf)
 
 [Example GPIO input circuit](http://elinux.org/RPi_GPIO_Interface_Circuits). Note: external pull up resistor is not needed as it is handled by the chipset.
 
@@ -691,11 +219,7 @@ To execute gengpioledblink.py type:
      -a  IP Address of your Pi running genmon.py or omit for localhost
      -c  path to the genmon.conf file (omit for the default of /etc/genmon/)
 
-The file config gengpioledblink.conf file has the following format:
-
-    [gengpioledblink]
-    # GPIO pin # that LED is connected to that is to be blinked
-    ledpin=12
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gengpioledblink.conf)
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
@@ -823,26 +347,8 @@ usage:
 
 The genloader.py program is used to start and stop genmon and the supporting programs. genloader.py is typically called from the script file [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh) when the system boots.
 
-The genloader.py program uses a configuration file to determine which program to load. The conf file has the following syntax:
 
-    module - python module name with no path (assumed to be the same directory as genloader.py or in the ./addon directory)
-    enable - True or false, True will load the module, false will ignore the module
-    hardstop - Use with caution, does not wait for the process to end gracefully before stopping
-    conffile - config file name with no path (assumed to be /etc/genmon/)
-    args - command line arguments
-    priority - load priority, no value is loaded last. Valid range is 0 - 100
-    postloaddelay - Number of seconds to delay after loading before loading another module
-
-For example:
-
-   [genmon]
-   module = genmon.py
-   enable = True
-   hardstop = False
-   conffile = genmon.conf
-   args =
-   priority = 0
-   postloaddelay = 4
+The parameters for this program are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genloader.conf)
 
 Multiple sections are allowed so multiple programs can be loaded. Errors for genloader.py will be logged to /var/log/genloader.log
 
@@ -924,25 +430,7 @@ To install the Twilio support library type:
      sudo pip3 install -U pyopenssl
      sudo pip3 install twilio
 
-The following entries must be present in the gensms.conf file:
-
-
-     [gensms]
-     # Twilio account SID. This can be obtained from a valid Twilio
-     # account
-     accountsid = ACXXXXXXXXXXXXXXXXXXXXXXX
-
-     # Twilio authentication token. This can be obtained from a valid
-     #  Twilio account
-     authtoken = XXXXXXXXXXXXXXXXXX
-
-     # Mobile number to send SMS message to. This can be any mobile
-     #  number.
-     to_number = +15551234567
-
-     # Number to send SMS message from. This should be a twilio phone
-     #  number
-     from_number = +1555XXXXXXX
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gensms.conf)
 
 Any errors will be logged to /etc/genmon/gensms.log
 
@@ -964,32 +452,7 @@ This program sends short notices using the same topics described in the [gensms]
 
 The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE. Changes in the utility power status will also be reported vis SMS.
 
-
-The following entries must be present in the /etc/genmon/mymodem.conf file:
-
-    [MyModem]
-    # (required) Mobile number to send SMS message. This can be any mobile
-    #  number.
-    recipient = 5551234567
-
-    # (Optional) set to true to log at commands to a file
-    log_at_commands = True
-
-    # modem type - select the type of modem used.
-    # For future use. Presently "LTEPiHat" is the only option
-    modem_type = LTEPiHat
-
-    # port , serial port used. This is the serial device to send AT commands to
-    # the modem. This *must* be different from the serial port used by the
-    # generator monitor software.
-    port = /dev/ttyAMA0
-
-    # port baud rate. This is the data rate of the serial port.
-    rate = 115200
-
-    # message level. Currently all SMS messages are the same level. This option
-    # is not used.
-    message_level = error
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/mymodem.conf)
 
 Any errors will be logged to /etc/genmon/gensms_modem.log
 
@@ -1007,27 +470,7 @@ The WAN IP address (not the local IP address) of the system running genmon must 
 
 The application requires modules in the genmonlib directory.
 
-Copy gensms_voip.conf to /etc/genmon/ and configure as following:
-
-    [gensms_voip]
-    # voip.ms account username. 
-    username = 
-
-    # voip.ms API password. This is NOT the account login, but rather then API 
-    # password
-    password = 
-
-    # DID number for your voip.ms account to send the SMS. i.e. 5551234567
-    did = 
-
-    # Number to send SMS message to. This can be any mobile number
-    destination = 
-
-    # number of seconds to retry sending a failed message
-    max_retry_time = 600
-
-    # the number of seconds to wait before sending a failed message
-    default_wait = 120
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gensms_voip.conf)
 
 This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
@@ -1046,14 +489,7 @@ Install chump on your raspberry pi:
 
 The application requires modules in the genmonlib directory.
 
-Copy genpushover.conf to /etc/genmon/ and configure as following:
-
-  * appid - This is generated when you log into pushover.net and at the bottom next to "Your applications" click on "Create Application/API Token". Once you create your app, you're provided with a long and unique application/API token. Add this token to the appid value in the genpushover.conf file
-
-  * userid - This is your user key and is provided when you log into pushover.net.
-
-  * pushsound - This is the custom sound field. I want my genmon to sound different than other alerts, so I don't choose the default. There is a link to the list of options in the .conf file. These must be lower case and the list of sounds is located here: https://pushover.net/api#sounds
-
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genpushover.conf)
 
 This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
@@ -1067,30 +503,9 @@ Follow the instructions at [callmebot.com](https://www.callmebot.com). Each serv
 
 This add, like the other add on programs, requires modules in the genmonlib directory.
 
-When used with the genmon project, the configuration file, gencallmebot.conf will be copied to to /etc/genmon/ by the loader program (genloader.py). The add on program has the following parameter that can be set via the Add On page in the web interface:
+When used with the genmon project, the configuration file, gencallmebot.conf will be copied to to /etc/genmon/ by the loader program (genloader.py).
 
-    [gencallmebot]
-    # CallMeBot Notifcation type, must be either WhatsApp, Facebook, Signal, Telegram
-    notification_type = WhatsApp
-
-    # CallMeBot API Key, required for WhatsApp, Facebook and Signal
-    api_key =
-
-    # Username, required for Telegram
-    username =
-
-    # Receipient Phone Number, Must start with a "+" and inclide the country
-    # code, but not inclduign any spaces, so eg +12121211234
-    # For signal, this must be the key sent from callmebot when enabling the 
-    # signal service with callmebot (numeric in the form 
-    # xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)
-    recipient_number =
-
-    # number of seconds to retry sending a failed message
-    max_retry_time = 600
-
-    # the number of seconds to wait before sending a failed message
-    default_wait = 120
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gencallmebot.conf)
 
 ***NOTE:*** Facebook and Signal support has not been tested. 
 
@@ -1104,19 +519,7 @@ The genslack.py module, provided by @naterenbarger, will send notifications via 
 
 The application requires modules in the genmonlib directory.
 
-Copy genslack.conf to /etc and configure as following:
-
-  * webhook_url - Slack Webhook URL, retrieve from Slack custom integration configuration.
-
-  * channel - channel name. Format is #channel-name
-
-  * username - This is your slack user name
-
-  *icon_emoji - Emoji that appears as the icon of the user who sent the message i.e. ":red_circle"
-
-  *title_link =  Use this to make the title of the message a link i.e. link to the genmon web interface.
-
-See /etc/genmon/genslack.conf for additional formatting details.
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genslack.conf)
 
 This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
@@ -1132,10 +535,9 @@ This program sends short notices using the same topics described in the [gensms]
 
 ## genmqtt.py (optional)
 
-genmqtt.py is a python program that allow genmon data to be imported into a MQTT broker server. MQTT is a messaging standard frequently used in Home Automation application like Home Assistant and others. The program is configured by copying the file genmqtt.conf into the /etc/genmon/ directory and modifying the file to match your system and MQTT server settings. The genmqtt.conf file has the following parameters.
+genmqtt.py is a python program that allow genmon data to be imported into a MQTT broker server. MQTT is a messaging standard frequently used in Home Automation application like Home Assistant and others. The program is configured by copying the file genmqtt.conf into the /etc/genmon/ directory and modifying the file to match your system and MQTT server settings. 
 
-
-The parameters for this add on are documnented [here](https://github.com/jgyates/genmon/blob/master/conf/genmqtt.conf)
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genmqtt.conf)
 
 In addition to publishing genmon data to MQTT topics, the ability to send commands to genmon the MQTT topic "generator/command" (or root_topic/command). The software will subscribe to this topic. Any data published to this topic will be sent to genmon as a command. For example, if the following is published :
 
@@ -1171,9 +573,9 @@ The MQTT last will and testament topic is "generator/client_status" and the vali
 
 ## genmqttin.py (optional)
 
-genmqttin.py is a python program that allow data to be imported from an MQTT broker into genmon. MQTT is a messaging standard frequently used in Home Automation application like Home Assistant and others. The program is configured by copying the file genmqttin.conf into the /etc/genmon/ directory and modifying the file to match your system and MQTT server settings. The genmqttin.conf file has the following parameters.
+genmqttin.py is a python program that allow data to be imported from an MQTT broker into genmon. MQTT is a messaging standard frequently used in Home Automation application like Home Assistant and others. The program is configured by copying the file genmqttin.conf into the /etc/genmon/ directory and modifying the file to match your system and MQTT server settings. 
 
-The parameters for this add on are documnented [here](https://github.com/jgyates/genmon/blob/master/conf/genmqttin.conf)
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genmqttin.conf)
 
 The genmqtt.py program requires the paho-mqtt python library. To install this library run the following command:
 
@@ -1185,54 +587,7 @@ The genmqtt.py program requires the paho-mqtt python library. To install this li
 
 genexercise.py is a python program that allow generators with Evolution or Nexus Controllers to have additional exercise functionality. The program is configured by copying the file genexercise.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genexercise.conf file has the following parameters.
 
-    [genexercise]
-
-    # Optional. This value is the IP address of the system running the generator
-    # monitor software. If the genexercise.py program is running on the same
-    # system as genmon, then this parameter is not needed.
-    monitor_address =
-
-    # Exercise Type. Specify the type of exercise to perform.
-    # Must be one of the following:
-    #  quiet, normal, transfer
-    # The default value is normal
-    exercise_type = normal
-
-    # Hour to start the exercise. Must be 0 - 23. Default value is 12
-    exercise_hour = 12
-
-    # Minute to start the exercise. Must be 0 -59. Default value is 0
-    exercise_minute = 0
-
-    # Day of month to start the exercise if monthly. Must be 1 - 28
-    # Default value is 1
-    exercise_day_of_month = 1
-
-    # Day of the week to start the exercise if weekly or bi-weekly
-    # The default value is Monday
-    exercise_day_of_week = Monday
-
-    # Exercise duration in minutes. Must be a floating point value between
-    # 5 and 60 minutes. Note that when using the transfer option, this is
-    # the time period that the transfer switch is active (does not include
-    # warmup time). The default value is 12.
-    exercise_duration = 12
-
-    # Warm up duration. If exercise_type is transfer then this is the number
-    # of minutes to run before the transfer switch is activated. If this value
-    # is zero, then no warmup period is used. Maximum warmup is 30 minutes.
-    # This value may be a floating point value.
-    # The default value is 0, i.e. no warmup
-    exercise_warmup = 0
-
-    # Exercise frequency.  Must be one of the following:
-    #      Weekly, Biweekly, Monthly
-    # The default value is Monthly
-    exercise_frequency = Monthly
-
-    # Set to true to use the generator time, otherwise use the system time
-    use_gen_time = False
-
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genexercise.conf)
 
 The genexercise program will not replace the existing exercise functionality built into the controller, but it will add an additional exercise cycle. The additional exercise cycle can also exercise the transfer switch, have a warm up period and more variation in the exercise duration.
 
@@ -1261,28 +616,9 @@ genemail2sms.py is a python program that will send short messages when the gener
 
 ## gentankutil.py (optional)
 
-gentankutil.py is a python program that will retrieve tank data from www.tankutility.com and integrate it with genmon. The program is configured by copying the file gentankutil.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentankutil.conf file has the following parameters.
+gentankutil.py is a python program that will retrieve tank data from www.tankutility.com and integrate it with genmon. The program is configured by copying the file gentankutil.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
 
-    [gentankutil]
-    # number of minutes between polls for tank data. Note, if the API is
-    # called too often and error may occur in an attempt to limit the traffic
-    # by tankutility.com.
-    poll_frequency = 60
-
-    # username
-    # The username of the online account at https://app.tankutility.com
-    username =
-
-    # password
-    # The password of the online account
-    password =
-
-    # tank name
-    # This value is used to match the tank name with the on-line tank name
-    # if multiple tanks are installed. If empty then the first tank found
-    #  is used.
-    tank_name =
-
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gentankutil.conf)
 
 To support two tanks, add the value "tank_name_2" to the config file. This must match the second tank name associated with your account at tankutility.com.
 
@@ -1292,66 +628,9 @@ Note that once the application is started via the Add-Ons page in the web interf
 
 ## gentankdiy.py (optional)
 
-gentankdiy.py is a python program that will retrieve tank data from a custom fuel gauge sensor and integrate it with genmon. The program is configured by copying the file gentankdiy.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentankdiy.conf file has the following parameters.
+gentankdiy.py is a python program that will retrieve tank data from a custom fuel gauge sensor and integrate it with genmon. The program is configured by copying the file gentankdiy.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
 
-    [gentankdiy]
-
-    # Must be either 1 or 2. Type 1 and Type 2 are documented here:
-    # https://github.com/jgyates/genmon/wiki/Appendix-L-Adding-a-Propane-Fuel-Gauge-to-Genmon
-    gauge_type = 1
-
-    # number of minutes between polls for tank data.
-    poll_frequency = 60
-
-    # I2C address of ADC, default is 0x48 or 72 decimal
-    # this vaue must be a decimal integer
-    i2c_address = 72
-
-    # I2C channel, default is 1. Raspberry pi I2C on GPIO header is channel 1
-    # This value must be a decimal integer
-    i2c_channel = 1
-
-    # Optionally support two tanks of gauge type 1, the default is 1.
-    # Only valid data is 1, 2, 3 or 4
-    # NOTE: This option is only for DIY gauge type 1
-    nb_tanks = 1
-
-    ######### Gauge Type 1 Settings ######################
-    # microvolts per step. Calibration constant for ADC conversion
-    # This value must be a floating point value
-    mv_per_step = 187.5
-
-    # multiplier to convert volts to percentage, for 5V range this is 20.0
-    volts_to_percent_multiplier = 20.0
-
-    ######### Gauge Type 2 Settings ######################
-    # This is for using the Hall Effect Infineon TLE5501 E0001 TMR-based angle sensor on an R3D propane tank dial
-    # For more info on this Hall Effect sensor see:
-    # www.infineon.com/cms/en/product/sensor/magnetic-sensors/magnetic-position-sensors/angle-sensors/tle5501-e0001/
-    # Either the ADS1015 or ADS1115 can be used for the A/D converter
-
-    # ADS1x15 inputs for the COS, SIN and VDD ref (optional), can be 0-4
-    adc_COS_inp = 0
-    adc_SIN_inp = 1
-    adc_VDD_inp = 2
-
-    # Table to convert angle to percent full for the tank,
-    # must have at least two entries, and can have up to 10
-    # (ang_pct_pnt_1-10)   Since most dials have
-    # 5, 10, 20, 30, 40, 50, 60, 70 and full readings,
-    # input the angle output from the sensor for each of these readings.
-    # DIY2TankSensorCalibrate.py can be used to easily create this table
-    #
-    #                  Angle  Percent
-    ang_pct_pnt_1 =   149.02,   5.0
-    ang_pct_pnt_2 =   109.89,  10.0
-    ang_pct_pnt_3 =    68.87,  20.0
-    ang_pct_pnt_4 =    42.23,  30.0
-    ang_pct_pnt_5 =    19.40,  40.0
-    ang_pct_pnt_6 =     0.76,  50.0
-    ang_pct_pnt_7 =   -18.79,  60.0
-    ang_pct_pnt_8 =   -41.72,  70.0
-    ang_pct_pnt_9 =  -140.23, 100.0
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gentankdiy.conf)
 
 Currently, the gentankdiy.py genmon add on only supports Nexus and Evolution controllers.
 
@@ -1381,14 +660,9 @@ A physical Amazon speaker device is required to act as a hub for this applicatio
 
 To turn on your generator via the Echo speaker, say "Alexa, turn on the generator".  And to off the generator again, "Alexa, turn off the generator". If you prefer to state the likes of "Alexa, start my generator" or "Alexa, stop my generator" (rather than using the words ON or OFF), you can set up a Routine with Alexa.
 
-The program is configured by copying the file genalexa.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Most users however won’t have to modify the config file. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genalexa.conf file has the following parameters.
+The program is configured by copying the file genalexa.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Most users however won’t have to modify the config file. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
 
-    [genalexa]
-    # The name for which the Echo speaker will respond.
-    name=generator
-
-    # The callback port for the echo speaker. Needs to be available
-    port=52004
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genalexa.conf)
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
@@ -1398,14 +672,9 @@ The program is configured by copying the file genalexa.conf into the /etc/genmon
 
 ## gensnmp.py (optional)
 
-gensnmp.py is a python program that allow genmon data to be exported via the SNMP protocol. The program is configured by copying the file gensnmp.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gensnmp.conf file has the following parameters.
+gensnmp.py is a python program that allow genmon data to be exported via the SNMP protocol. The program is configured by copying the file gensnmp.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
 
-    [gensnmp]
-    # number of seconds between polls for generator data.
-    poll_frequency = 1
-
-    # This is the genmon enterprise ID.
-    enterpriseid = 58399
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gensnmp.conf)
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
@@ -1667,40 +936,9 @@ You can display user defined data in genmon as described on [this page](https://
 
 ## gentemp.py (optional)
 
-gentemp.py is a python program that allow data from 1 wire temperature sensors to be imported into genmon. The program is configured by copying the file gentemp.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gentemp.conf file has the following parameters.
+gentemp.py is a python program that allow data from 1 wire temperature sensors to be imported into genmon. The program is configured by copying the file gentemp.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
 
-    [gentemp]
-
-    # number of seconds between polls for generator data.
-    poll_frequency = 2
-
-    # command separated list of device names or partial device names to exclude
-    # when enumerating one wire temperature devices
-    blacklist =
-
-    # include more info in gentemp.log for debugging purposes.
-    # default to False to save on the SD card life
-    debug =  False
-
-    # command separated list of labels for temperature devices found
-    # devices excluded by blacklist will not be included.
-    # NOTE: DS18B20 devices are enumerated first, then type K thermocouples are
-    # enumerated. Device labels are in that order.
-    device_labels =
-
-    # command separated list of maximum values for each sensor. The order must
-    # match the device_lables list. This value is used to set the bounds on the 
-    # gauge. Leave blank to disable the display of the guage
-    device_max_values =
-
-    # command separated list of nominal values for each sensor. The order must
-    # match the device_lables list. This value is used to set the bounds on the 
-    # gauge. Leave blank to disable the display of the guage
-    device_nominal_values = 
-
-    # use metric units in diplay
-    use_metric = False
-
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gentemp.conf)
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
@@ -1729,20 +967,9 @@ The issue thread on this program for this project is located [here](https://gith
 
 ## gencthat.py (optional)
 
-gencthat.py is a python program that allow data from current transformers to be imported into genmon. The program is configured by copying the file gencthat.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The gencthat.conf file has the following parameters.
+gencthat.py is a python program that allow data from current transformers to be imported into genmon. The program is configured by copying the file gencthat.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
 
-     [gencthat]
-
-     # recommended CT sensor is Model: SCT-013-000 100A/1V Output voltage type
-
-     # number of seconds between polls for sensor data.
-     poll_frequency = 15
-
-     # set strict to true to only use the CT data if the generator utility line is in
-     # and outage. If your CTs are connected after the transfer switch (i.e. utility
-     # and generator are monitored) the you will want to enable this setting to keep
-     # genmon from using the CT readings when there is not an outage.
-     strict = True
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gencthat.conf)
 
 The CT sensor HAT used is [this item from PintSize.me](https://pintsize.me/store/ols/products/generator-sensor-hat). Note that the sensor hat provided by PintSize.me has an interface for a temperature sensor. Support for the temperature sensor is provided in the [gentemp add on](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gentemppy-optional).
 
@@ -1774,34 +1001,9 @@ The model SCT-013-000 (100A input per 1V output) current transformer was used fo
 
 ## genmopeka.py (optional)
 
-genmopeka.py is a python program that allow data from the [Mopeka Pro propane tank sensor](https://mopeka.com/product-category/sensor/) into genmon. The program is configured by copying the file genmopeka.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genmopeka.conf file has the following parameters.
+genmopeka.py is a python program that allow data from the [Mopeka Pro propane tank sensor](https://mopeka.com/product-category/sensor/) into genmon. The program is configured by copying the file genmopeka.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
 
-    # tank address
-    # This value is MAC address of the sensor. It must be in a format using 
-    # hex numbers separated by colons (i.e. 9a:03:2b:67:25:12).
-    # multiple tank sensors (up to 4) may be used with commas 
-    # between each address
-    tank_address =
-
-    # specifiy the tank type
-    # Valid types: 20_LB, 30_LB, 40_LB, 100_LB, 200_LB, 120_GAL, 120_GAL_HORIZ, 
-    # 250_GAL, 500_GAL, 1000_GAL and Custom
-    # Custom tank type relies on user defined values of min_mm and max_mm
-    tank_type = 
-
-    # optional - integer - Tank min millimeters - minimum millimeter reading of sensor
-    # used with Custom Tank type
-    min_mm = 
-
-    # optional - integer - Tank max millimeters - maximium millimeter reading of sensor
-    max_mm = 
-
-    # optional boolean
-    # this value, if true will send an email notice if the sensor batter is low or if
-    # no Bluetooth sensors are detected. Outbound email must be setup and working
-    # with genmon for this feature to work
-    send_notices = False
-
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genmopeka.conf)
 
 To use the mopeka pro sensor with genmon the python bleson library (this is installed with the install script) must be installed and your system must have a compatible Bluetooth controller.
 
@@ -1854,43 +1056,9 @@ Multiple sensors / tanks can be used with the Add On. Up to four sensors are sup
 
 ## gencustomgpio.py (optional)
 
-gencustomgpio.py is a python program that allows GPIO state to be displayed on the genmon Monitor page in the web interface. This data can also be sent over MQTT with the genmqtt add on. The program is configured by copying the file gencustomgpio.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files however to enable the add on you must manually edit the /etc/genmon/geloader.conf file and set enable = True in the gencustomgpio section of the conf file. The configuration can be set via manually editing the /etc/genmon/gencustomgpio.conf file. The gencustomgpio.conf file has the following parameters.
+gencustomgpio.py is a python program that allows GPIO state to be displayed on the genmon Monitor page in the web interface. This data can also be sent over MQTT with the genmqtt add on. The program is configured by copying the file gencustomgpio.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files however to enable the add on you must manually edit the /etc/genmon/geloader.conf file and set enable = True in the gencustomgpio section of the conf file. The configuration can be set via manually editing the /etc/genmon/gencustomgpio.conf file. 
 
-    [gencustomgpio]
-    # The interval to poll the GPIO pin state. The genmon UI only updates every 5 seconds
-    poll_interval=5
-    # the path location the program will write the file userdefined.json
-    output_path=/home/pi/genmon/
-    groupname = Custom GPIO Inputs
-    # only set this to true in a temperary basis as this increases writes to the SD card
-    debug = False
-
-    # NOTE: Each of the following sections will represent one GPIO input. Each input 
-    # will have the following:
-    #   [pin number]    - This is the section name and must be the integer pin number
-    #                      This is not the GPIO number, but the pi header pin number
-    #                      This entery with brackets marks the section begining
-    #    title = "GPIO Pin 13" - This entry is the name of the GPIO pin to be displayed
-    #    activename = "Active" - This entry represents what is desplayed if the GPIO 
-    #                      pin is active. Must be a quoted string
-    #    inactivename = "Inactive" - This entry represents what is desplayed if the GPIO 
-    #                      pin is inactive. Must be a quoted string
-    #
-    #  Add or remove pin sections to add or remove GPIO pins
-    #
-    # NOTE: The GPIO pin values specified must not conflict with any other program 
-    # using GPIO on the rapsberry pi. The pin numbers are not validated by the 
-    # software
-
-    [13]
-    title = GPIO Pin 13
-    activename = Active
-    inactivename = Inactive
-
-    [11]
-    title = GPIO Pin 11
-    activename = On
-    inactivename = Off
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gencustomgpio.conf)
 
 **This program, unlike other add on programs, is not configured via the web interfact. It must be manually configured by editing the /etc/genmon/gencustomgpio.conf file abd enabled via the /etc/genmon/genloader.conf file.**
 
