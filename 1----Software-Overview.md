@@ -585,6 +585,8 @@ The genmqtt.py program requires the paho-mqtt python library. The install script
 
 If you have this "Use Data for Calculations" enabled and one of the above types you may see additional gagues that duplicate an existing gague. You can disable one of the gauges by using the "Exclude Gauge" setting.
 
+Since this add on program relies on imput from an MQTT broker, the data (text) will not be displayed and the gague will read zero until the MQTT data for a given topic arrives from the MQTT broker
+
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
 ## genexercise.py (optional)
