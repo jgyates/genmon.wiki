@@ -587,6 +587,10 @@ If you have this "Use Data for Calculations" enabled and one of the above types 
 
 Since this add on program relies on imput from an MQTT broker, the data (text) will not be displayed and the gague will read zero until the MQTT data for a given topic arrives from the MQTT broker
 
+Data imported via MQTT will be displayed as both a gauge (unless the "Exclude Gauge" setting is used) and as text. Text will appear on the Status page of the web interface under "Status > External Sensors" . The text under "External Line Sensors" is data imported with the "Use Data for Calculations" setting. 
+
+The "Use Data for Calculations" setting can not be used with the [gencthat.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gencthatpy-optional) add on as the both import the same types of data.
+
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
 ## genexercise.py (optional)
@@ -1002,6 +1006,8 @@ Once enabled, the add on will import the CT reading in amps (current). Genmon wi
 If you are running a controller that does not support fuel estimation (e.g. Nexus) then you can use this add and HAT to get both the power graph and fuel estimations. To enable fuel estimations you will need to setup the three fuel parameters on the advanced page as described [here](https://github.com/jgyates/genmon/wiki/Appendix-H-Monitoring-Fuel-and-Power-Usage).
 
 The model SCT-013-000 (100A input per 1V output) current transformer was used for testing however the HAT was designed to facilitate other size CTs. If another size CT is desired, ***you must use a voltage output model, not a current output model***. There is also support in the HAT to change the burden resistor, which may be required depending on the type of CT you use.
+
+**NOTE**: This add on is can not be used with the "Use Data for Calculations" setting on the [genmqttin.py]((https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmqttinpy-optional)) add on as they both import data via the same method.
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
