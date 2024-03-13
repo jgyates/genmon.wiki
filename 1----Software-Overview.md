@@ -577,9 +577,13 @@ genmqttin.py is a python program that allow data to be imported from an MQTT bro
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genmqttin.conf)
 
-The genmqtt.py program requires the paho-mqtt python library. To install this library run the following command:
+The genmqtt.py program requires the paho-mqtt python library. The install script will install this library.
 
-    sudo pip3 install paho-mqtt
+**Usage Notes**: If you enable the "Use Data for Calculations" option in the add on, this will import data for the following sensor types will be imported into genmon: 
+
+      fuel,power,current,ct1,ct2,voltageleg1, voltageleg2, ctpower1 and ctpower2
+
+If you have this "Use Data for Calculations" enabled and one of the above types you may see additional gagues that duplicate an existing gague. You can disable one of the gauges by using the "Exclude Gauge" setting.
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
