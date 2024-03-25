@@ -13,7 +13,8 @@ Using a raspberry pi as an always connected monitoring device can be tough on yo
 If you have a good knowledge of networking and a knowledge of using the linux command line, you can setup your Raspberry Pi without using a monitor or keyboard. In a normal install you would initially use a keyboard and mouse to get the system up and running. [This article](https://hackernoon.com/raspberry-pi-headless-install-462ccabd75d0) describes how to setup a headless install.
 
 ## Setting up a script to check the wifi connection and reconnect if needed
-There are several examples of this on the web. [This link](https://gist.github.com/mharizanov/5325450) contains a linux script that will check if the wifi on the pi is connected and reconnect if needed. This script is run from the pi. Typically you would set this up as a cron job that would run periodically (e.g. every 5 minutes). If the script detected the wifi was not connected it would attempt to reconnect. [This thread](https://github.com/jgyates/genmon/issues/457) has additional information on this topic.
+There are several examples of this on the web. [This link](https://gist.github.com/mharizanov/5325450) contains a linux script that will check if the wifi on the pi is connected and reconnect if needed. This script is run from the pi. Typically you would set this up as a cron job that would run periodically (e.g. every 5 minutes). If the script detected the wifi was not connected it would attempt to reconnect. [This thread](https://github.com/jgyates/genmon/issues/457) has additional information on this topic. [This thread](https://github.com/jgyates/genmon/discussions/1085) as an alternate approach that some are using.
+
 
 ## Perform a backup on your genmon settings
 On the About page of the web interface there is a mechanism to backup your genmon settings and data files. This would come in handy if your Pi died for any reason.
