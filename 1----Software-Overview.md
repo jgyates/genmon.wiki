@@ -981,7 +981,7 @@ gencthat.py is a python program that allow data from current transformers to be 
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gencthat.conf)
 
-The CT sensor HAT used is [this item from PintSize.me](https://pintsize.me/store/ols/products/generator-sensor-hat). Note that the sensor hat provided by PintSize.me has an interface for a temperature sensor. Support for the temperature sensor is provided in the [gentemp add on](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gentemppy-optional).
+The CT sensor HAT used with this add on has been discontinued. An alternate method for importing power and current data is via the [genmqttin](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmqttinpy-optional) add on.
 
 **NOTE:** To use the CT sensor hat the SPI interface must be enabled on the raspberry pi. To SPI, run the raspi-config program with root privileges like this:
 
@@ -1007,7 +1007,7 @@ If you are running a controller that does not support fuel estimation (e.g. Nexu
 
 The model SCT-013-000 (100A input per 1V output) current transformer was used for testing however the HAT was designed to facilitate other size CTs. If another size CT is desired, ***you must use a voltage output model, not a current output model***. There is also support in the HAT to change the burden resistor, which may be required depending on the type of CT you use.
 
-**NOTE**: This add on is can not be used with the "Use Data for Calculations" setting on the [genmqttin.py]((https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmqttinpy-optional)) add on as they both import data via the same method.
+**NOTE**: This add on is can not be used with the "Use Data for Calculations" setting on the [genmqttin.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmqttinpy-optional) add on as they both import data via the same method.
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
