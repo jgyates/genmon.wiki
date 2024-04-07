@@ -108,7 +108,7 @@ Depending on the modules that are upgraded, you may need to restart your pi. To 
 
 ## Setup Gmail for use with Genmon
 
-Thanks to @mac1-131 for the following info.
+Thanks to @mac1-131 for the following info. A discussion thread on other email server settings can be found [here](https://github.com/jgyates/genmon/discussions/1097).
 
 ### Outbound Emails from Genmon
 
