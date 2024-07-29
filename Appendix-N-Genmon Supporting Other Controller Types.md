@@ -28,7 +28,7 @@ Some controllers have remote commands for things like resetting alarms and remot
 Use the [modbusdump.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsmodbusdumppy) program in the OtherApps folder to validate either serial or serial over TCP communications with the controller. If you do not know the modbus address the controller uses you can potentially use this program to help determine the modbus address used. The genmon software will need to know the modbus address. Once you have added support via a JSON file or if you are using an exiting JSON file, set the controller modbus address on the Advanced Settings page.
 
 ### Obtain the modbus register definitions for your controller.
-Using this information you can create a JSON format file that can be added to the project that will allow the generator to be supported with genmon. Note that complex manipulation of modbus register data is not supported wit this method so displaying log files or operations that deal with time and date are not supported using the JSON method at this time. The JSON file format syntax is listed below.
+Using this information you can create a JSON format file that can be added to the project that will allow the generator to be supported with genmon. Note that complex manipulation of modbus register data is not supported with this method so displaying log files or operations that deal with time and date are not supported using the JSON method at this time. The JSON file format syntax is listed below.
 
 ## Enable the Custom Controller Type
 
@@ -38,6 +38,15 @@ Using this information you can create a JSON format file that can be added to th
     import_config_file = filename.json
 
 where filename.json is a JSON formatted file (see below) in the genmon/data/controller directory. **Note**: These values can be set from the advanced settings page. Double click the gear icon in the web interface to access the advanced settings page.
+
+## The Process of Creating a New Controller Support within Genmon
+
+Typically there are a few steps involved in creating new genmon support for a modbus based controller. 
+
+1) Obtain the modbus register definitions documentation
+2) Use the program [modbusdump.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsmodbusdumppy) to get a dump of the modbus registers.
+3) Create a JSON file describing the registers as described in this document. Note: the project maintainer can help with this step if needed.
+4) Testing genmon with the JSON file with the controller
 
 ## Modbus Communications
 
