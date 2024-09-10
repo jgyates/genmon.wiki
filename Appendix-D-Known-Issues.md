@@ -19,7 +19,7 @@ For Evolution Controllers, some functionality, like active relays and sensors ar
  * For Evolution Liquid Cooled controllers, the software will modifies the calculation slightly. Current Output = (Modbus Register Values / currentdivider) + currentoffset). The default values of current divider is 0.425
  and the default value of current offset is -323.31. These values may need to be changed depending on your generator. The default values were calculated using a 48kW generator. The modbus register is 0058.
 
- * Evolution 22kw controllers do not have a means to measure current therefore the reported power consumption on these units is invalid. Power consumption reporting can be disabled on the settings page with the "Disable Power / Current Display" setting.
+ * Generators with Evolution 1.0 22kw controllers do not have a means to measure current (not built in Current Transformers) therefore the reported power consumption on these units is invalid. Power consumption reporting can be disabled on the settings page with the "Disable Power / Current Display" setting. Evolution 2.0 based 22kW units do have built in CTs.
 
  * If the calculation of the current is greater than the rated output of the generator the software will only return the maximum rated current output, for example a 48kW generator that generates 240V will only return a maximum current output of 200A. If the calculation is more than 200, it will return 200. If it is a negative value it will return the absolute value of that calculation.
 
