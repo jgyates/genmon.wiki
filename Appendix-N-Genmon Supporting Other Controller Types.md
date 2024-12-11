@@ -18,6 +18,7 @@ Some controllers, like the Briggs and Stratton GC-1032 may required additional s
 | Generac PowerZone 410 Controller | [Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/controller/Power_Zone_410.json) | https://www.generac.com/Industrial/GeneracIndustrialPower/media/library/A0001371117.pdf |
 | ComAP Controller | [ComAp.json](https://github.com/jgyates/genmon/blob/master/data/controller/ComAp.json) | https://www.comap-control.com/products/controllers/ . Tested with [ComAP IG-NT](https://www.comap-control.com/products/controllers/paralleling-gen-set-controllers/inteligen/inteligen-nt/) |
 | Kohler APM603  | [Kohler_APM603.json](https://github.com/jgyates/genmon/blob/master/data/controller/Kohler_APM603.json) | https://powersystems.kohlerenergy.com/en/product/apm603|
+| MEBAY DCxx  (DC04-DC90) | [MEBAY_DCxx.json](https://github.com/jgyates/genmon/blob/master/data/controller/MEBAY_DCxx.json) | https://mebay.cn/#/index/product_display/list?sign=product_display&id=39&level=1&random=7|
 
 ## Remote Commands
 Some controllers have remote commands for things like resetting alarms and remotely starting and stopping the generator. In some cases this functionality has been added to the custom controller configuration. Some controllers, for example the ComAp controller, require these commands to be enabled by the user via the controller interface before they can be used. If remote commands do not work on your controller, the consult your controller documentation.
@@ -67,17 +68,19 @@ The file format is standard JSON format. The file can be validated using an onli
 
 The file contains a single JSON object. Within the objects are several other objects. Presently there are no nested objects past the first level objects supported. The high level objects supported are:
 
-* "controller_name" - The name displayed for the controller in the software
+* "controller_name" - *REQUIRED*. The name displayed for the controller in the software
 * “rated_max_output_power_kw" - This can be an Integer value. For example a 22kW system would use 22 for this value
 * “rated_nominal_voltage" - Integer value. This is typically 240 for US singled phase. For three phase put the maximum voltage of the combined phase. This value is used to set the gauge markings.
-* "rated_nominal_rpm” - Integer value, typically 1500, 1800, 3000 or 3600
-* "rated_nominal_freq" - Integer value. Typically 60 or 50
-* "nominal_battery_voltage" - Integer value. Typically 12 or 24
-* "generator_phase" - The phase of the generator (i.e. 1 or 3). This is an integer value
+* "rated_nominal_rpm” - *REQUIRED*. Integer value, typically 1500, 1800, 3000 or 3600
+* "rated_nominal_freq" - *REQUIRED*. Integer value. Typically 60 or 50
+* "nominal_battery_voltage" - *REQUIRED*. Integer value. Typically 12 or 24
+* "generator_phase" - *REQUIRED*. The phase of the generator (i.e. 1 or 3). This is an integer value
 * "holding_registers"  - an object of registers and the second parameter describing the register. The first parameter is the register address and must be a 4 digit hex values. At a minimum the second parameter must be an integer specifying the length of each register although additional information can be specified such as a text description of the register. Each register length must be multiples of 2. For additional data in the user interface the second parameter can be a nested object that contains "length" and "text". The "holding_registers" dict must contain all the holding registers that are read by the software. Registers that are written are not required to be in this object. If another object in the JSON file references a holding register to read, it must be defined in this object. These registers are read using the modbus read multiple register command (0x03). The modbus command to read input registers (0x04) can be used if the Advanced setting "Use Modbus FC4 instead of FC3" is enabled. 
 * "coil_registers" - an object of registers representing the registers of the modbus holding registers (modbus function 1). Coil register are implemented in the modbus standard as a binary value (on or off / 1 or zero). This object is formatted like "holding_registers". The only differences are that this object represents the modbus coil registers used and the length of each coil register must be 1. If another object in the JSON file references a coil register to read, it must be defined in this object. 
 * "input_registers" - an object of registers representing the registers of the modbus holding registers (modbus function 4). This object is formatted like "holding_registers". The only difference is that this object represents the modbus input registers used. If another object in the JSON file references an input register to read, it must be defined in this object. 
 * "settime" - This optional object allows the date and time to be written to the controller. Genmon can sync the controller time to the time on the system running genmon and optionally make changes for daylight savings time if enabled in the settings. This object contains a list named "command_sequence" that contains descriptions of the hour, minute, month, year, day along with what modbus registers should be written. See the [./genmon/data/controller/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/controller/Evolution_Liquid_Cooled.json) example for details.
+
+NOTE: holding_registers or input_registers or both are required.
 
 In addition to integer values the values of “rated_max_output_power_kw", “rated_nominal_voltage", "rated_nominal_rpm”, "rated_nominal_freq", "nominal_battery_voltage", and "generator_phase" can alternatively be a JSON object defining a register value (see examples in the repository). For example: 
 
@@ -132,18 +135,20 @@ The following JSON objects define logic conditions that can be performed on the 
 * "object_bit_index" - This allows a bit position of an integer to define a state. For a given object multiple states can be active. See the [./genmon/data/controller/ComAp.json](https://github.com/jgyates/genmon/blob/master/data/controller/ComAp.json) example for details.
 * signed16 or signed32 - These operators can be applied to a type "int" and will convert the integer to a signed 16 or 32 bit integer if the value is true. See the file [./genmon/data/controller/Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/controller/Power_Zone_410.json) 
 * "default" - For single logic operations or lists. If a condition is evaluated as false, or a list has a length of zero then this value is returned.true, otherwise the objects "text" field will be used.
+* "disable" - This is a JSON object that can be a member of a parent object. If the "disable" object evaluates to True then the parent object is disabled. The [MeBay controller](https://github.com/jgyates/genmon/blob/master/data/controller/MEBAY_DCxx.json) shows the use of this object
+* "filter" - This is a JSON object that can be a member of a parent object. If the "filter" object allows registers to be filterd for processing before being sent to genmon. The [MeBay controller](https://github.com/jgyates/genmon/blob/master/data/controller/MEBAY_DCxx.json) shows the use of this object.
 
 The following are the types of single condition lists (i.e. only one item in each list of objects is evaluated as true):
 
-* "switch_state" - Defines the conditions of the switch state.
+* "switch_state" - *REQUIRED*. Defines the conditions of the switch state.
 * "alarm_active" - (optional) Defines if an alarm is active. This is just an indicator if an alarm is active, not a specific alarm type.
 
 The following are the types of multiple condition lists (i.e. all true entries are included in the returned status):
-* "status" - This list of objects determines the data displayed on the Status page of the web interface.
-* "maintenance" - This list of objects determines the data displayed on the Maintenance page of the web interface.
-* "alarm_conditions" - Defines the different types of alarms.
+* "status" - *REQUIRED*. This list of objects determines the data displayed on the Status page of the web interface.
+* "maintenance" - *REQUIRED*. This list of objects determines the data displayed on the Maintenance page of the web interface.
+* "alarm_conditions" - *REQUIRED*. Defines the different types of alarms.
 * "generator_status" - Defines the generator status. This object is optional. For some controllers only switch_state and engine_state are needed.
-* "engine_state" - Defines the state of the engine.
+* "engine_state" - *REQUIRED*. Defines the state of the engine.
 
 Other types of objects:
 * "gauges" This list of objects defines the gauges displayed and the modbus values displayed.
@@ -160,7 +165,7 @@ Other types of objects:
 * "logs" - Optional. This object describes how the log registers are displayed on the Logs page in the user interface. See the file [./genmon/data/controller/Evolution_Liquid_Cooled.json](https://github.com/jgyates/genmon/blob/master/data/controller/Evolution_Liquid_Cooled.json) 
 * "identity" - Optional. This is a register used to help identify the controller with a unique signature in the modbus registers. See the file [./genmon/data/controller/Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/controller/Power_Zone_410.json) 
 * "maintenance_due" - Optional. This object will evaluate to a returned string if maintenance is due, otherwise it will return nothing. See the file [./genmon/data/controller/Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/controller/Power_Zone_410.json) 
-
+* "model" - This optional object allows for a customized (based on modbus registers) generator controller model string to be displayed within genmon. [MeBay controller](https://github.com/jgyates/genmon/blob/master/data/controller/MEBAY_DCxx.json) shows the use of this object.
 
 ***Outage log***: The outage log is enable if linevoltage, thresholdvoltage and pickupvoltage are defined.
 
