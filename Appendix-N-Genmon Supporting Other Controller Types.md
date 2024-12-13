@@ -18,7 +18,7 @@ Some controllers, like the Briggs and Stratton GC-1032 may required additional s
 | Generac PowerZone 410 Controller | [Power_Zone_410.json](https://github.com/jgyates/genmon/blob/master/data/controller/Power_Zone_410.json) | https://www.generac.com/Industrial/GeneracIndustrialPower/media/library/A0001371117.pdf |
 | ComAP Controller | [ComAp.json](https://github.com/jgyates/genmon/blob/master/data/controller/ComAp.json) | https://www.comap-control.com/products/controllers/ . Tested with [ComAP IG-NT](https://www.comap-control.com/products/controllers/paralleling-gen-set-controllers/inteligen/inteligen-nt/) |
 | Kohler APM603  | [Kohler_APM603.json](https://github.com/jgyates/genmon/blob/master/data/controller/Kohler_APM603.json) | https://powersystems.kohlerenergy.com/en/product/apm603|
-| MEBAY DCxx  (DC04-DC90) | [MEBAY_DCxx.json](https://github.com/jgyates/genmon/blob/master/data/controller/MEBAY_DCxx.json) | https://mebay.cn/#/index/product_display/list?sign=product_display&id=39&level=1&random=7|
+| MEBAY DCxx  (DC04-DC90) | [MEBAY_DCxx.json](https://github.com/jgyates/genmon/blob/master/data/controller/MEBAY_DCxx.json) | [MEBAY DC4x, DC5x, DC6x, DC7x, DC8x and DC9x](https://mebay.cn/#/index/product_display/list?sign=product_display&id=39&level=1&random=7)|
 
 ## Remote Commands
 Some controllers have remote commands for things like resetting alarms and remotely starting and stopping the generator. In some cases this functionality has been added to the custom controller configuration. Some controllers, for example the ComAp controller, require these commands to be enabled by the user via the controller interface before they can be used. If remote commands do not work on your controller, the consult your controller documentation.
