@@ -99,9 +99,9 @@ Application Settings 2:
 
 ![Application WiFi UART Settings 2](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/MEBAY_RS485/Application_WiFi_Uart_Settings2.png)
 
-Mode Settings:
+Mode Selection:
 
-![Mode Settings](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/MEBAY_RS485/Mode_selection.png)
+![Mode Selection](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/MEBAY_RS485/Mode_selection.png)
 
 STA Interface Settings:
 
