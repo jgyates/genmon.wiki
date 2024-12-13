@@ -90,15 +90,21 @@ When using a serial to TCP converter the setup will vary depending on the model 
 
 The following are screenshots of the Serial to TCP converters:
 
+Application Settings 1:
 ![Application WiFi UART Settings 1](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/MEBAY_RS485/Application_WiFi_Uart_Settings1.png)
 
+Application Settings 2:
 ![Application WiFi UART Settings 2](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/MEBAY_RS485/Application_WiFi_Uart_Settings2.png)
 
+Mode Settings:
 ![Mode Selection](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/MEBAY_RS485/Mode_selection.png)
 
+STA Interface Settings:
 ![STA Interface Settings](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/MEBAY_RS485/STA_Interface_Settings.png)
 
-![STA Interface Settings](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/MEBAY_RS485/WiFi_Settings_STA_Mode.png)
+WiFi Settings for STA Mode:
+![Wifi Settings for STA ModeSTA Interface Settings](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/MEBAY_RS485/WiFi_Settings_STA_Mode.png)
+
 
 Command used to test:
 
