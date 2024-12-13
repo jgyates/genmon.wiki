@@ -8,6 +8,8 @@ Beginning with genmon V1.17.0, to support other types of generator controllers t
 
 Some controllers, like the Briggs and Stratton GC-1032 may required additional settings to change on the controller. See [this page for more details](https://github.com/jgyates/genmon/wiki/Appendix-P-Briggs-and-Stratton-Controller-Information).
 
+Details on MEBAY setup can be found on [this page](https://github.com/jgyates/genmon/wiki/Appendix-R---MEBAY-Controller-with-RS-485).
+
 ## Currently Supported via the Custom Controller Interface:
 
 | Controller | JSON File | Description |

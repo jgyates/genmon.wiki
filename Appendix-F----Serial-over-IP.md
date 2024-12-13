@@ -56,4 +56,5 @@ The symptoms of this can be seen in genmon as timeout errors (on the Monitor pag
 * Additional Modbus Timeout (sec) - Try putting 5 or 10 in this setting
 * Minimum Outage Duration - Set to at least 4 seconds
 
-
+### Examples
+An example settings of using serial over TCP with genmon can be found on [this page](https://github.com/jgyates/genmon/wiki/Appendix-R---MEBAY-Controller-with-RS-485). Note that this example uses the non-default serial data rate.
