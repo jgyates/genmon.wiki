@@ -105,5 +105,6 @@ Command used to test:
      sudo ./genenv/bin/python3 ./OtherApps/modbusdump.py -i 192.168.1.143 -t 8899 -a 10 -s 4096 -e 4195
 
 
+*NOTE:* Note that the modbusdump.py program requires that genmon not be running. Note that the modbus address (-a 10) in the above command line is 10 hexadecimal, which matches the 16 decimal in the MEBAY controller setup. Your modbus address must match in the controller and genmon setting. The IP address and port number must match the serial to TCP converter settings. The IP and port number must also match the genmon settings on the Setting page in the web interface.
 
 
