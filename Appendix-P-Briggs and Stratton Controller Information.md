@@ -46,7 +46,6 @@ After genmon is installed per [Section 3.3](https://github.com/jgyates/genmon/wi
 Access the Advanced Settings menu by clicking the wrench in the top right corner twice, then configure the following:
 - Enter the Modbus slave address
 	*This is the Modbus Slave ID you obtained from the controller settings above
-- Enable "Use Modbus FC4 instead of FC3"
 - Controller Type "Custom"
 - Custom Controller Config File "Briggs_Stratton_GC-1032.json"
 - If you are using direct serial communications (not serial over TCP) you may need to set the Serial Parity setting on the Advanced Page to Even, depending on your controller setting.
