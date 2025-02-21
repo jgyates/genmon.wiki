@@ -581,7 +581,7 @@ The genmqtt.py program requires the paho-mqtt python library. The install script
 
 **Usage Notes**: If you enable the "Use Data for Calculations" option in the add on, this will import data for the following sensor types will be imported into genmon: 
 
-      fuel,power,current,ct1,ct2,voltageleg1, voltageleg2, ctpower1 and ctpower2
+      fuel,power,current,ct1,ct2,voltageleg1, voltageleg2, pressure, ctpower1 and ctpower2
 
 If you have this "Use Data for Calculations" enabled and one of the above types you may see additional gagues that duplicate an existing gague. You can disable one of the gauges by using the "Exclude Gauge" setting.
 
