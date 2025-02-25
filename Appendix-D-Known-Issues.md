@@ -25,7 +25,7 @@ For Evolution Controllers, some functionality, like active relays and sensors ar
 
 
 ### 6) ***Some 2008 and Earlier Residential Models***
-Some models from around 2008 have a controller that looks a lot like a Nexus controller, except they do not have the word "Nexus" on the front. [This picture](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/2008-PreNexusController.jpg) shows the controller. Testing has shown that these controllers respond over the serial link in a non-modbus compatible way. To support these controllers you must set "Modbus slave transmit address" on the advanced setting page in the web interface to value of 41.
+Some Generac models from around 2008 have a controller that looks a lot like a Nexus controller, except they do not have the word "Nexus" on the front. [This picture](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/2008-PreNexusController.jpg) shows the controller. Testing has shown that these controllers respond over the serial link in a non-modbus compatible way. To support these controllers you must set "Modbus slave transmit address" on the advanced setting page in the web interface to value of 41. Note that genmon labels these controllers as "Pre-Nexus" and they typically have an LCD screen. The pre-2008 models without an LCD screen and the absence of a molex connector have not been tested.
 
 ### 7) The outage log is supported for Evolution and Nexus controllers. 
 This is implemented by monitoring the utility voltage in the software. The software will look for the outage start and stop times and once the outage is complete the outage log will be updated. If the software or hardware is restarted during an outage the start time of the outage will be lost since the outage is only updated after the outage is over.
@@ -48,7 +48,7 @@ Once genmon is installed the python files can not be moved without manually upda
 ### 13) Nexus Frequency Reporting
 Some Nexus Liquid cooled models report the frequency differently. If your frequency is report incorrectly (half or doubled the expected value), try changing the "Use Nexus Legacy Frequency" setting on the advanced page.
 
-### 14) Nexus Quite Mode
+### 14) Nexus Quiet Mode
 Some Nexus firmware versions may reset the Quiet Mode Exercise settings if you change the exercise time and date via genmon. Setting quiet mode on Nexus controllers is not supported by genmon.
 
 ### 15) Evolution 2.0 Encryption
