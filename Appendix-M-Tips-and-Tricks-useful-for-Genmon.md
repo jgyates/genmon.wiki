@@ -130,6 +130,8 @@ Thanks to @mac1-131 for the following info. A discussion thread on other email s
 16. Click the Test Email Settings button, you should receive a test email
 17. Click the Save link at the bottom of the page, Genmon will restart and you should get an email in a couple minutes saying that Genmon was started
 
+Also, you can setup application passwords for your account [here](https://myaccount.google.com/apppasswords).
+
 ### Setting up Inbound Emails to Send Generator Commands
 
 1. In Genmon Settings, just turn it on and imap.gmail.com is fine, and the default folders are fine
