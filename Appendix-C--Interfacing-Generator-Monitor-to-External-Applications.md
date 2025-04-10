@@ -138,3 +138,11 @@ Similar to the above method, this approach allows you to extend genmon by monito
             return
 
 **NOTE**: This interface does not allow commands to be changed, only monitored.
+
+## Adding Buttons to the Maintenance page
+
+To add buttons to the Maintenance page you can create a JSON formatted file formatted as described [here](https://github.com/jgyates/genmon/wiki/Appendix-N-Genmon-Supporting-Other-Controller-Types#buttons). Then place the file in the ~./genmon/data/commands folder and add the base file name (i.e. filname.json) in the /etc/genmon/genmon.conf file like this:
+
+     import_buttons=myfilename.json
+
+You can import multiple files by separating the file names with a comma. An example is shown [here](https://github.com/jgyates/genmon/blob/master/data/commands/example_button.json)
