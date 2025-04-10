@@ -21,6 +21,7 @@ Details on MEBAY setup can be found on [this page](https://github.com/jgyates/ge
 | ComAP Controller | [ComAp.json](https://github.com/jgyates/genmon/blob/master/data/controller/ComAp.json) | https://www.comap-control.com/products/controllers/ . Tested with [ComAP IG-NT](https://www.comap-control.com/products/controllers/paralleling-gen-set-controllers/inteligen/inteligen-nt/) |
 | Kohler APM603  | [Kohler_APM603.json](https://github.com/jgyates/genmon/blob/master/data/controller/Kohler_APM603.json) | https://powersystems.kohlerenergy.com/en/product/apm603|
 | MEBAY DCxx  (DC04-DC90) | [MEBAY_DCxx.json](https://github.com/jgyates/genmon/blob/master/data/controller/MEBAY_DCxx.json) | [MEBAY DC4x, DC5x, DC6x, DC7x, DC8x and DC9x](https://mebay.cn/#/index/product_display/list?sign=product_display&id=39&level=1&random=7)|
+| SmartGen HGM40x0 | [SmartGen_HGM4000.json](https://github.com/jgyates/genmon/blob/master/data/controller/SmartGen_HGM4000.json) | [SmartGen HGM40x0 Series](https://www.smartgen-america.com/catalog/products/genset-controllers/)|
 
 ## Remote Commands
 Some controllers have remote commands for things like resetting alarms and remotely starting and stopping the generator. In some cases this functionality has been added to the custom controller configuration. Some controllers, for example the ComAp controller, require these commands to be enabled by the user via the controller interface before they can be used. If remote commands do not work on your controller, the consult your controller documentation.
