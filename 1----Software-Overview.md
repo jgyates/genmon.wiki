@@ -1148,10 +1148,14 @@ Command Line Options:
       -b  Stop bits. If omitted 1 stop bit, if present use 1.5 stop bits
       -x  Omit for no parity. -x 1 for odd parity, -x 2 for even parity
       -w  write this value to register instead of read. Start register is used as register
-      -c  read coils (bits) instead of holding register
+      -c  read or write coils (bits) instead of holding register (modbu fuction 0x01 and 0x0f)
       -i  IP address if modbus over TCP is used
       -t  TCP port if modbus over TCP is used
       -m  Use Modbus TCP, if omitted and IP and port provided then use Modbus RTU over TCP
-      -f  use modbus function 4 instead of function 3 to read input registers insteae of holding registers
+      -n  read input registers instead of holding registers (modbus fuction 0x04)
+      -u  use single register writes for holding (modbus function 0x06) and coil writes (modbus fuction 0x05)
+
+     Default read and write use holding registers (modbus fuction 0x03 and 0x10)
+
 
 This program is primarly used to read the modbus registers when trying to add a custom controller support for an unsupported generator controller.
