@@ -624,6 +624,17 @@ genemail2sms.py is a python program that will send short messages when the gener
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
+## gencentriconnect.py (optional)
+
+gencentriconnect.py is a python program that will retrieve tank data from www.centriconnect.com and integrate it with genmon. The program is configured by copying the file gencentriconnect.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
+
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gencentriconnect.conf)
+
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+
+Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
+
+
 ## gentankutil.py (optional)
 
 gentankutil.py is a python program that will retrieve tank data from www.tankutility.com and integrate it with genmon. The program is configured by copying the file gentankutil.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
