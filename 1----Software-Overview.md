@@ -634,6 +634,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
 
+Note: genmon supports only one type of external fuel sensor. This add on should not be enable if any of the other external tank sensors add on programs are used.
 
 ## gentankutil.py (optional)
 
@@ -646,6 +647,8 @@ To support two tanks, add the value "tank_name_2" to the config file. This must 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
 Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
+
+Note: genmon supports only one type of external fuel sensor. This add on should not be enable if any of the other external tank sensors add on programs are used.
 
 ## gentankdiy.py (optional)
 
@@ -670,6 +673,9 @@ By default this will modify the file /etc/genmon/gentankdiy.py however you can s
 To use the DIY2TankSensorCalibrate.py program you need the tank gauge connected to your raspberry pi (not on the tank yet) and DIY2TankSensorCalibrate will ask you (options 3 and 4) to move the tank gauge dial pointer to specific places.  This can easily be done by holding a small magnet near the dial and moving it around until you get the tank gauge dial pointer pointing to the desired setting. The program will update the cofig file with the appropriate settings.
 
 Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
+
+Note: genmon supports only one type of external fuel sensor. This add on should not be enable if any of the other external tank sensors add on programs are used.
+
 
 ## genalexa.py (optional)
 
