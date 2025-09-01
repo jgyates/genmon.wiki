@@ -43,7 +43,7 @@ If you have setup secure http with a username and password you can login like th
         #print r.text
         # get the status data via the same session we used to login
         r = session.get(url + "/cmd/status_json")
-        print r.text
+        print(r.text)
     except Exception as e1:
         print ("Error: " + str(e1))
 
