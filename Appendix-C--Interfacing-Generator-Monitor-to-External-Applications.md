@@ -69,6 +69,9 @@ If you enter the url with your ip address in your browser you will see the outpu
 
          curl http://192.168.1.10:8000/cmd/status_json
 
+Note that if you are using secure http (HTTPS) with a username and password, normally you would use curl with the -u
+option however this does not currently work with the javascript based login for genmon so the python method is recommended.
+
 ## Extend genserv.py
 
 You can also extend the server urls provided by the internal web server (Flask server).
