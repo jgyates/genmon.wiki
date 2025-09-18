@@ -135,7 +135,7 @@ Also, you can setup application passwords for your account [here](https://myacco
 ### Setting up Inbound Emails to Send Generator Commands
 
 1. In Genmon Settings, just turn it on and imap.gmail.com is fine, and the default folders are fine
-2. You must create those folders in the Gmail account yourself, and create a filter to move received emails to that folder. Be advised Gmail now calls folders "Labels" so your are actually working with Labels in Gmail
+2. You must create those folders in the Gmail account yourself, and create a filter to move received emails to that folder (see below for filter info). Be advised Gmail now calls folders "Labels" so your are actually working with Labels in Gmail
 3. Go to Gmail for that account, and on the left side click the + next to Labels
 4. Create a Label called Generator and do not nest it under any other labels. By default, IMAP access for this folder will be on
 5. Click the + again, and create another label, nest it under Generator, and call it Processed
@@ -148,4 +148,9 @@ Also, you can setup application passwords for your account [here](https://myacco
 12. Send a test email from any email address to your Gmail email address you set this up on with generator: status in the subject line and you should get a response. The email does not need any text, just the subject line
 13. You can now use the rest of the commands as shown in the wiki, or send generator: help for a list of commands
 
- 
+ ### Creating an email filter to use with inbound email commands
+ If you enabled inbound email with genmon it is recommended to setup an email filter to preven genmon from scanning all of your email. Ideally you only want it to scan specific emails and this filter is inteneded to identify which ones. You can create an email filter within the web setting of Gmail or other mail services. A good filter would have these criteria:
+
+ 1) Limit the to fields to prevent other accounts from sending commands
+ 2) Limit the from filed to prevent email spoofed / SPAM from getting processed 
+ 3) Make the filter check for the presence of "generator:" in the subject. Make sure the colon is included as leaving this off could trigger other emails (possibly from genmon) to be triggered as a command email.
