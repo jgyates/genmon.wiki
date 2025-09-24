@@ -10,15 +10,15 @@ The Advanced Settings page can be accessed by clicking the gear in the upper rig
 
 An example setup with the H-100 controller is shown [here](https://github.com/jgyates/genmon/issues/889).
 
-The default configuration of the software supports the Evolution and Nexus controllers. To enable support for the H-100 or G-Panel Controller modify your /etc/genmon.conf file in the following way. Note that you can modify these parameters on the advanced page (click the icon in the upper right corner of the web interface twice for the advanced page).
+The default configuration of the software supports the Evolution and Nexus controllers. To enable support for the H-100 or G-Panel Controller modify your /etc/genmon/genmon.conf file in the following way. Note that you can modify these parameters on the advanced page (click the icon in the upper right corner of the web interface twice for the advanced page).
 
-***NOTE:  The following two parameters needed for the H-100 controller can be modified via the Advanced settings page. To access the Advanced Settings page, double click the gear icon in the upper right of the web interface.***
+***NOTE:  The following two parameters needed for the H-100 controller can be modified via the Advanced settings page. To access the Advanced Settings page, double click the gear icon in the upper right of the web interface.*** The Advanced settings page is the recommended method to modify these settings.
 
-***Change the Modbus address used*** - The modbus address used by the software can be changed in the /etc/genmon.conf file or on the advanced page. The default value is the address used by the Evolution and Nexus controllers so this parameter will need to be changed. The H-100 has a configurable modbus slave address, the default is 100 decimal ( 64 hex). Change the following entry in the configuration file:
+***Change the Modbus address used*** - The modbus address used by the software can be changed in the /etc/genmon/genmon.conf file or on the advanced page. The default value is the address used by the Evolution and Nexus controllers so this parameter will need to be changed. The H-100 has a configurable modbus slave address, the default is 100 decimal ( 64 hex). Change the following entry in the configuration file:
 
     address = 64
 
-***Enable the H-100 support*** - To enable the support for the H-100 controller, modify the following entry to your /etc/genmon.conf file or change this value from the advanced page in the web interface.
+***Enable the H-100 support*** - To enable the support for the H-100 controller, modify the following entry to your /etc/genmon/genmon.conf file or change this value from the advanced page in the web interface.
 
     controllertype = h_100
 
