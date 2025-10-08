@@ -149,8 +149,10 @@ Also, you can setup application passwords for your account [here](https://myacco
 13. You can now use the rest of the commands as shown in the wiki, or send generator: help for a list of commands
 
  ### Creating an email filter to use with inbound email commands
- If you enabled inbound email with genmon it is recommended to setup an email filter to preven genmon from scanning all of your email. Ideally you only want it to scan specific emails and this filter is inteneded to identify which ones. You can create an email filter within the web setting of Gmail or other mail services. A good filter would have these criteria:
+ If you enabled inbound email with genmon it is recommended to setup an email filter to prevent genmon from scanning all of your email. Ideally you only want it to scan specific emails and this filter is intended to identify which ones. You can create an email filter within the web setting of Gmail or other mail services. A good filter would have these criteria:
 
  1) Limit the to fields to prevent other accounts from sending commands
  2) Limit the from filed to prevent email spoofed / SPAM from getting processed 
  3) Make the filter check for the presence of "generator:" in the subject. Make sure the colon is included as leaving this off could trigger other emails (possibly from genmon) to be triggered as a command email.
+
+ Note: When creating folder (label) names keep in mind that the names are case sensitive. 
