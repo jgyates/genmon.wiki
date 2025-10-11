@@ -1037,6 +1037,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 To use the mopeka pro sensor with genmon the python bleson library (this is installed with the install script) must be installed and your system must have a compatible Bluetooth controller.
 
 ***NOTE***: The install script will install both the bleson library and the fluids python library. Both are requried and this plug in will not work unless you have them installed. 
+***NOTE***: As of version 1.19.07 the install script will not automatically install the fluids library. If you want to use this add on you must install this library manually. You can post a question to the discusstion thread if you do not know how to do this.
 
 There are two additional programs that are need to be used before you can successfully use the sensor, /genmon/OtherApps/mopeka_utility.py and [/genmon/OtherApps/serialconfig.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsserialconfigpy-optional).
 
