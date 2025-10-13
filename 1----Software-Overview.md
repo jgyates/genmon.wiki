@@ -571,6 +571,9 @@ The MQTT last will and testament topic is "generator/client_status" and the vali
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
+You are using genmon MQTT with Home Assistant, [this page](https://github.com/jterrace/genmon-ha-yaml) has information compiled by @jterrace.
+
+
 ## genmqttin.py (optional)
 
 genmqttin.py is a python program that allow data to be imported from an MQTT broker into genmon. MQTT is a messaging standard frequently used in Home Automation application like Home Assistant and others. The program is configured by copying the file genmqttin.conf into the /etc/genmon/ directory and modifying the file to match your system and MQTT server settings. 
