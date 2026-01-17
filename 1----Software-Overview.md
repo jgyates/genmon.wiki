@@ -633,6 +633,24 @@ gencentriconnect.py is a python program that will retrieve tank data from www.ce
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gencentriconnect.conf)
 
+## genhomeassistant.py (optional)
+
+genhomeassistant.py is a python program that will providing native Home Assistant integration via MQTT Discovery protocol allowing Genonn integration with [Home Assistant](https://www.home-assistant.io/). The program is configured by copying the file genhomeassistant.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
+
+Note:
+  * Currently this add on only works with Evoution or Nexus controllers.
+  * Entities are automatically created in Home Assistant without manual YAML configuration
+  * Only creates entities for sensors that have actual data from genmon (avoids placeholder entities)
+
+Features
+  * Auto-discovery of sensors, binary sensors, buttons, and switches
+  * Supports all Generac controller types (Evolution, Nexus, H-100, PowerZone)
+  * Includes remote control buttons (Start, Stop, Start & Transfer, Exercise)
+  * Real-time sensor updates via MQTT state topics
+  * Smart filtering - skips sensors without data (e.g., current/power sensors on controllers without CTs)
+
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genhomeassistant.conf)
+
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
 Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
