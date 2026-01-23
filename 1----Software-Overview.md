@@ -657,23 +657,23 @@ Before enabling this addon, ensure your Home Assistant MQTT integration is prope
     Enable via the genmon web interface: Settings -> Add Ons -> genhomeassistant
 
 ### Features
-    * Auto-discovery of sensors, binary sensors, buttons, and switches in Home Assistant
-    * Supports all Generac controller types (Evolution, Nexus, H-100, PowerZone, Custom)
-    * Remote control buttons (Start, Stop, Start & Transfer, Exercise, Set Generator Time)
-    * Quiet Mode switch
-    * Real-time sensor updates via MQTT state topics
-    * Smart filtering - only creates entities for sensors that have actual data from genmon
-    * Automatic stale entity cleanup when entity IDs change between versions
+* Auto-discovery of sensors, binary sensors, buttons, and switches in Home Assistant
+* Supports all Generac controller types (Evolution, Nexus, H-100, PowerZone, Custom)
+* Remote control buttons (Start, Stop, Start & Transfer, Exercise, Set Generator Time)
+* Quiet Mode switch
+* Real-time sensor updates via MQTT state topics
+* Smart filtering - only creates entities for sensors that have actual data from genmon
+* Automatic stale entity cleanup when entity IDs change between versions
 
 ### Upgrading Between Versions
 When upgrading genmon, entity IDs may change between versions. Stale entities are now automatically cleaned up on restart. If you see duplicate or stale entities:
 
-    * Go to Home Assistant: Settings -> Devices & Services -> MQTT -> Devices
-    * Find the "Generator" device and click on it
-    * Delete any stale or duplicate entities manually if needed
-    * Restart genmon (not Home Assistant) to recreate entities:
+* Go to Home Assistant: Settings -> Devices & Services -> MQTT -> Devices
+* Find the "Generator" device and click on it
+* Delete any stale or duplicate entities manually if needed
+* Restart genmon (not Home Assistant) to recreate entities:
 
-        sudo ./genmon/startgenmon.sh restart
+    sudo ./genmon/startgenmon.sh restart
 
 ### Troubleshooting - Entities Not Appearing in Home Assistant
 
