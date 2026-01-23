@@ -654,9 +654,10 @@ Before enabling this addon, ensure your Home Assistant MQTT integration is prope
     * The default is homeassistant - only change this if you've customized it in HA
 
 ### Enabling the Addon
-    Enable via the genmon web interface: Settings -> Add Ons -> genhomeassistant
+Enable via the genmon web interface: Settings -> Add Ons -> genhomeassistant
 
 ### Features
+
 * Auto-discovery of sensors, binary sensors, buttons, and switches in Home Assistant
 * Supports all Generac controller types (Evolution, Nexus, H-100, PowerZone, Custom)
 * Remote control buttons (Start, Stop, Start & Transfer, Exercise, Set Generator Time)
@@ -673,24 +674,24 @@ When upgrading genmon, entity IDs may change between versions. Stale entities ar
 * Delete any stale or duplicate entities manually if needed
 * Restart genmon (not Home Assistant) to recreate entities:
 
-    sudo ./genmon/startgenmon.sh restart
+        sudo ./genmon/startgenmon.sh restart
 
 ### Troubleshooting - Entities Not Appearing in Home Assistant
 
 If entities are not appearing in Home Assistant after enabling this addon:
 
-    1) Verify the addon is running: Check genmon's Add Ons page or run ps aux | grep genhomeassistant
-    2) Verify MQTT Discovery is enabled in Home Assistant:
-        Settings -> Devices & Services -> MQTT -> Configure
-        Ensure "Enable discovery" is checked
-    3) Check that discovery prefix matches:
-        The discovery_prefix in /etc/genmon/genhomeassistant.conf must match your Home Assistant MQTT configuration
-        Default is homeassistant for both
-    4) Check add on logs for errors:
+1) Verify the addon is running: Check genmon's Add Ons page or run ps aux | grep genhomeassistant
+2) Verify MQTT Discovery is enabled in Home Assistant:
+    Settings -> Devices & Services -> MQTT -> Configure
+    Ensure "Enable discovery" is checked
+3) Check that discovery prefix matches:
+    The discovery_prefix in /etc/genmon/genhomeassistant.conf must match your Home Assistant MQTT configuration
+    Default is homeassistant for both
+4) Check add on logs for errors:
 
         tail -f /var/log/genhomeassistant.log
 
-    5) Restart genmon after any configuration changes:
+5) Restart genmon after any configuration changes:
 
         sudo ./genmon/startgenmon.sh restart
 
