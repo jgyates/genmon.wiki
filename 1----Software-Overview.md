@@ -635,27 +635,68 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 ## genhomeassistant.py (optional)
 
-genhomeassistant.py is a python program that will providing native Home Assistant integration via MQTT Discovery protocol allowing Genonn integration with [Home Assistant](https://www.home-assistant.io/). The program is configured by copying the file genhomeassistant.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
+genhomeassistant.py is a genmon addon that provides native [Home Assistant](https://www.home-assistant.io/) integration via the MQTT Discovery protocol. Entities are automatically created and values published in Home Assistant without manual YAML configuration.
 
-Note:
-  * Currently this add on only works with Evoution or Nexus controllers.
-  * Entities are automatically created in Home Assistant without manual YAML configuration
-  * Only creates entities for sensors that have actual data from genmon (avoids placeholder entities)
+Important Clarification: This is a genmon addon that runs on your genmon server - it is NOT a Home Assistant addon or HACS integration. You enable it through genmon's configuration, not through Home Assistant.
 
-Features
-  * Auto-discovery of sensors, binary sensors, buttons, and switches
-  * Supports all Generac controller types (Evolution, Nexus, H-100, PowerZone)
-  * Includes remote control buttons (Start, Stop, Start & Transfer, Exercise)
-  * Real-time sensor updates via MQTT state topics
-  * Smart filtering - skips sensors without data (e.g., current/power sensors on controllers without CTs)
+Note: This addon is different from genmqtt.py. genhomeassistant.py publishes MQTT Discovery messages so Home Assistant automatically creates entities. You do NOT need to manually configure MQTT sensors in Home Assistant when using this addon.
+
+### Prerequisites - Home Assistant MQTT Setup
+Before enabling this addon, ensure your Home Assistant MQTT integration is properly configured:
+
+1) MQTT integration must be installed and configured in Home Assistant
+2) MQTT Discovery must be ENABLED:
+    * Go to: Settings -> Devices & Services -> MQTT -> Configure
+    * Ensure "Enable discovery" is checked
+    * See: [MQTT Discovery Documentation](https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery)
+3) Discovery prefix must match (default: homeassistant):
+    * The discovery_prefix setting in /etc/genmon/genhomeassistant.conf must match what's configured in Home Assistant
+    * The default is homeassistant - only change this if you've customized it in HA
+
+### Enabling the Addon
+    Enable via the genmon web interface: Settings -> Add Ons -> genhomeassistant
+
+### Features
+    * Auto-discovery of sensors, binary sensors, buttons, and switches in Home Assistant
+    * Supports all Generac controller types (Evolution, Nexus, H-100, PowerZone, Custom)
+    * Remote control buttons (Start, Stop, Start & Transfer, Exercise, Set Generator Time)
+    * Quiet Mode switch
+    * Real-time sensor updates via MQTT state topics
+    * Smart filtering - only creates entities for sensors that have actual data from genmon
+    * Automatic stale entity cleanup when entity IDs change between versions
+
+### Upgrading Between Versions
+When upgrading genmon, entity IDs may change between versions. Stale entities are now automatically cleaned up on restart. If you see duplicate or stale entities:
+
+    * Go to Home Assistant: Settings -> Devices & Services -> MQTT -> Devices
+    * Find the "Generator" device and click on it
+    * Delete any stale or duplicate entities manually if needed
+    * Restart genmon (not Home Assistant) to recreate entities:
+
+        sudo ./genmon/startgenmon.sh restart
+
+### Troubleshooting - Entities Not Appearing in Home Assistant
+
+If entities are not appearing in Home Assistant after enabling this addon:
+
+    1) Verify the addon is running: Check genmon's Add Ons page or run ps aux | grep genhomeassistant
+    2) Verify MQTT Discovery is enabled in Home Assistant:
+        Settings -> Devices & Services -> MQTT -> Configure
+        Ensure "Enable discovery" is checked
+    3) Check that discovery prefix matches:
+        The discovery_prefix in /etc/genmon/genhomeassistant.conf must match your Home Assistant MQTT configuration
+        Default is homeassistant for both
+    4) Check add on logs for errors:
+
+        tail -f /var/log/genhomeassistant.log
+
+    5) Restart genmon after any configuration changes:
+
+        sudo ./genmon/startgenmon.sh restart
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genhomeassistant.conf)
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
-
-Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
-
-Note: genmon supports only one type of external fuel sensor. This add on should not be enable if any of the other external tank sensors add on programs are used.
 
 ## gentankutil.py (optional)
 
