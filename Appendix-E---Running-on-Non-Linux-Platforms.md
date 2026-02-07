@@ -21,7 +21,7 @@ Also, the log files, by default are written to /var/log. To change the location 
 
 While the software has not been tested on non Linux platforms, since it is python it should run OK. If you attempt this feel free to open and issue if you have any problems or let me know via opening and issue if you are successful.
 
-# Windows
+## Windows
 
 There have been some additions to the project to allow it to run on windows however Windows is not officially supported as the windows platform is not included in the regular development testing. I am open to support this further however it would rely on community support for testing.
 
@@ -88,7 +88,7 @@ Make any other changes to the genmon.conf file that may be needed, for example t
     .\OtherApps\win\startgenmon.bat start -c c:\Users\Jason\project\config\
 
 
-# Unhandled Things / Known Issues with Genmon on Windows:
+### Unhandled Things / Known Issues with Genmon on Windows:
 1) starting genmon on boot. The install script does not modify the Windows system ot start genmon on every boot. You can use the command listed above to do that.
 2) genmon attempts to restart after a software update is applied. The restart does not always work in my testing. You milage may vary.
 3) Windows firewall blocks external access to web site to the genmon web server that show the generator status. You can access it localy or modify the Windows security settings to allow the web interface to be accessible to other computers. Exposing genmon to the internet is not recommended. If you want access outside or your local network then a VPN is recommended.
