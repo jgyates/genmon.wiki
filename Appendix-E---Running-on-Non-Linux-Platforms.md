@@ -27,69 +27,69 @@ There have been some additions to the project to allow it to run on windows howe
 
 Here is a rough guide to getting up and running on windows:
 
-    Note: in the steps below the c:\Users\testuser directory would be different on your specific system.
+Note: in the steps below the c:\Users\testuser directory would be different on your specific system.
 
-    1) Install git for windows
-    2) Install python for windows
-        Ensure that all paths used do not have spaces as this can cause issues with python
-        Modify the PATH system variable for so the python program can be executed from the command prompt
-            sysdm.cpl -> Advanced -> Environment Varialbes -> User Variables
-            %USERPROFILE%\AppData\Local\Programs\Python\Python313 needs to be before %USERPROFILE%\AppData\Local\Microsoft\WindowsApps
-    3) Create a file structure similar to this to host the genmon project. Any thing above the testuser folder can change, it just needs to be in folders without spaces. I used this:
+1) Install git for windows
+2) Install python for windows
+    * Ensure that all paths used do not have spaces as this can cause issues with python
+    * Modify the PATH system variable for so the python program can be executed from the command prompt
+        - sysdm.cpl -> Advanced -> Environment Varialbes -> User Variables
+        - %USERPROFILE%\AppData\Local\Programs\Python\Python313 needs to be before %USERPROFILE%\AppData\Local\Microsoft\WindowsApps
+3) Create a file structure similar to this to host the genmon project. Any thing above the testuser folder can change, it just needs to be in folders without spaces. I used this:
 
-        c:\Users\testuser\project.          Base folder for project
-        c:\Users\testuser\project\config    Folder to hold working copy of config files
-        c:\Users\testuser\project\logs      Folder for logs
+    c:\Users\testuser\project.          Base folder for project
+    c:\Users\testuser\project\config    Folder to hold working copy of config files
+    c:\Users\testuser\project\logs      Folder for logs
 
-    The genmon source will be in ./project/genmon but git will create that folder in the steps below.
+The genmon source will be in ./project/genmon but git will create that folder in the steps below.
 
-    4) cd in to c:\Users\testuser\project and type
+4) cd in to c:\Users\testuser\project and type
 
-        git clone https://github.com/jgyates/genmon.git
+    git clone https://github.com/jgyates/genmon.git
 
-    5) Then cd in to c:\Users\testuser\genmon and type:
+5) Then cd in to c:\Users\testuser\genmon and type:
 
-        .\OtherApps\win\genmonmaint.bat -i -c c:\Users\testuser\project\config\
+    .\OtherApps\win\genmonmaint.bat -i -c c:\Users\testuser\project\config\
     
-        This will launch the windows install script. You will be prompted to ask a couple of questions. In most cases you want yes for all questions.
+This will launch the windows install script. You will be prompted to ask a couple of questions. In most cases you want yes for all questions.
 
-    6) Once the script is complete, edit the file c:\Users\testuser\project\config\genmon.conf 
+6) Once the script is complete, edit the file c:\Users\testuser\project\config\genmon.conf 
 
-        change the logfilelocation from
+Change the logfilelocation from
 
-            loglocation = /var/log/
+    loglocation = /var/log/
 
-        to
+to
 
-            loglocation = c:/Users/testuser/project/logs/
+    loglocation = c:/Users/testuser/project/logs/
 
-        change the outage log setting from:
+Change the outage log setting from:
 
-            # outagelog = /etc/genmon/outage.txt
+    # outagelog = /etc/genmon/outage.txt
     
-        to
+to
 
-            outagelog = c:/Users/testuser/project/config/outage.txt
+    outagelog = c:/Users/testuser/project/config/outage.txt
 
-        change
-     
-            # kwlog=
+Change
 
-        to 
+    # kwlog=
 
-            kwlog=c:\Users\testuser\project\logs\kwlog.txt
+to 
 
-        NOTE: the path needs to use '/' instead of '\' to make python happy
+    kwlog=c:\Users\testuser\project\logs\kwlog.txt
+
+NOTE: the path needs to use '/' instead of '\' to make python happy
     
-        Make any other changes to the genmon.conf file that may be needed, for example the serial or serial over IP settings.
+Make any other changes to the genmon.conf file that may be needed, for example the serial or serial over IP settings.
 
-    7) From the genmon folder, type:
+7) From the genmon folder, type:
 
     .\OtherApps\win\startgenmon.bat start -c c:\Users\Jason\project\config\
 
 
-Unhandled Things / Known Issues:
+# Unhandled Things / Known Issues with Genmon on Windows:
 1) starting genmon on boot. The install script does not modify the Windows system ot start genmon on every boot. You can use the command listed above to do that.
-2) genmon attempts to restart after a software update is applied. The restart does not always work in my testing.
-3) Windows firewall blocks external access to web site to the genmon web server that show the generator status. You can access it localy or modify the Windows security settings to allow the web interface to be accessable to other computers. Exposing genmon to the internet is not recommended. If you want access outside or your local network then a VPN is recommended.
+2) genmon attempts to restart after a software update is applied. The restart does not always work in my testing. You milage may vary.
+3) Windows firewall blocks external access to web site to the genmon web server that show the generator status. You can access it localy or modify the Windows security settings to allow the web interface to be accessible to other computers. Exposing genmon to the internet is not recommended. If you want access outside or your local network then a VPN is recommended.
 
