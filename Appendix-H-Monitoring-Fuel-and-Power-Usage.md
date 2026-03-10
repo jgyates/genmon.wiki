@@ -13,7 +13,7 @@ When you run your generator you should see the software report that your fuel in
 
 Fuel consumption is not currently supported on Liquid Cooled Natural Gas generators.
 
-On the advanced settings page (click the icon in the upper left twice for advanced settings) you can set the "Subtract Fuel" parameter to subtract from the fuel level reported in the tank to allow for estimating fuel levels on tank was that was not full when the software was initially setup.
+On the advanced settings page you can set the "Subtract Fuel" parameter to subtract from the fuel level reported in the tank to allow for estimating fuel levels on tank was that was not full when the software was initially setup.
 
 Also on the advanced settings page, the is a setting named "Estimated Load". This value is a decimal representation (e.g. 0.50 = 50%) of the generator load assumed when calculating the remaining run time until the tank is empty.
 

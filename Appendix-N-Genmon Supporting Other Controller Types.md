@@ -1,6 +1,6 @@
 # Genmon Supporting Other Controller Types
 
-Beginning with genmon V1.17.0, to support other types of generator controllers the software supports an extensible architecture that will allow for additional controllers to be defined in a JSON format file based on modbus registers and numeric and bit definitions within the modbus registers. If new controllers are defined, please submit them to the project. New JSON files can be added to genmon/data/controllers and the advanced settings page will display them as a configuration option. Double click the gear icon in the upper right of the web interface to access the Advanced Settings page. To use an existing custom controller:
+Beginning with genmon V1.17.0, to support other types of generator controllers the software supports an extensible architecture that will allow for additional controllers to be defined in a JSON format file based on modbus registers and numeric and bit definitions within the modbus registers. If new controllers are defined, please submit them to the project. New JSON files can be added to genmon/data/controllers and the advanced settings page will display them as a configuration option. To use an existing custom controller:
 
 1) Set "Controller Type" to "custom" on the Advanced Settings page
 2) Select the custom controller type from the "Custom Controller Config File" setting on the Advanced Settings page
@@ -41,7 +41,7 @@ Using this information you can create a JSON format file that can be added to th
     controllertype = custom
     import_config_file = filename.json
 
-where filename.json is a JSON formatted file (see below) in the genmon/data/controller directory. **Note**: These values can be set from the advanced settings page. Double click the gear icon in the web interface to access the advanced settings page.
+where filename.json is a JSON formatted file (see below) in the genmon/data/controller directory. **Note**: These values can be set from the advanced settings page. 
 
 ## The Process of Creating a New Controller Support within Genmon
 
@@ -61,7 +61,7 @@ To facilitate communication differences is some controllers the following settin
 * Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_baud_rate' and set it to the desired baud rate (e.g. serial_baud_rate=11520)
 * Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_parity' and set it to 1 for odd parity and 2 for even parity. Remove the entry for no parity 
 * Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_one_point_five_stop_bits' and set it to True to use 1.5 stop bits. Remove the entry or set it to False for 1 stop bit
-* Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_rate' and set it to the serial data rate (i.e. 115200, 19200, etc_ if using serial communications (not TCP). Only do this if the rate is something other than 9600 baud. The default rate is 9600. You can also change this setting on the Advanced Settings Page of the web interface (double click the gear icon to access Advanced Setting)
+* Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_rate' and set it to the serial data rate (i.e. 115200, 19200, etc_ if using serial communications (not TCP). Only do this if the rate is something other than 9600 baud. The default rate is 9600. You can also change this setting on the Advanced Settings Page of the web interface.
 
 ## JSON File Syntax
 

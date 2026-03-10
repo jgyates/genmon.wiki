@@ -50,7 +50,7 @@ When using serial over TCP, especially over WiFi with a less than perfect signal
 
 This problem is exists because the modbus protocol does not have a built in timeout or packet cancelation method and wifi is an inherently noisy medium.
 
-The symptoms of this can be seen in genmon as timeout errors (on the Monitor page), invalid random short outages (only a few seconds long) being reported by genmon and other short lived anomalies. The best solution is to improve your wifi signal quality. If that is not possible you can mitigate this problem with changes to the following settings. On the Advanced Settings Page (double click the gear icon in the upper right for the Advanced Settings Page) and modify these settings:
+The symptoms of this can be seen in genmon as timeout errors (on the Monitor page), invalid random short outages (only a few seconds long) being reported by genmon and other short lived anomalies. The best solution is to improve your wifi signal quality. If that is not possible you can mitigate this problem with changes to the following settings. On the Advanced Settings Page and modify these settings:
 
 * Minimum Outage Duration - outage must be x seconds (put around 10 sec)
 * Additional Modbus Timeout (sec) - Try putting 5 or 10 in this setting
