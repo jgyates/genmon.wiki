@@ -22,6 +22,39 @@ If there are any questions regarding how to interface to genmon, feel free to op
 ## Displaying External Information in the Web UI
 The Generator Monitor can display end user data on the Monitor page in the Web Interface. Data is imported into the Generator Monitor by storing JSON formatted data in a file named "userdefined.json" in the genmon directory. The directory can be changed via the advanced settings. For example you could create a python program that will read the pi's GPIO pins every 5 seconds. If the GPIO changed the program could re-write the userdefined.json file to show the GPIO status.
 
+The format of the JSON file can be any valid JSON however for optimal visibility it is best to format the data in this way:
+
+    {
+        "Energy Monitor": [
+            {
+                "EmonCMS": {
+                    "Total Power": "3350",
+                    "Power L1": "2178",
+                    "Power L2": "1172",
+                    "VRMS": "124.99",
+                    "Pulse Count": "53309"
+                },
+                "Power": {
+                    "Time": "Wednesday March 11, 2026 12:43:07",
+                    "Value": "3350",
+                    "High": "9770",
+                    "Low": "1148"
+                },
+                "Temperature Node": {
+                    "Time": "Wednesday March 11, 2026 12:42:21",
+                    "Temperature": "71.6",
+                    "Battery": "2.8",
+                    "Rssi": "-64",
+                    "Pulsecount": "1",
+                    "External Temperature": "5.0",
+                    "Humidity": "53.5"
+                }
+            }
+        ]
+    }
+
+Note that in the above example, a new section (Energy Monitor) is denoted by an object with a list 
+
 ## Home Automation
 There are a few folks who have integrated Genmon with some home automation software like Grafana, NodeLink and Home Assistant. For more info search the issues in this project for the "automation" label. To better integrate with home automation software, the program [genmqtt.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmqttpy-optional) was created to import genmon data into a MQTT broker. MQTT is a transport protocol that is used in "Internet of Things" (IoT) and Home Automation applications.
 
