@@ -1,5 +1,5 @@
 # Briggs and Stratton Controller Information
-Genmon includes a configuration file for Briggs and Stratton Single Phase standby generators with the GC-1030 series controller (GC-1031/GC-1032).  This controller series is included with Briggs and Stratton standby generators manufactured in 2020 and newer.  References in this article to GC-1030 can be used interchangeably with GC-1031 and GC-1032 models of the controller.
+Genmon includes a configuration file for Briggs and Stratton standby generators with the GC-1030 series controller (GC-1031/GC-1032).  This controller series is included with Briggs and Stratton standby generators manufactured in 2020 and newer.  References in this article to GC-1030 can be used interchangeably with GC-1031 and GC-1032 models of the controller.
 
 
 ## Supported Features
@@ -53,5 +53,15 @@ Access the Advanced Settings menu by clicking the wrench in the top right corner
 Optional - If you wish to track your fuel level, enter the "Fuel Units" and Half/Full Load consumption rates from the generator spec sheet while in this menu.
 
 After the settings are configured, select "Save" at the bottom and genmon will restart.
+
+**Note**: With some controllers, genmon may show alarm conditions that are reported but are not active due to the controller settings and connections are different for varying installations. If you want genmon to ignore a specific alarm you can go to the Advanced Settings page and set the parameter "Ignore Alarms" to a list of the alarm conditions you want to ignore. Multiple entries can be separated by commas. For example you could set it to:
+
+     Low Fuel Level,Water Level Switch,Fuel Theft,Oil Pressure Open Circuit,Auxiliary Input I,Auxiliary Input F,Auxiliary Input G,DG Phase Rotation,Mains Phase Rotation,Fuel Cap Open Circuit,Extended Over Load Trip
+
+to ignore the above alarm conditions. These alarms must match the text displayed in the genmon UI or the corrosponding controller config file (Briggs_Stratton_GC-1032.json)
+
+
+** Three Phase **. If you set the value of the "Phase" setting on the Advanced Settings page to 3 additional 3 phase related values will be displayed.
+
 
 [Video tutorial on the advanced configuration](https://youtu.be/OXXDT9Nmen0)
