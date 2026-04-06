@@ -24,34 +24,70 @@ The Generator Monitor can display end user data on the Monitor page in the Web I
 
 The format of the JSON file can be any valid JSON however for optimal visibility it is best to format the data in this way:
 
-    {
-        "Energy Monitor": [
-            {
-                "EmonCMS": {
-                    "Total Power": "3350",
-                    "Power L1": "2178",
-                    "Power L2": "1172",
-                    "VRMS": "124.99",
-                    "Pulse Count": "53309"
+```json
+    [
+        {
+            "EmonPi": [
+                {
+                    "Total Power": "12614"
                 },
-                "Power": {
-                    "Time": "Wednesday March 11, 2026 12:43:07",
-                    "Value": "3350",
-                    "High": "9770",
-                    "Low": "1148"
+                {
+                    "Power L1": "6854"
                 },
-                "Temperature Node": {
-                    "Time": "Wednesday March 11, 2026 12:42:21",
-                    "Temperature": "71.6",
-                    "Battery": "2.8",
-                    "Rssi": "-64",
-                    "Pulsecount": "1",
-                    "External Temperature": "5.0",
-                    "Humidity": "53.5"
+                {
+                    "Power L2": "5760"
+                },
+                {
+                    "VRMS": "121.39"
+                },
+                {
+                    "Pulse Count": "66067"
                 }
-            }
-        ]
-    }
+            ]
+        },
+        {
+            "Power": [
+                {
+                    "Time": "Saturday March 28, 2026 20:42:44"
+                },
+                {
+                    "Value": "12614"
+                },
+                {
+                    "High": "21336"
+                },
+                {
+                    "Low": "2138"
+                }
+            ]
+        },
+        {
+            "Temperature Node": [
+                {
+                    "Time": "Saturday March 28, 2026 20:42:00"
+                },
+                {
+                    "Temperature": "64.4"
+                },
+                {
+                    "Battery": "2.8"
+                },
+                {
+                    "Rssi": "-73"
+                },
+                {
+                    "Pulsecount": "1"
+                },
+                {
+                    "External Temperature": "5.0"
+                },
+                {
+                    "Humidity": "41.5"
+                }
+            ]
+        }
+    ]
+```
 
 Note that in the above example, a new section (Energy Monitor) is denoted by an object with a list 
 
@@ -65,24 +101,58 @@ There is now a Home Assistant add on written by @jtubb that allows for better in
 
 If you have setup secure http with a username and password you can login like this:
 
+```python
+    #!/usr/bin/env python3
+
+    import json
     import requests
-    url = 'https://192.168.1.10'    # change to your pi IP address
-    values = {'username': 'myusername',   # change myusername to your username
-              'password': 'mypassword'}   # change mypassword to your password
+    import urllib3
 
+    urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+    BASE_URL = "https://192.168.1.10"
+
+    headers = {
+        "Origin": BASE_URL,
+        "Referer": f"{BASE_URL}/",
+        "User-Agent": "python-requests/2.x",
+    }
     try:
-        session = requests.Session()
-        # disable SSL checking for self signed keys
-        # remove if using user generated keys
-        session.verify = False  
-        r = session.post(url, data=values)
-        #print r.text
-        # get the status data via the same session we used to login
-        r = session.get(url + "/cmd/status_json")
-        print(r.text)
-    except Exception as e1:
-        print ("Error: " + str(e1))
+        with requests.Session() as session:
+            login_resp = session.post(
+                f"{BASE_URL}/",
+                data={
+                    "username": "myusername",
+                    "password": "mypassword",
+                },
+                headers=headers,
+                verify=False,
+                timeout=10,
+                allow_redirects=True,
+            )
 
+            print("login status:", login_resp.status_code)
+            print("cookies after login:", session.cookies.get_dict())
+            print("login body:", login_resp.text[:500])
+
+            login_resp.raise_for_status()
+
+            status_resp = session.get(
+                f"{BASE_URL}/cmd/gui_status_json",
+                headers={
+                    "Referer": f"{BASE_URL}/",
+                    "User-Agent": "python-requests/2.x",
+                },
+                verify=False,
+                timeout=10,
+            )
+
+            print("status status:", status_resp.status_code)
+            print(json.dumps(status_resp.json(), indent=2))
+    except Exception as e1:
+        print("Error: " + str(e1))
+
+```
 You can make calls to the web server. For example if you pi is at IP address 192.168.1.10 you can make use this url:
 
         http://192.168.1.10:8000/cmd/status_json
@@ -116,6 +186,7 @@ genserv.py will look for a file in the genmon folder named genservext.py, if it 
 
 The file genservext.py should look something like this:
 
+```python
      from __future__ import print_function
      from __main__ import app
      from genserv import ServePage
@@ -124,6 +195,7 @@ The file genservext.py should look something like this:
      @app.route('/testit', methods=['GET'])
      def testit():
          return ServePage("myhtml.html")
+```
 
 This will load the file myhtml.html from the ./genmon/static folder if you use the http://192.168.1.10:8000/testit URL.
 
@@ -134,7 +206,7 @@ From here you can create a new html (myhtml.html) in the ./genmon/static folder 
 Similar to the above method, this approach allows you to extend genmon by monitoring and acting on commands sent to genmon by the socket interface. genmon.py will look for a file in the genmon folder named genmonext.py, if it is present it will import that file and load a python class named GenmonExt. For external command received on the socket interface, genmon will call the GenmonExt member function named PreProcessCommand. Here is an example genmonext.py:
 
 
-
+```python
     from genmonlib.mysupport import MySupport
 
 
@@ -175,7 +247,7 @@ Similar to the above method, this approach allows you to extend genmon by monito
             except Exception as e1:
                 self.LogErrorLine("Error in PreProcessCommand: " + str(e1))
             return
-
+```
 **NOTE**: This interface does not allow commands to be changed, only monitored.
 
 ## Adding Buttons to the Maintenance page
