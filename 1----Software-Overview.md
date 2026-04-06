@@ -631,7 +631,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 ## genhalink.py (optional)
 
-genhalink.py is a genmon addon that provides native [Home Assistant](https://www.home-assistant.io/) integration without a separate MQTT broker server. Entities are automatically created and values published in Home Assistant without manual YAML configuration. To use this add on program you must intall the Home Assistant custom component in the project repository under /genmon/OtherApps/HomeAssistant. Information on setting up the custom component is located [here](https://github.com/jgyates/genmon-ha/blob/master/README.md).
+genhalink.py is a genmon addon that provides native [Home Assistant](https://www.home-assistant.io/) integration without a separate MQTT broker server. Entities are automatically created and values published in Home Assistant without manual YAML configuration. To use this add on program you must intall the Home Assistant custom component in the project repository under the github repository https://github.com/jgyates/genmon-ha. Information on setting up the custom component is located [here](https://github.com/jgyates/genmon-ha/blob/master/README.md). 
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genhaling.conf)
 
