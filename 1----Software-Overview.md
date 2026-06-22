@@ -1150,6 +1150,61 @@ Multiple sensors / tanks can be used with the Add On. Up to four sensors are sup
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
+## genotodata.py (optional)
+
+genotodata.py is a python program that allow data from the [OTOData propane tank sensor](https://www.otodatatankmonitors.com/) into genmon. The program is configured by copying the file genotodata.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
+
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genotodata.conf)
+
+To use the OTO Data sensor with genmon the python bleak library (this is installed with the install script) must be installed and your system must have a compatible Bluetooth controller.
+
+***NOTE***: The install script will install both the bleak library. 
+
+There are two additional programs that are need to be used before you can successfully use the sensor, /genmon/OtherApps/mopeka_utility.py and [/genmon/OtherApps/serialconfig.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsserialconfigpy-optional).
+
+**NOTE:** To use the OTO Data sensor the Bluetooth interface must be enabled on the raspberry pi. Normally, the Bluetooth device on the pi would default to using the onboard serial port, however genmon typically uses the onboard serial port so the serial setup program serialconfig.py disables the Bluetooth device. Since Bluetooth is required to communicate with the OTO Data sensor the Bluetooth device needs to be enabled, but mapped to the secondary serial port. To do this run the following command in the /genmon/OtherApps folder from the console on your pi:
+
+      sudo python3 serialconfig.py -e -b
+
+Once this command is executed the status should be displayed and a reboot of your pi would be required for the changes to take effect. ***Once the system has rebooted*** you can log in and check the settings with this command in the /genmon/OtherApps folder:
+
+      sudo python3 serialconfig.py -c -b
+
+
+You can also validate that Bluetooth is enabled with this command:
+
+      sudo bluetoothctl
+
+This should show the MAC address of your controller if Bluetooth is enabled like this:
+
+     Agent registered
+     [CHG] Controller E4:5F:01:2E:3D:ac Pairable: yes
+     [bluetooth]# 
+     
+To exit, type 'exit'. If a valid controller address does not display, then Bluetooth is not enabled on your pi. You may need to restore your serialconfig.py settings then try enabling again with these commands:
+
+     sudo python3 seiralconfig.py -r
+     sudo python3 serialconfig -e -b
+
+Once you reboot after running serialconfig.py, try to validate that Bluetooth is enabled agina by running "sudo bluetoothctl" as described above.
+
+***NOTE:*** If you have already configured your serial port with serialconfig but not enabled bluetooth, you will likely need to restore your original settings and then enable bluetooth with serial using serialconfig.py as described above.
+
+
+Once Bluetooth has been setup you will need to find your sensor and obtain the Bluetooth MAC address of the sensor. This address is used as the sensor / tank address in the OTO Data Add On program. To obtain this address run the following command from the /genmon/OtherApps folder ***while holding down the SYNC button on your OTO Data sensor***:
+
+      sudo python3 mopeka_utility.py 
+
+If your pi can communicate over Bluetooth with your sensor you will see and output indicating that a sensor was found. The sensor address will be printed to the console output. This address will need to be input as the "Sensor Address" parameter for the genmon OTO Data Add On. 
+
+The size your tank must be setup on the Settings Page under "Fuel Tank Size" and "Fuel Type" must also be set to Propane. This allows genmon to calculate the amount of fuel left in your tank.
+
+Multiple sensors / tanks can be used with the Add On. Up to four sensors are supported. There is a caveat that all the tanks must be the same size. To use multiple sensors, add each sensor address to the "Sensor Address" field in the add on web interface (same parameter as tank_address in the conf file) separating each sensor address with commas.
+
+***NOTE:*** The sensor readings take several seconds to complete. As a result it may be around 20 seconds after genmon starts that a gauge reading shows up. If the fuel gauge is not showing up after 20 seconds since genmon was restarted, refresh your browser.
+
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+
 ## gencustomgpio.py (optional)
 
 gencustomgpio.py is a python program that allows GPIO state to be displayed on the genmon Monitor page in the web interface. This data can also be sent over MQTT with the genmqtt add on. The program is configured by copying the file gencustomgpio.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files however to enable the add on you must manually edit the /etc/genmon/geloader.conf file and set enable = True in the gencustomgpio section of the conf file. The configuration can be set via manually editing the /etc/genmon/gencustomgpio.conf file. 
