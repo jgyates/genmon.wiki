@@ -1152,56 +1152,76 @@ Multiple sensors / tanks can be used with the Add On. Up to four sensors are sup
 
 ## genotodata.py (optional)
 
-genotodata.py is a python program that allow data from the [OTOData propane tank sensor](https://www.otodatatankmonitors.com/) into genmon. The program is configured by copying the file genotodata.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
+This program is an addon to genmon that imports data from [Otodata](https://www.otodata.com/) TM5030, TM5040, and TM6030 Bluetooth Low Energy propane tank sensors. The sensor continuously broadcasts its current fill level as a percentage in its BLE advertisement name (e.g., `level: 49.3 % horiz`). The addon reads this advertisement and reports the tank level to genmon via the tank data interface.
 
-The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genotodata.conf)
+**Dependencies:** This addon requires the [bleak](https://github.com/hbldh/bleak) Python library. It is installed automatically by the genmon setup script. A Bluetooth adapter must be present on the system running genmon.
 
-To use the OTO Data sensor with genmon the python bleak library (this is installed with the install script) must be installed and your system must have a compatible Bluetooth controller.
+**Configuration**
 
-***NOTE***: The install script will install both the bleak library. 
+The configuration file is located at `/etc/genmon/genotodata.conf`. The following settings are available:
 
-There are two additional programs that are need to be used before you can successfully use the sensor, /genmon/OtherApps/mopeka_utility.py and [/genmon/OtherApps/serialconfig.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsserialconfigpy-optional).
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `tank_name` | `Propane Tank` | Display name shown in the genmon web interface |
+| `capacity` | `0` | Tank capacity in gallons (0 = not reported) |
+| `poll_frequency` | `5` | Minutes between BLE scans |
+| `scan_time` | `30` | Seconds to scan for the sensor each poll cycle |
+| `mac_address` | *(blank)* | Sensor MAC address — leave blank to use the first Otodata sensor found |
 
-**NOTE:** To use the OTO Data sensor the Bluetooth interface must be enabled on the raspberry pi. Normally, the Bluetooth device on the pi would default to using the onboard serial port, however genmon typically uses the onboard serial port so the serial setup program serialconfig.py disables the Bluetooth device. Since Bluetooth is required to communicate with the OTO Data sensor the Bluetooth device needs to be enabled, but mapped to the secondary serial port. To do this run the following command in the /genmon/OtherApps folder from the console on your pi:
+**Bluetooth Setup (Raspberry Pi)**
 
-      sudo python3 serialconfig.py -e -b
+If you are running genmon on a Raspberry Pi, you may need to enable the Bluetooth serial port adapter. Run the following command and follow the prompts to enable the serial port and disable the serial console. A system restart is required after running this program.
 
-Once this command is executed the status should be displayed and a reboot of your pi would be required for the changes to take effect. ***Once the system has rebooted*** you can log in and check the settings with this command in the /genmon/OtherApps folder:
+```
+sudo python3 /home/pi/genmon/OtherApps/serialconfig.py
+```
 
-      sudo python3 serialconfig.py -c -b
+**Finding Your Sensor MAC Address**
+
+The `mac_address` setting is optional. If left blank the addon uses the first Otodata sensor it detects. If you have neighbours with Otodata sensors nearby, specifying your sensor's MAC address prevents the addon from accidentally reading a neighbour's tank.
+
+To find your sensor's MAC address, run the discovery utility:
+
+```
+sudo python3 /home/pi/genmon/OtherApps/otodata_discover.py
+```
+
+**No button press is required.** Otodata sensors broadcast their fill level continuously — simply run the utility and your sensor should appear within 30 seconds. If no sensors are found, your sensor may be out of Bluetooth range of your system.
+
+Example output:
+
+```
+$ sudo python3 ./otodata_discover.py
+
+NOTE: This program will look for Otodata TM5030, TM5040, and TM6030 propane tank sensors.
+      No button press is required. Sensors broadcast their level continuously.
+
+Starting Discovery (30 seconds)...
+
+Finished Discovery. Found 1 sensor(s):
+
+Sensor Address: C1:81:5F:xx:xx:xx
+Model:          TM5040
+Tank Level:     49.3%
 
 
-You can also validate that Bluetooth is enabled with this command:
+Use the sensor address above as the mac_address parameter in the genotodata addon settings. If mac_address is left blank, the addon will use the first Otodata sensor it finds.
+```
 
-      sudo bluetoothctl
+Copy the `Sensor Address` value into the `mac_address` field of `/etc/genmon/genotodata.conf`.
 
-This should show the MAC address of your controller if Bluetooth is enabled like this:
+**Tank Configuration**
 
-     Agent registered
-     [CHG] Controller E4:5F:01:2E:3D:ac Pairable: yes
-     [bluetooth]# 
-     
-To exit, type 'exit'. If a valid controller address does not display, then Bluetooth is not enabled on your pi. You may need to restore your serialconfig.py settings then try enabling again with these commands:
+After enabling the addon in the genmon web interface, configure your tank under **Settings → Tank Data**:
 
-     sudo python3 seiralconfig.py -r
-     sudo python3 serialconfig -e -b
+* Set the tank size to match your propane tank's actual capacity in gallons.
+* Set the fuel type to **Propane**.
 
-Once you reboot after running serialconfig.py, try to validate that Bluetooth is enabled agina by running "sudo bluetoothctl" as described above.
+**Notes**
 
-***NOTE:*** If you have already configured your serial port with serialconfig but not enabled bluetooth, you will likely need to restore your original settings and then enable bluetooth with serial using serialconfig.py as described above.
-
-
-Once Bluetooth has been setup you will need to find your sensor and obtain the Bluetooth MAC address of the sensor. This address is used as the sensor / tank address in the OTO Data Add On program. To obtain this address run the following command from the /genmon/OtherApps folder ***while holding down the SYNC button on your OTO Data sensor***:
-
-      sudo python3 mopeka_utility.py 
-
-If your pi can communicate over Bluetooth with your sensor you will see and output indicating that a sensor was found. The sensor address will be printed to the console output. This address will need to be input as the "Sensor Address" parameter for the genmon OTO Data Add On. 
-
-The size your tank must be setup on the Settings Page under "Fuel Tank Size" and "Fuel Type" must also be set to Propane. This allows genmon to calculate the amount of fuel left in your tank.
-
-Multiple sensors / tanks can be used with the Add On. Up to four sensors are supported. There is a caveat that all the tanks must be the same size. To use multiple sensors, add each sensor address to the "Sensor Address" field in the add on web interface (same parameter as tank_address in the conf file) separating each sensor address with commas.
-
-***NOTE:*** The sensor readings take several seconds to complete. As a result it may be around 20 seconds after genmon starts that a gauge reading shows up. If the fuel gauge is not showing up after 20 seconds since genmon was restarted, refresh your browser.
+* The genotodata addon supports a single Otodata sensor.
+* Each BLE scan takes `scan_time` seconds (default 30 s). Readings are not instantaneous and there is a brief startup delay before the first reading is reported.
+* This addon has been tested with the Otodata TM5030, TM5040, and TM6030.
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
