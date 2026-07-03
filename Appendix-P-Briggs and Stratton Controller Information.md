@@ -43,7 +43,7 @@ Make note the settings in this menu as you will need them later.
 ## Software Configuration
 After genmon is installed per [Section 3.3](https://github.com/jgyates/genmon/wiki/3.3--Setup-genmon-software "Section 3.3") of the wiki, there are a few settings specific to the Briggs and Stratton GC-1030 controller.
 
-Access the Advanced Settings menu by clicking the wrench in the top right corner twice, then configure the following:
+Access the Advanced Settings menu by on the Settings page of the web interface, then configure the following:
 - Enter the Modbus slave address
 	*This is the Modbus Slave ID you obtained from the controller settings above
 - Controller Type "Custom"
