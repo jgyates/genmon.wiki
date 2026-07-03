@@ -1395,6 +1395,8 @@ Command Line Options:
       -m  Use Modbus TCP, if omitted and IP and port provided then use Modbus RTU over TCP
       -n  read input registers instead of holding registers (modbus fuction 0x04)
       -u  use single register writes for holding (modbus function 0x06) and coil writes (modbus fuction 0x05)
+      -d  delay between modbus requests in milliseconds (e.g. 10 for 10 ms)
+      -l  length of each read. 16 bit incriments. Use 1 for 16 bit, 2 for 32 bit, 3 for 48 bit, etc
 
      Default read and write use holding registers (modbus fuction 0x03 and 0x10)
 
