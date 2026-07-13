@@ -5,9 +5,6 @@ Genmon support for the Generac Power Zone 200 controller.
 ## Supported Features
 Most features listed in the [genmon wiki](https://github.com/jgyates/genmon/wiki "genmon wiki") are supported with the Power Zone 200 controller.  
 
-The following features are not available:
-- TODO
-
 ## Genmon Settings Unique to the Power Zone 200
 The controller type must be set to "generac_evo_nexus". This is the default settings so for a new install you should not have to change anything for this settings.
 
