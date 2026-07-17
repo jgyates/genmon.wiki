@@ -21,6 +21,21 @@ This project will monitor a backup generator that utilizes the Generac Controlle
 
 The project is written mostly in python and has been tested with a Raspberry Pi 3 (Pi Zero, Pi Zero W, Pi 2, Pi 3b+ and Pi4 have also been validated). To use this project you would need to create a physical enclosure for your raspberry pi and possibly [make a cable](https://github.com/jgyates/genmon/wiki/3.1--Making-a-Cable) to connect the raspberry pi to the generator controller. If you are comfortable doing these things and you have a backup generator that has a supported controller then this project may be of interest to you.
 
+
+## Controller Selection
+Gemmon supports several type of generator controllers. The following table shows each controller supported and how to configure genmon to support each controller.
+
+| Controller | Description | Setup |
+| Evolution 1.0 Air Cooled, Evolution 2.0 Air Cooled, Evolution Liquid Cooled, Nexus Air Cooled, Nexus Liquid Cooled, Generac PowerPact, Generac Synergy and Power Zone 200 | Generac Residential | Use the defaul setting. Settings -> Advanced -> Controller Type -> evolution_nexus |
+https://github.com/jgyates/genmon/wiki/Appendix-T-Generac-Power-Zone-200-Information
+| Generac H-100 and G-Panel | Industrial Generac | Settings -> Advanced -> Controller Type -> h_100 |
+| Generac Power Zone Pro | Industrial Generac | Settings -> Advanced -> Controller Type -> powerzone_pro |
+| Generac Power Zone 410 | Industrial Generac | Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> Power_Zone_410.json |
+| Briggs & Stratton GC-1032 | [See wiki page](https://github.com/jgyates/genmon/wiki/Appendix-P-Briggs-and-Stratton-Controller-Information) | Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> Briggs_Stratton_GC-1032.json |
+
+***NOTE:*** [Power Zone 200](https://github.com/jgyates/genmon/wiki/Appendix-T-Generac-Power-Zone-200-Information), [Generac Evolution Liquid Cooled 4.5L](https://github.com/jgyates/genmon/wiki/Appendix-D-Known-Issues#18-liquid-cooled-45l-model-serial-data-rate) and Generac Industrial ( [H-100, G-Panel and Power Zone 410, and Power Zone Pro](https://github.com/jgyates/genmon/wiki/Appendix-G-Generac-H-100,-G-Panel-and-PowerZone-Controllers)) have information in the wiki related to setup.
+
+
 ## Functionality
 The software supports the following features:
 
