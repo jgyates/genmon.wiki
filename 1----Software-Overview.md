@@ -716,6 +716,19 @@ Note that once the application is started via the Add-Ons page in the web interf
 
 Note: genmon supports only one type of external fuel sensor. This add on should not be enable if any of the other external tank sensors add on programs are used.
 
+## genneevo.py (optional)
+
+genneevo.py is a python program that will retrieve tank data from [www.nee-vo.com](https://www.nee-vo.com/) and integrate it with genmon. The program is configured by copying the file genneevo.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
+
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genneevo.conf)
+
+
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+
+Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
+
+Note: genmon supports only one type of external fuel sensor. This add on should not be enable if any of the other external tank sensors add on programs are used.
+
 ## gentankdiy.py (optional)
 
 gentankdiy.py is a python program that will retrieve tank data from a custom fuel gauge sensor and integrate it with genmon. The program is configured by copying the file gentankdiy.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
