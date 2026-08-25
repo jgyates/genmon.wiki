@@ -27,7 +27,7 @@ For Evolution Controllers, some functionality, like active relays and sensors ar
 ### 6) ***Some 2008 and Earlier Residential Models***
 Some Generac models from around 2008 have a controller that looks a lot like a Nexus controller, except they do not have the word "Nexus" on the front. [This picture](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/2008-PreNexusController.jpg) shows the controller. Testing has shown that these controllers respond over the serial link in a non-modbus compatible way. To support these controllers you must set "Modbus slave transmit address" on the advanced setting page in the web interface to value of 41. Note that genmon labels these controllers as "Pre-Nexus" and they typically have an LCD screen. The pre-2008 models without an LCD screen and the absence of a molex connector have not been tested.
 
-### 7) The outage log is supported for Evolution and Nexus controllers. 
+### 7) The outage log is supported for Evolution and Nexus controllers and other controllers that read the utility voltage. 
 This is implemented by monitoring the utility voltage in the software. The software will look for the outage start and stop times and once the outage is complete the outage log will be updated. If the software or hardware is restarted during an outage the start time of the outage will be lost since the outage is only updated after the outage is over.
 
 ### 8) Web Interface Testing
@@ -62,5 +62,8 @@ Early version of the Evolution Air Cooled  (V1.07) and Liquid Cooled Firmware (V
 
 ### 18) Liquid Cooled 4.5L Model Serial Data Rate
 Newer models Evolution Liquid Cooled Gas units with a 4.5L engine (e.g. RG04845ANAX) may need to set the serial data rate to 115200 instead of the default 9600. This can be done on the Advanced Settings page. On the Advanced Settings page, the modify the "Serial Data Rate" parameter to 115200 instead of 9600. Presently this is the only know controller that does not operate at 9600 baud.
+
+### 19) Outage log and auxiliary alarm log limitation
+The outage log will log outages for controllers that can read the utility log. The auxiliary alarm log, if enabled in the Advanced Settings, will log alarms that occur when genmon is running. If the software is restarted during an outage or while an alarm is active, the events will be logged again since genmon can not keep track of the controller if it is not running. In general it is better to rely on the alarm log built into your controller, if your controller supports this feature.
 
 To summarize, if you see any unknown or things are not working as expected, please open an issue on the project.
