@@ -20,5 +20,8 @@ Compared to other Generac residential generators, the Power Zone 200 connector h
 
 ![Power Zone 200 Controller Socket](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/PowerZone200/powerzone200_cable_2.jpg)
 
+
+There is more discussion and [some links in this thread](https://github.com/jgyates/genmon/discussions/1389#discussioncomment-17738243) on purchasing the original source of the connector.
+
 Others have purchased connectors [here](https://www.mcmaster.com/1809N23/) and pin inserts [here](https://www.mcmaster.com/1809N53/). Another reference is [here](https://www.mouser.com/en/ProductDetail/TE-Connectivity-AMP/172167-1?qs=mfBlxA6VMP7u9vDoO5KWUQ%3D%3D).
 
