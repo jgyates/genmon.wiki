@@ -187,19 +187,23 @@ genserv.py will look for a file in the genmon folder named genservext.py, if it 
 The file genservext.py should look something like this:
 
 ```python
-     from __future__ import print_function
-     from __main__ import app
-     from genserv import ServePage
+from __main__ import app, ServePage
 
-     #-------------------------------------------------------------------------------
-     @app.route('/testit', methods=['GET'])
-     def testit():
-         return ServePage("myhtml.html")
+
+# -------------------------------------------------------------------------------
+@app.route("/testit", methods=["GET"])
+def testit():
+    return ServePage("myhtml.html")
 ```
 
-This will load the file myhtml.html from the ./genmon/static folder if you use the http://192.168.1.10:8000/testit URL.
+This will load the file myhtml.html from the ./genmon/static folder if you use the http://192.168.1.10:8000/testit URL. ServePage applies the same login rules as the rest of the genmon web interface: if a login is configured and the user has not logged in (including the MFA step, if MFA is enabled), the login page is shown instead.
 
 From here you can create a new html (myhtml.html) in the ./genmon/static folder that loads a javascript (also in the static folder) file and add additional python commands (GPIO, etc) to genservext.py.
+
+Notes:
+
+- Routes that return their own data (instead of calling ServePage) are not protected by the genmon login, so do not use them to expose controls you would not want available without logging in.
+- genserv.py rejects POST, PUT and DELETE requests that do not include the X-CSRFToken header. If your page sends these requests, read the token from the `/cmd/csrf_token` URL, which returns `{"csrf_token": "..."}`, and send it in the X-CSRFToken header.
 
 ## Extend genmon.py
 
