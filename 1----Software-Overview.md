@@ -224,13 +224,21 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 ## genlog.py (optional)
 
-This program will log the state of the generator (RUNNING, EXERCISE,READY, ALARM, SERVICE) along with a date/time to a comma delimited text file (.csv). This file can be opened by Excel. The date/time entry can be formated to an Excel date/time data type. This will allow an analysis to be performed on your generator usage. The program has the following command line syntax:
+This program will log the state of the generator (RUNNING, EXERCISE,READY, ALARM, SERVICE) along with a date/time to a comma delimited text file (.csv). This file can be opened by Excel. The date/time entry can be formated to an Excel date/time data type. This will allow an analysis to be performed on your generator usage.
 
-     sudo python3 genlog.py -a <IP Address or localhost> -f <outputfile> -c <Optional, path to config files>
+The name of the output file is set with the "filename" entry in /etc/genmon/genlog.conf, or on the Add On page of the web interface ("Log File Name"). The full path of the file must be included (i.e. /home/pi/genmon/LogFile.csv). The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genlog.conf)
+
+Note: before version 2.0.3 the file name was given to genlog.py on the command line, in the "args" entry of the genlog section of /etc/genmon/genloader.conf (args = -f /home/pi/genmon/LogFile.csv). When genmon is updated, genloader.py moves this file name to genlog.conf automatically.
+
+The program can also be run from the command line, with the following syntax:
+
+     sudo python3 genlog.py -a <IP Address or localhost> -f <Optional, outputfile> -c <Optional, path to config files>
 
 Example:
 
      sudo python3 genlog.py -a 192.168.1.50 -f logfile.csv
+
+If -f is given, that file is used instead of the filename entry in genlog.conf.
 
 The application requires modules in the genmonlib directory. This program can be executed remotely (not on the Raspberry Pi) if the IP address of the Raspberry Pi is provided on the command line. If this program is executed as at boot from a crontab job you musty specify the full path of the output file (i.e. /home/pi/out.csv. If you execute this program locally you can use a relative path (i.e. ./out.csv).
 
