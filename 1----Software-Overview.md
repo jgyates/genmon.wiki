@@ -174,7 +174,7 @@ All outputs are high when active.
 
 Where:
     -a  IP Address of your Pi running genmon.py or omit for localhost
-    -c  path to the genmon.conf file (omit for the default of /etc/genmon/)
+    -c  path to the folder with the config files, with or without a trailing slash (omit for the default of /etc/genmon/)
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
@@ -193,7 +193,7 @@ To execute gengpioin.py type:
 
 Where:
     -a  IP Address of your Pi running genmon.py or omit for localhost
-    -c  path to the genmon.conf file (omit for the default of /etc/genmon/)
+    -c  path to the folder with the config files, with or without a trailing slash (omit for the default of /etc/genmon/)
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gengpioin.conf)
 
@@ -216,7 +216,7 @@ To execute gengpioledblink.py type:
 
  Where:
      -a  IP Address of your Pi running genmon.py or omit for localhost
-     -c  path to the genmon.conf file (omit for the default of /etc/genmon/)
+     -c  path to the folder with the config files, with or without a trailing slash (omit for the default of /etc/genmon/)
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gengpioledblink.conf)
 
@@ -343,7 +343,7 @@ usage:
 
     valid options:
        -h      display help
-       -c      path of config files
+       -c      path of config files (with or without a trailing slash)
        -p      Specifiy 2 or 3 for python version. 3 is default
 
 ## genloader.py (optional)
@@ -369,7 +369,7 @@ For example, to restart all programs specified in conf file type:
 
 ## genmonmaint.sh
 
-updategenmon.sh is a Linux bash script that is designed aid in the maintenance of genmon. This has the following functionality:
+genmonmaint.sh is a Linux bash script that is designed aid in the maintenance of genmon. This has the following functionality:
  * update - Update the software to the latest version at GitHub
  * install - Install the required libraries needed to run genmon and optionally setup the serial port
  * updatelibs - Update installed libraries to the latest version
@@ -383,11 +383,15 @@ The web interfacea uses this program to update the software and backup configura
 
     -i     Install genmon and required libraries
     -b     Backup genmon configuration
+    -t     Restore a backup, the full path of the backup file
     -r     Refresh (update) required libraries
     -u     Update genmon to the latest version
+    -v     Display the github hash of the current source
     -C     Remove *.pyc files (clean pre-compiled python files)
     -n     Do not prompt for Y/N, assume yes
-    -c     Used to specify the full path to config file directory
+    -c     Used to specify the full path to config file directory (with or without a trailing slash)
+    -l     Archive the log files, the full path of the log directory (with or without a trailing slash)
+    -f     Update the OS software (apt) before the other options
     -p     Specify 2 to use python 2, 3 is the default
     -s     Just copy config files to config directory
     -h     Display help

@@ -50,7 +50,7 @@ Using this information you can create a JSON format file that can be added to th
 
 ## Enable the Custom Controller Type
 
-***Enable the Custom Controller Type*** - To enable the support for a user defined controller, modify the following entry to your /etc/genmon.conf file or change this value from the advanced page in the web interface.
+***Enable the Custom Controller Type*** - To enable the support for a user defined controller, modify the following entry to your /etc/genmon/genmon.conf file or change this value from the advanced page in the web interface.
 
     controllertype = custom
     import_config_file = filename.json

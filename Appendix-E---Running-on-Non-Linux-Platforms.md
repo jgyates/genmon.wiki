@@ -13,7 +13,7 @@ By default the config files are loaded from the /etc/genmon directory however if
     sudo python3 genmon.py -c <path to conf file> &
     sudo python3 genserv.py -c <path to conf file> &
 
-where <path to conf file would be something like C:/Temp/
+where <path to conf file> is the folder with the config files, something like C:/Temp/ (with or without the trailing slash)
 
 Use the forward slash "/" slash instead of the backward "\" slash when specifyuing Windows path names. Python uses the forward slash as a special character so you can not use it alone as a path delimiter.
 

@@ -28,7 +28,7 @@ In addition, you should consider the following when thinking about using serial 
 
 The program [sockettest.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappssockettestpy-optional) will perform a simple loopback test over TCP sockets. You can use this test to validate your settings before you use the device with the software.
 
-You will need to configure the software from the web interface or by editing the /etc/genmon.conf file to enable the serial over IP functionality and tell the software the IP address and port number used.
+You will need to configure the software from the web interface or by editing the /etc/genmon/genmon.conf file to enable the serial over IP functionality and tell the software the IP address and port number used.
 
 ### Modbus TCP
 The Genmon software also supports Modbus TCP (starting with V1.16.00). This has only been tested with PowerZone controllers. This can be enabled on the settings page in the web interface.
