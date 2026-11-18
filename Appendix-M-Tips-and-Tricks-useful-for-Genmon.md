@@ -161,8 +161,10 @@ Also, you can setup application passwords for your account [here](https://myacco
 On the notification page of the web interface you can enter email addresses genmom uses to notify events the software detects. Each of these emails is assigned categories of warning, informational, error, or outage. You can opt not to received emails of a certain category, for example the "Generator Notice" emails use the informational category. You can change what categories are sent on the Notifications page in the web interface. The categories are:
 
 * **outage** - outage detection and restoration notices
-* **warn** - an alarm or warning has been detected, or fuel low warning if fuel estimation is used
+* **warn** - an alarm or warning has been detected
 * **error** - there is an unexpected condition was detected by the software or a fatal software fault has occurred with genmon. These conditions may keep the software from functioning as expected. 
-* **info** - generator state changes, firmware updates, and emails notifying the software has started.
+* **info** - generator state changes, and emails notifying the software has started.
+* **fuel** - fuel low warnings (fuel at or below 20% and 10%) if the fuel level is known (fuel sensor, fuel estimation or an external tank add-on). Before version 2.0.3 these were sent in the **warn** category.
+* **software update** ("Updates" on the Notifications page) - a new version of genmon is available. Before version 2.0.3 this was sent in the **info** category. The check can be turned off on the Settings page.
 
 All alarm conditions coming from the generator are treated equally in terms of notification.
