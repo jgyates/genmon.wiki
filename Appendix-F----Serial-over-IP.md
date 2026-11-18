@@ -48,7 +48,7 @@ When using serial over TCP, especially over WiFi with a less than perfect signal
 6) The Controllers response to the read of register x is delayed due to wifi retries so it arrives late
 7) Genmon interprets this response a a value for register y (not x) resulting in invalid data
 
-This problem is exists because the modbus protocol does not have a built in timeout or packet cancelation method and wifi is an inherently noisy medium.
+This problem is exists because the modbus protocol does not have a built in timeout or packet cancellation method and wifi is an inherently noisy medium.
 
 The symptoms of this can be seen in genmon as timeout errors (on the Monitor page), invalid random short outages (only a few seconds long) being reported by genmon and other short lived anomalies. The best solution is to improve your wifi signal quality. If that is not possible you can mitigate this problem with changes to the following settings. On the Advanced Settings Page and modify these settings:
 

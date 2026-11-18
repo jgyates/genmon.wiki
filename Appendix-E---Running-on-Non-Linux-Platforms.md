@@ -33,7 +33,7 @@ Note: in the steps below the c:\Users\testuser directory would be different on y
 2) Install python for windows
     * Ensure that all paths used do not have spaces as this can cause issues with python
     * Modify the PATH system variable for so the python program can be executed from the command prompt
-        - sysdm.cpl -> Advanced -> Environment Varialbes -> User Variables
+        - sysdm.cpl -> Advanced -> Environment Variables -> User Variables
         - %USERPROFILE%\AppData\Local\Programs\Python\Python313 needs to be before %USERPROFILE%\AppData\Local\Microsoft\WindowsApps
 3) Create a file structure similar to this to host the genmon project. Any thing above the testuser folder can change, it just needs to be in folders without spaces. I used this:
 
@@ -89,7 +89,7 @@ Make any other changes to the genmon.conf file that may be needed, for example t
 
 
 ### Unhandled Things / Known Issues with Genmon on Windows:
-1) starting genmon on boot. The install script does not modify the Windows system ot start genmon on every boot. You can use the command listed above to do that.
-2) genmon attempts to restart after a software update is applied. The restart does not always work in my testing. You milage may vary.
-3) Windows firewall blocks external access to web site to the genmon web server that show the generator status. You can access it localy or modify the Windows security settings to allow the web interface to be accessible to other computers. Exposing genmon to the internet is not recommended. If you want access outside or your local network then a VPN is recommended.
+1) starting genmon on boot. The install script does not modify the Windows system to start genmon on every boot. You can use the command listed above to do that.
+2) genmon attempts to restart after a software update is applied. The restart does not always work in my testing. Your mileage may vary.
+3) Windows firewall blocks external access to web site to the genmon web server that show the generator status. You can access it locally or modify the Windows security settings to allow the web interface to be accessible to other computers. Exposing genmon to the internet is not recommended. If you want access outside or your local network then a VPN is recommended.
 

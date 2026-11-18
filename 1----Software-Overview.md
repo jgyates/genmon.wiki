@@ -224,7 +224,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 ## genlog.py (optional)
 
-This program will log the state of the generator (RUNNING, EXERCISE,READY, ALARM, SERVICE) along with a date/time to a comma delimited text file (.csv). This file can be opened by Excel. The date/time entry can be formated to an Excel date/time data type. This will allow an analysis to be performed on your generator usage.
+This program will log the state of the generator (RUNNING, EXERCISE,READY, ALARM, SERVICE) along with a date/time to a comma delimited text file (.csv). This file can be opened by Excel. The date/time entry can be formatted to an Excel date/time data type. This will allow an analysis to be performed on your generator usage.
 
 The name of the output file is set with the "filename" entry in /etc/genmon/genlog.conf, or on the Add On page of the web interface ("Log File Name"). The full path of the file must be included (i.e. /home/pi/genmon/LogFile.csv). The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genlog.conf)
 
@@ -291,7 +291,7 @@ The program serialtest.py is a simple application that transmits test data out t
 
      python3 serialtest.py
 
-You can specifiy the serial device name on the command line, for example, to test a USB based serial port type:
+You can specify the serial device name on the command line, for example, to test a USB based serial port type:
 
      python3 serialtest.py /dev/ttyUSB0
 
@@ -335,7 +335,7 @@ Also, if you do not wish to change the file permissions you can run the program 
 
 ***NOTE*** - The startgenmon.sh program was originally written to start and stop the programs directly, however the file is overwritten every time the software is updated. To resolve this issue the startgenmon.sh script now calls genloader.py (see below) to start and stop each program.
 
-The second command line parameter is only used if you are running multiple instances of genmon. The second parameter is the full path to the configruation directory.
+The second command line parameter is only used if you are running multiple instances of genmon. The second parameter is the full path to the configuration directory.
 
 usage:
 
@@ -344,7 +344,7 @@ usage:
     valid options:
        -h      display help
        -c      path of config files (with or without a trailing slash)
-       -p      Specifiy 2 or 3 for python version. 3 is default
+       -p      Specify 2 or 3 for python version. 3 is default
 
 ## genloader.py (optional)
 
@@ -506,7 +506,7 @@ This program sends short notices using the same topics described in the [gensms]
 
 The gencallmebot.py module, provided by @buschauer, will send push notifications via the [CallMeBot](https://www.callmebot.com/) Application Framework to a the messaging service from either WhatsApp, Facebook, Telegram or Signal. To use this module:
 
-Follow the instructions at [callmebot.com](https://www.callmebot.com). Each service (Telegram, Signal, etc) must be enabled via the method descried at callmebot.com.
+Follow the instructions at [callmebot.com](https://www.callmebot.com). Each service (Telegram, Signal, etc) must be enabled via the method described at callmebot.com.
 
 This add, like the other add on programs, requires modules in the genmonlib directory.
 
@@ -552,7 +552,7 @@ In addition to publishing genmon data to MQTT topics, the ability to send comman
             topic: "generator/command"
             payload : "setremote=start"
 
-The above will start an Evolution controller. For more commads see [the genmon.py overview.](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonpy-required)
+The above will start an Evolution controller. For more commands see [the genmon.py overview.](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonpy-required)
 
 
 The genmqtt.py program requires the paho-mqtt python library. To install this library run the following command:
@@ -593,9 +593,9 @@ The genmqtt.py program requires the paho-mqtt python library. The install script
 
       fuel,power,current,ct1,ct2,voltageleg1, voltageleg2, pressure, ctpower1 and ctpower2
 
-If you have this "Use Data for Calculations" enabled and one of the above types you may see additional gagues that duplicate an existing gague. You can disable one of the gauges by using the "Exclude Gauge" setting.
+If you have this "Use Data for Calculations" enabled and one of the above types you may see additional gauges that duplicate an existing gauge. You can disable one of the gauges by using the "Exclude Gauge" setting.
 
-Since this add on program relies on imput from an MQTT broker, the data (text) will not be displayed and the gague will read zero until the MQTT data for a given topic arrives from the MQTT broker
+Since this add on program relies on input from an MQTT broker, the data (text) will not be displayed and the gauge will read zero until the MQTT data for a given topic arrives from the MQTT broker
 
 Data imported via MQTT will be displayed as both a gauge (unless the "Exclude Gauge" setting is used) and as text. Text will appear on the Status page of the web interface under "Status > External Sensors" . The text under "External Line Sensors" is data imported with the "Use Data for Calculations" setting. 
 
@@ -642,7 +642,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 ## genhalink.py (optional)
 
-genhalink.py is a genmon addon that provides native [Home Assistant](https://www.home-assistant.io/) integration without a separate MQTT broker server. Entities are automatically created and values published in Home Assistant without manual YAML configuration. To use this add on program you must intall the Home Assistant custom component in the project repository under the github repository https://github.com/jgyates/genmon-ha. Information on setting up the custom component is located [here](https://github.com/jgyates/genmon-ha/blob/master/README.md). 
+genhalink.py is a genmon addon that provides native [Home Assistant](https://www.home-assistant.io/) integration without a separate MQTT broker server. Entities are automatically created and values published in Home Assistant without manual YAML configuration. To use this add on program you must install the Home Assistant custom component in the project repository under the github repository https://github.com/jgyates/genmon-ha. Information on setting up the custom component is located [here](https://github.com/jgyates/genmon-ha/blob/master/README.md). 
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genhaling.conf)
 
@@ -760,7 +760,7 @@ By default this will modify the file /etc/genmon/gentankdiy.py however you can s
 
       sudo python3 DIY2TankSensorCalibrate.py -c /etc/genmon/
 
-To use the DIY2TankSensorCalibrate.py program you need the tank gauge connected to your raspberry pi (not on the tank yet) and DIY2TankSensorCalibrate will ask you (options 3 and 4) to move the tank gauge dial pointer to specific places.  This can easily be done by holding a small magnet near the dial and moving it around until you get the tank gauge dial pointer pointing to the desired setting. The program will update the cofig file with the appropriate settings.
+To use the DIY2TankSensorCalibrate.py program you need the tank gauge connected to your raspberry pi (not on the tank yet) and DIY2TankSensorCalibrate will ask you (options 3 and 4) to move the tank gauge dial pointer to specific places.  This can easily be done by holding a small magnet near the dial and moving it around until you get the tank gauge dial pointer pointing to the desired setting. The program will update the config file with the appropriate settings.
 
 Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
 
@@ -1126,7 +1126,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 To use the mopeka pro sensor with genmon the python bleson library (this is installed with the install script) must be installed and your system must have a compatible Bluetooth controller.
 
-***NOTE***: The install script will install both the bleson library and the fluids python library. Both are requried and this plug in will not work unless you have them installed. 
+***NOTE***: The install script will install both the bleson library and the fluids python library. Both are required and this plug in will not work unless you have them installed. 
 ***NOTE***: As of version 1.19.07 the install script will not automatically install the fluids library. If you want to use this add on you must install this library manually. You can post a question to the discusstion thread if you do not know how to do this.
 
 There are two additional programs that are need to be used before you can successfully use the sensor, /genmon/OtherApps/mopeka_utility.py and [/genmon/OtherApps/serialconfig.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsserialconfigpy-optional).
@@ -1155,7 +1155,7 @@ To exit, type 'exit'. If a valid controller address does not display, then Bluet
      sudo python3 seiralconfig.py -r
      sudo python3 serialconfig -e -b
 
-Once you reboot after running serialconfig.py, try to validate that Bluetooth is enabled agina by running "sudo bluetoothctl" as described above.
+Once you reboot after running serialconfig.py, try to validate that Bluetooth is enabled again by running "sudo bluetoothctl" as described above.
 
 ***NOTE:*** If you have already configured your serial port with serialconfig but not enabled bluetooth, you will likely need to restore your original settings and then enable bluetooth with serial using serialconfig.py as described above.
 
@@ -1337,7 +1337,7 @@ gencustomgpio.py is a python program that allows GPIO state to be displayed on t
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gencustomgpio.conf)
 
-**This program, unlike other add on programs, is not configured via the web interfact. It must be manually configured by editing the /etc/genmon/gencustomgpio.conf file abd enabled via the /etc/genmon/genloader.conf file.**
+**This program, unlike other add on programs, is not configured via the web interface. It must be manually configured by editing the /etc/genmon/gencustomgpio.conf file abd enabled via the /etc/genmon/genloader.conf file.**
 
 For more info in the userdefined.json file see [this page](https://github.com/jgyates/genmon/wiki/Appendix-C--Interfacing-Generator-Monitor-to-External-Applications#displaying-external-information-in-the-web-ui)
 
@@ -1391,7 +1391,7 @@ This program is intended to supplement the install process. Full details on the 
 
 ## /OtherApps/modbusdump.py
 
-The program modbusdump.py is a program used to direcetly read the modbus registers of a modbus device. To use this program genmon.py and any add on programs must not be running.  The modbusdump.py program requires the genmon project to be installed via the [genmonmaint.sh script](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonmaintsh) as it uses the same libaries that genmon does. The modbusdump.py program can read modbus registes using either serial or serial over TCP. 
+The program modbusdump.py is a program used to direcetly read the modbus registers of a modbus device. To use this program genmon.py and any add on programs must not be running.  The modbusdump.py program requires the genmon project to be installed via the [genmonmaint.sh script](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonmaintsh) as it uses the same libraries that genmon does. The modbusdump.py program can read modbus registers using either serial or serial over TCP. 
 
 Serial Example using 9600 baud, no parity, 8 data bits, one stop bit, serial device /dev/serial0, modbus address 9d hex (157 decimal), starting register 5 (decimal), ending register 100 (decimal):
 
@@ -1407,22 +1407,22 @@ Command Line Options:
 
       -r  Baud rate of serial port (9600, 115300, etc)
       -p  Operating System device name of the serail port (/dev/serial0)
-      -a  Modbus address to query in hexidecimal, 0 - ff (e.g. 9d, 10, ff) or 'all' to probe all addresses
+      -a  Modbus address to query in hexadecimal, 0 - ff (e.g. 9d, 10, ff) or 'all' to probe all addresses
       -s  Starting modbus register to read (decimal number)
       -e  Ending modbus register to read (decimal number, must be greater than start register)
       -b  Stop bits. If omitted 1 stop bit, if present use 1.5 stop bits
       -x  Omit for no parity. -x 1 for odd parity, -x 2 for even parity
       -w  write this value to register instead of read. Start register is used as register
-      -c  read or write coils (bits) instead of holding register (modbu fuction 0x01 and 0x0f)
+      -c  read or write coils (bits) instead of holding register (modbus function 0x01 and 0x0f)
       -i  IP address if modbus over TCP is used
       -t  TCP port if modbus over TCP is used
       -m  Use Modbus TCP, if omitted and IP and port provided then use Modbus RTU over TCP
-      -n  read input registers instead of holding registers (modbus fuction 0x04)
-      -u  use single register writes for holding (modbus function 0x06) and coil writes (modbus fuction 0x05)
+      -n  read input registers instead of holding registers (modbus function 0x04)
+      -u  use single register writes for holding (modbus function 0x06) and coil writes (modbus function 0x05)
       -d  delay between modbus requests in milliseconds (e.g. 10 for 10 ms)
       -l  length of each read. 16 bit incriments. Use 1 for 16 bit, 2 for 32 bit, 3 for 48 bit, etc
 
-     Default read and write use holding registers (modbus fuction 0x03 and 0x10)
+     Default read and write use holding registers (modbus function 0x03 and 0x10)
 
 
-This program is primarly used to read the modbus registers when trying to add a custom controller support for an unsupported generator controller.
+This program is primarily used to read the modbus registers when trying to add a custom controller support for an unsupported generator controller.

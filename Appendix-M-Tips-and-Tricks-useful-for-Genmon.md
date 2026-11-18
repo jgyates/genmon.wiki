@@ -125,7 +125,7 @@ Thanks to @mac1-131 for the following info. A discussion thread on other email s
 11. Enter the application password you generated in your Google account settings
 12. Sender address can be no-reply@gmail.com or you can put in your email if you want, if you have trouble getting emails delivered to your inbox directly, try putting your email address as the sender
 13. Sender name can be whatever you want, Genmon is fine
-14. SMTP server is smpt.gmail.com
+14. SMTP server is smtp.gmail.com
 15. Leave port at 587
 16. Click the Test Email Settings button, you should receive a test email
 17. Click the Save link at the bottom of the page, Genmon will restart and you should get an email in a couple minutes saying that Genmon was started

@@ -59,7 +59,7 @@ With some controllers, genmon may show alarm conditions that are reported but ar
 
      Low Fuel Level,Water Level Switch,Fuel Theft,Oil Pressure Open Circuit,Auxiliary Input I,Auxiliary Input F,Auxiliary Input G,DG Phase Rotation,Mains Phase Rotation,Fuel Cap Open Circuit,Extended Over Load Trip
 
-to ignore the above alarm conditions. These alarms must match the text displayed in the genmon UI or the corrosponding controller config file (Briggs_Stratton_GC-1032.json)
+to ignore the above alarm conditions. These alarms must match the text displayed in the genmon UI or the corresponding controller config file (Briggs_Stratton_GC-1032.json)
 
 ## Three Phase ##
 
