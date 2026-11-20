@@ -132,6 +132,13 @@ Thanks to @mac1-131 for the following info. A discussion thread on other email s
 
 Also, you can setup application passwords for your account [here](https://myaccount.google.com/apppasswords).
 
+### Mail Servers with a Self Signed Certificate
+
+When SSL or TLS is used, genmon checks the mail server's certificate (sending and receiving email). If your mail server uses a self signed certificate (e.g. a local mail server, a NAS or a mail bridge program), sending email fails with an error like `certificate verify failed: self-signed certificate`. To fix this, either:
+
+* add the server's certificate to the trusted certificates on the Pi: copy it to `/usr/local/share/ca-certificates/` (the file name must end in `.crt`), run `sudo update-ca-certificates`, then restart genmon, or
+* turn off **Verify Server Certificate** in the email settings (`ssl_verify_cert = false` in mymail.conf). The email is still encrypted, but the server's certificate is not checked.
+
 ### Setting up Inbound Emails to Send Generator Commands
 
 1. In Genmon Settings, just turn it on and imap.gmail.com is fine, and the default folders are fine
