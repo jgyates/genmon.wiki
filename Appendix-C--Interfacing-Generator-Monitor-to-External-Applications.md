@@ -99,84 +99,98 @@ There is now a Home Assistant add on written by @jtubb that allows for better in
 
 ## Web API
 
-If you have setup secure http with a username and password you can login like this:
-
-```python
-    #!/usr/bin/env python3
-
-    import json
-    import requests
-    import urllib3
-
-    urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
-    BASE_URL = "https://192.168.1.10"
-
-    headers = {
-        "Origin": BASE_URL,
-        "Referer": f"{BASE_URL}/",
-        "User-Agent": "python-requests/2.x",
-    }
-    try:
-        with requests.Session() as session:
-            login_resp = session.post(
-                f"{BASE_URL}/",
-                data={
-                    "username": "myusername",
-                    "password": "mypassword",
-                },
-                headers=headers,
-                verify=False,
-                timeout=10,
-                allow_redirects=True,
-            )
-
-            print("login status:", login_resp.status_code)
-            print("cookies after login:", session.cookies.get_dict())
-            print("login body:", login_resp.text[:500])
-
-            login_resp.raise_for_status()
-
-            status_resp = session.get(
-                f"{BASE_URL}/cmd/gui_status_json",
-                headers={
-                    "Referer": f"{BASE_URL}/",
-                    "User-Agent": "python-requests/2.x",
-                },
-                verify=False,
-                timeout=10,
-            )
-
-            print("status status:", status_resp.status_code)
-            print(json.dumps(status_resp.json(), indent=2))
-    except Exception as e1:
-        print("Error: " + str(e1))
-
-```
-You can make calls to the web server. For example if you pi is at IP address 192.168.1.10 you can make use this url:
+The web interface (genserv.py) answers commands at `/cmd/<command>`. For example, if your Pi is at IP address 192.168.1.10 and uses the default web port (8000), this URL returns the status as JSON:
 
         http://192.168.1.10:8000/cmd/status_json
 
-The different commands are listed in the code at this [location](https://github.com/jgyates/genmon/blob/6187bbb236b99071b04df4f32db30bd9b237ea70/genmon.py#L818)
+From the Linux command line you can use curl:
 
-Another command of interest would be the "getbase" command:
-
-        http://192.168.1.10:8000/cmd/getbase
-
-This is command is used to change the colors of the menu on the web interface. It returns one of the following states:
-
-        ALARM, SERVICEDUE,EXERCISING, RUNNING,RUNNING-MANUAL,OFF, or READY
+         curl http://192.168.1.10:8000/cmd/status_json
 
 You can get all the info that is displayed in the web app with these commands:
 
          status_json, maint_json, outage_json, logs_json, monitor_json
 
-If you enter the url with your ip address in your browser you will see the output in JSON format. This can easily be used in most programming languages hat support sockets and JSON. From the Linux command line you can use the curl utility like this:
+Another command of interest is "getbase", which the web interface uses to set the colors of the menu. It returns one of these states:
 
-         curl http://192.168.1.10:8000/cmd/status_json
+        ALARM, SERVICEDUE, EXERCISING, RUNNING, RUNNING-MANUAL, OFF, or READY
 
-Note that if you are using secure http (HTTPS) with a username and password, normally you would use curl with the -u
-option however this does not currently work with the javascript based login for genmon so the python method is recommended.
+The commands the web interface accepts are listed in the `COMMANDS` table near the top of [genserv.py](https://github.com/jgyates/genmon/blob/master/genserv.py); most are passed to genmon, where they are listed in `ProcessCommand` in [genmon.py](https://github.com/jgyates/genmon/blob/master/genmon.py).
+
+### Commands that change something (POST and the CSRF token)
+
+Commands that change something (for example `setquiet`, `setremote`, `setexercise`, `settime`, `sendregisters`) must be sent as a POST request with the web interface's CSRF token in an `X-CSRFToken` header, with or without a login. Read the token from `/cmd/csrf_token`, which returns `{"csrf_token": "..."}`. The command's value is sent as a form field with the command's name. A request without the token is refused with `{"error": "CSRF validation failed"}`. Without a login, for example:
+
+        TOKEN=$(curl -s http://192.168.1.10:8000/cmd/csrf_token | python3 -c 'import json, sys; print(json.load(sys.stdin)["csrf_token"])')
+        curl -X POST -H "X-CSRFToken: $TOKEN" http://192.168.1.10:8000/cmd/settime
+ A read only login can only send `sendregisters` and `sendlogfiles` (the others answer "Read Only Mode" or "Access denied").
+
+### Secure HTTP (HTTPS) with a login
+
+If you set up secure HTTP with a username and password, log in first and keep the session cookie for the following requests. With HTTPS the web interface uses port 443 unless you set a different port, and the plain HTTP port only answers with a redirect to HTTPS. By default genmon uses a self signed certificate, so certificate checks are turned off below (`verify = False`, `curl -k`).
+
+In Python, with the requests library:
+
+```python
+#!/usr/bin/env python3
+# Read genmon data from the web interface with a login (HTTPS)
+import json
+
+import requests
+import urllib3
+
+# genmon uses a self signed certificate by default
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+BASE_URL = "https://192.168.1.10"  # add the port if it is not 443, e.g. "https://192.168.1.10:8443"
+USERNAME = "myusername"
+PASSWORD = "mypassword"
+MFA_CODE = ""  # only if MFA is enabled: the current code from your authenticator app
+
+with requests.Session() as session:
+    session.verify = False
+
+    # log in: the same form the login page sends
+    r = session.post(BASE_URL + "/", data={"username": USERNAME, "password": PASSWORD}, timeout=10)
+    r.raise_for_status()
+    if MFA_CODE:
+        r = session.post(BASE_URL + "/mfa", data={"code": MFA_CODE}, timeout=10)
+        r.raise_for_status()
+
+    # read: a GET of /cmd/<command>. If the login failed, the answer is the
+    # login page (HTML), not JSON
+    r = session.get(BASE_URL + "/cmd/status_json", timeout=10)
+    r.raise_for_status()
+    try:
+        status = r.json()
+    except ValueError:
+        raise SystemExit("Login failed: check the username, password (and MFA code)")
+    print(json.dumps(status, indent=2))
+
+    # change something: a POST with the CSRF token (here: set the generator's
+    # clock to the Pi's time). A command with a value sends it as a form field
+    # with the command's name, e.g. data={"setquiet": "on"}
+    token = session.get(BASE_URL + "/cmd/csrf_token", timeout=10).json()["csrf_token"]
+    r = session.post(BASE_URL + "/cmd/settime", headers={"X-CSRFToken": token}, timeout=10)
+    r.raise_for_status()
+    print(r.text)
+```
+
+With curl, log in once and keep the session cookie in a file (`-c` saves it, `-b` sends it). Note that `curl -u` (HTTP basic authentication) does not work, because the login is a form. The cookie file allows access to genmon, so keep it private.
+
+```bash
+# log in
+curl -k -c cookies.txt -o /dev/null -d "username=myusername" -d "password=mypassword" https://192.168.1.10/
+# read
+curl -k -b cookies.txt https://192.168.1.10/cmd/status_json
+# change something: a POST with the CSRF token (here: set the generator's clock)
+TOKEN=$(curl -sk -b cookies.txt https://192.168.1.10/cmd/csrf_token | python3 -c 'import json, sys; print(json.load(sys.stdin)["csrf_token"])')
+curl -k -b cookies.txt -X POST -H "X-CSRFToken: $TOKEN" https://192.168.1.10/cmd/settime
+# a command with a value sends it as a form field with the command's name
+curl -k -b cookies.txt -X POST -H "X-CSRFToken: $TOKEN" -d "setquiet=on" https://192.168.1.10/cmd/setquiet
+```
+
+If MFA is enabled, send the code after the login with `curl -k -b cookies.txt -c cookies.txt -o /dev/null -d "code=123456" https://192.168.1.10/mfa`.
 
 ## Extend genserv.py
 
