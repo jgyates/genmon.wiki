@@ -123,7 +123,16 @@ Commands that change something (for example `setquiet`, `setremote`, `setexercis
 
         TOKEN=$(curl -s http://192.168.1.10:8000/cmd/csrf_token | python3 -c 'import json, sys; print(json.load(sys.stdin)["csrf_token"])')
         curl -X POST -H "X-CSRFToken: $TOKEN" http://192.168.1.10:8000/cmd/settime
- A read only login can only send `sendregisters` and `sendlogfiles` (the others answer "Read Only Mode" or "Access denied").
+
+A read only login can only send `sendregisters` and `sendlogfiles` (the others answer "Read Only Mode" or "Access denied").
+
+### Commands in a URL (GET with the token)
+
+Before version 2.0.3 a command could be sent as a plain URL, for example `http://192.168.1.10:8000/cmd/setremote?setremote=start`. That URL now answers `{"error": "Use POST with the X-CSRFToken header, ..."}`, because any web page you visit could make your browser load it and start the generator. For tools that can only call a URL (home automation "HTTP request" actions, shortcuts, bookmarks), add the CSRF token to the URL as `csrf_token`:
+
+        http://192.168.1.10:8000/cmd/setremote?setremote=start&csrf_token=<token>
+
+Get the token once by opening `/cmd/csrf_token` in a browser (log in first if a login is set up). The token is the same for every request and only changes if the web interface's secret key changes. Another web site can not read the token, so it can not make a URL like this. If a login is set up, the tool must also be logged in (keep the session cookie, see below). The token gives access to these commands, so keep it as private as a password: a URL with the token may be saved in browser history or in the tool's settings and logs.
 
 ### Secure HTTP (HTTPS) with a login
 
