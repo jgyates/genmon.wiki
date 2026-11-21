@@ -58,7 +58,9 @@ In addition the the external dependencies there are additional python modules an
 * ./genmonlib/mycommon.py - This module provides common functions for all modules
 * ./genmonlib/mymodbus.py - Provides modbus protocol support
 * ./genmonlib/myserial.py - Provides serial communications support
-* ./data/ALARMS.txt - This text file contains generator error codes with descriptions and potential solutions. It is used by the program to supply additional details when error conditions are detected by the generator monitor.
+* ./data/ALARMS.csv - This CSV file contains the Evolution and Nexus alarm codes and their names. It is used by the program to name an alarm reported by the controller and the entries in the alarm log.
+* ./data/fuel/*.csv - These CSV files contain fuel consumption rates of Evolution air cooled and liquid cooled generators. They are used by the program to estimate fuel use. See data/fuel/README.md.
+* ./data/param/*.csv - These CSV files list the Evolution and Nexus liquid cooled models. They are used by the program to find the kW, voltage, frequency, phase and engine of a liquid cooled generator from the Parameter Group and Voltage Code set in the controller's dealer menu. See data/param/README.md.
 
 Due to the location of log files and conf files, root privileges are needed to execute the program. Other than these files, there are no requirements of root privileges.
 
