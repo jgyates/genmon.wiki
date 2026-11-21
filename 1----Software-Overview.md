@@ -344,7 +344,6 @@ usage:
     valid options:
        -h      display help
        -c      path of config files (with or without a trailing slash)
-       -p      Specify 2 or 3 for python version. 3 is default
 
 ## genloader.py (optional)
 
@@ -392,9 +391,10 @@ The web interfacea uses this program to update the software and backup configura
     -c     Used to specify the full path to config file directory (with or without a trailing slash)
     -l     Archive the log files, the full path of the log directory (with or without a trailing slash)
     -f     Update the OS software (apt) before the other options
-    -p     Specify 2 to use python 2, 3 is the default
     -s     Just copy config files to config directory
     -h     Display help
+
+Install (-i) and update (-u) stop with an error if Python is older than 3.9, the minimum for genmon 2.0 and later.
 
 The first time you use this script you must change the permissions of the file to make it executable with the following command:
 
