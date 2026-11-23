@@ -72,10 +72,9 @@ To facilitate communication differences is some controllers the following settin
 
 * Optionally, enable "Use Modbus FC4 instead of FC3" on the Advanced Setting page - This allows the use of modbus function 4 instead of function 3 to read modbus registers (Used for Briggs and Stratton controllers)
 * Use serial over network connections instead of direct serial connections. This includes [Modbus TCP and serial over IP variants](https://github.com/jgyates/genmon/wiki/Appendix-F----Serial-over-IP)
-* Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_baud_rate' and set it to the desired baud rate (e.g. serial_baud_rate=11520)
-* Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_parity' and set it to 1 for odd parity and 2 for even parity. Remove the entry for no parity 
+* Optionally, set the serial parity with the Serial Parity setting on the Advanced Settings Page of the web interface, or edit the /etc/genmon/genmon.conf file and add an entry named 'serial_parity' set to Even or Odd (1 for odd and 2 for even also work). Set it to None, or remove the entry, for no parity
 * Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_one_point_five_stop_bits' and set it to True to use 1.5 stop bits. Remove the entry or set it to False for 1 stop bit
-* Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_rate' and set it to the serial data rate (i.e. 115200, 19200, etc_ if using serial communications (not TCP). Only do this if the rate is something other than 9600 baud. The default rate is 9600. You can also change this setting on the Advanced Settings Page of the web interface.
+* Optionally, Edit the /etc/genmon/genmon.conf file and add an entry named 'serial_rate' and set it to the serial data rate (i.e. 115200, 19200, etc_ if using serial communications (not TCP). Only do this if the rate is something other than 9600 baud. The default rate is 9600. You can also change this setting on the Advanced Settings Page of the web interface. Older versions of this page used an entry named 'serial_baud_rate'; it is still read if 'serial_rate' is not set, but 'serial_rate' takes priority.
 
 ## JSON File Syntax
 
