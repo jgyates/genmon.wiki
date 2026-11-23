@@ -24,6 +24,7 @@ Details on MEBAY setup can be found on [this page](https://github.com/jgyates/ge
 | MEBAY DCxx  (DC04-DC90) | [MEBAY_DCxx.json](https://github.com/jgyates/genmon/blob/master/data/controller/MEBAY_DCxx.json) | [MEBAY DC4x, DC5x, DC6x, DC7x, DC8x and DC9x](https://mebay.cn/#/index/product_display/list?sign=product_display&id=39&level=1&random=7)|
 | SmartGen HGM40x0 | [SmartGen_HGM4000.json](https://github.com/jgyates/genmon/blob/master/data/controller/SmartGen_HGM4000.json) | [SmartGen HGM40x0 Series](https://www.smartgen-america.com/catalog/products/genset-controllers/)|
 | Basler DGC 2020HD | [Basler_DGC_2020HD.json](https://github.com/jgyates/genmon/blob/master/data/controller/Basler_DGC_2020HD.json) | [Product Page](https://www.basler.com/product/dgc-2020hd-digital-genset-controller/). See [this page](https://github.com/jgyates/genmon/wiki/Appendix-U-Basler-DGC-2020HD-Controller) for setup details.|
+| Cummins PowerCommand PCC1302 (PowerCommand 1.x) | [Cummins_PCC1302.json](https://github.com/jgyates/genmon/blob/master/data/controller/Cummins_PCC1302.json) | Used on many Cummins C-series standby generators. Register map from Cummins A029X159 (Modbus Register Mapping), section 12. Modbus address 1, 9600 baud, even parity. Monitoring only. See the notes below.|
 
 ### Kohler APM402 / Decision-Maker 3000 Notes
 
@@ -36,6 +37,20 @@ The [Kohler_APM402.json](https://github.com/jgyates/genmon/blob/master/data/cont
 * The switch state is Auto unless a "Not In Auto" alert is active, in which case it displays Off (engine stopped) or Manual (engine running).
 * Remote commands (start / stop / reset) are not supported. The controller command register requires a seed and hash that are not documented in TP-6113.
 * TP-6113 does not document registers for the L2-L3 and L3-L1 voltages, the L3-N voltage or the L3 current, so only L1 / L2 values and averages are displayed.
+
+### Cummins PowerCommand PCC1302 Notes
+
+The [Cummins_PCC1302.json](https://github.com/jgyates/genmon/blob/master/data/controller/Cummins_PCC1302.json) file supports the Cummins PowerCommand PCC1302 (PowerCommand 1.x family) over Modbus RTU on the controller's RS-485 port. This is the controller used on many Cummins C-series standby generators, often with a PC500 / PC550 gateway. It was tested on a 36 kW natural gas C36N6 (208 V three phase). The register map is from Cummins document A029X159 (Modbus Register Mapping, Issue 26), section 12 "PCC 1301/PowerCommand 1.x/PS0500 Modbus Register Map".
+
+* **Wiring:** PCC1302 TB15-3 = A (+), TB15-4 = B (-), TB15-1 = common. The twisted pair that went to a PC500 / PC550 gateway can be reused.
+* **Settings:** on the Advanced Settings page set Controller Type to custom, Custom Controller Config File to Cummins_PCC1302.json, Modbus slave address to 01, Serial Data Rate to 9600 and Serial Parity to Even (in genmon.conf, `serial_parity = Even`; genmon 2.0.4 and later also accept 2).
+* **Generator ratings:** the controller has no registers for rated kW, RPM or battery voltage, so set Nominal RPM (1800 for a 60 Hz C-series set, 1500 for 50 Hz), Maximum kW Output, Rated Frequency, Generator Phase and Nominal Battery Voltage (12 or 24) on the Settings page. The gauges are scaled from these values.
+* **Displayed values:** switch state (Off / Auto / Manual), engine state (Ready / Precrank / Ramp / Running), active fault code and type, NFPA 110 and extended annunciation conditions, line to neutral and line to line voltages, phase and average currents, kVA, frequency, RPM, battery voltage, oil pressure, coolant temperature, run hours, number of starts, the controller's exercise scheduler status and the controller clock. The PCC1302 does not report kW, only kVA.
+* **Rated voltage, frequency and connection:** registers 43000-43003 (alternator nominal voltage, 50 / 60 Hz, single / three phase, delta / wye) are shown on the Maintenance page. These have not yet been confirmed on a generator; if they do not appear, the controller did not answer those reads.
+* **Oil pressure:** A029X159 lists register 40062 as kPa, but the tested controller reports psi x 0.1 (68.2 psi, matching a mechanic's gauge). If your oil pressure looks wrong, please report it.
+* **Clock:** the controller clock is 12 hour and has no AM / PM register, so the generator time does not show AM or PM.
+* **Monitoring only:** remote start / stop, fault reset, the E-stop register and setting the controller clock are not supported. These registers are writable on the PCC1302 and can stop the generator or change its settings, so they were left out on purpose.
+* The controller accepts reads of 1 to 16 registers, and rejects a read that includes an address it does not implement, so each register is read on its own.
 
 ## Remote Commands
 Some controllers have remote commands for things like resetting alarms and remotely starting and stopping the generator. In some cases this functionality has been added to the custom controller configuration. Some controllers, for example the ComAp controller, require these commands to be enabled by the user via the controller interface before they can be used. If remote commands do not work on your controller, the consult your controller documentation.
