@@ -603,6 +603,33 @@ Data imported via MQTT will be displayed as both a gauge (unless the "Exclude Ga
 
 The "Use Data for Calculations" setting can not be used with the [gencthat.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gencthatpy-optional) add on as the both import the same types of data.
 
+**Topics that publish JSON**: By default each topic must publish a single number (e.g. `10.5`). Many devices (e.g. Shelly, Tasmota and Zigbee2MQTT) instead publish one topic with several readings in a JSON object. For these, use the "JSON Keys" setting to tell the add on which value to read from each topic. The JSON Keys setting is a comma separated list that lines up with the Topics list, the same way as the other settings:
+
+- Enter the name of the value to read for a topic that publishes JSON.
+- For a value nested inside another object, separate the names with a dot (e.g. `ENERGY.Power`). A number selects an item from a list (e.g. `readings.0`).
+- Leave an entry blank for a topic that publishes a plain number.
+- If none of your topics publish JSON, leave the setting empty.
+
+To read several values from one topic, list the topic once for each value. For example, a Shelly Pro 3EM publishes `shellypro3em400/status/em:0` with a payload like this:
+
+```
+{"id":0,"a_current":10.088,"a_voltage":122.6,"a_act_power":1125.5,"b_current":2.226,"b_voltage":123.3,"b_act_power":230.1, ...}
+```
+
+To import the current and voltage of both legs, use these settings:
+
+```
+Topics:          shellypro3em400/status/em:0, shellypro3em400/status/em:0, shellypro3em400/status/em:0, shellypro3em400/status/em:0
+JSON Keys:       a_current, b_current, a_voltage, b_voltage
+Displayed Name:  Leg A Current, Leg B Current, Leg A Voltage, Leg B Voltage
+Units:           A, A, V, V
+Sensor Type:     ct1, ct2, voltageleg1, voltageleg2
+Nominal Values:  100, 100, 120, 120
+Maximum Values:  125, 125, 150, 150
+```
+
+If a message does not contain a numeric value for a key (the key is missing, the value is `null`, or the message is not JSON), that value is skipped and the gauge keeps its last reading. Note that the add on imports at most four topics, and a topic listed several times counts once for each entry.
+
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
 
 ## genexercise.py (optional)
