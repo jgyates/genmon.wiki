@@ -10,7 +10,7 @@ The genmon program typically runs out of the /home/pi/genmon/ directory and the 
 The default settings for the initial installation uses the following relevant parameters:
 
 * /etc/genmon/genmon.conf - server_port = 9082
-* /etc/genmon/genmon.conf - loglocation = /var/log/
+* /etc/genmon/genmon.conf - loglocation = /var/log/genmon/ (/var/log/ on installs from before genmon 2.0.6)
 * /etc/genmon/genmon.conf - http_port = 8000 (or https_port=443 if secure web interface is used)
 * /etc/genmon/genmon.conf - multi_instance = True
 

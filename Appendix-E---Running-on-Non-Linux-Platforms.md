@@ -17,7 +17,7 @@ where <path to conf file> is the folder with the config files, something like C:
 
 Use the forward slash "/" slash instead of the backward "\" slash when specifyuing Windows path names. Python uses the forward slash as a special character so you can not use it alone as a path delimiter.
 
-Also, the log files, by default are written to /var/log. To change the location of your log files you can modify your genmon.conf file (logfilelocation=).
+Also, the log files, by default are written to /var/log/genmon/. To change the location of your log files you can modify your genmon.conf file (loglocation=).
 
 While the software has not been tested on non Linux platforms, since it is python it should run OK. If you attempt this feel free to open and issue if you have any problems or let me know via opening and issue if you are successful.
 
@@ -55,9 +55,9 @@ This will launch the windows install script. You will be prompted to ask a coupl
 
 6) Once the script is complete, edit the file c:\Users\testuser\project\config\genmon.conf 
 
-Change the logfilelocation from
+Change the loglocation from
 
-    loglocation = /var/log/
+    loglocation = /var/log/genmon/
 
 to
 

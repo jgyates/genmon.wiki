@@ -250,7 +250,7 @@ In addition the the above mentioned ClientInterface.py application, genmon.py su
 
 genserv.py is a python application that uses the Flask library/framework (http://flask.pocoo.org/). This approach allows a quick and simple python socket interface to be translated to a javascript based web interface. The genserv.py app, when executed, will serve up a simple web page that will display the status of the generator. Both the genserv.py app and the genmon.py app can be hosted on a single Raspberry Pi although you should be able to move the genserv.py program to another system with little modification. The web application provides most of the information supplied by genmon.py. The setup for flask is detailed at http://flask.pocoo.org/. I did not used a virtual environment since this is a single purpose and low traffic web app (i.e. I do not expose the web app to the internet, only my local network). Before making the web app reachable from the internet, read [the note on the Home page](https://github.com/jgyates/genmon/wiki#connectivity) and [Appendix V](https://github.com/jgyates/genmon/wiki/Appendix-V-Using-a-Reverse-Proxy-with-Genmon); for most people a VPN is the safer way to use genmon away from home. 
 
-The application requires modules in the genmonlib directory. Genserv.py also uses the same configuration files (/etc/genmon/genmon.py and /etc/genmon/mymail.conf). The file /var/log/genserv.log is used for logging errors. The program genserv.py has one optional command line argument of the IP address of the system genserv.py is hosted. The default value is localhost, so if no command line argument is supplied the program assumes that genmon.py and genserv.py are on the same system. The flask library serve up static HTML, CSS and javascript files which are stored in a directory below the genserv.py app named static.
+The application requires modules in the genmonlib directory. Genserv.py also uses the same configuration files (/etc/genmon/genmon.py and /etc/genmon/mymail.conf). The file genserv.log in the [log folder](https://github.com/jgyates/genmon/wiki/3.5---General-Troubleshooting#log-files) is used for logging errors. The program genserv.py has one optional command line argument of the IP address of the system genserv.py is hosted. The default value is localhost, so if no command line argument is supplied the program assumes that genmon.py and genserv.py are on the same system. The flask library serve up static HTML, CSS and javascript files which are stored in a directory below the genserv.py app named static.
 
 The default settings provide for hosting the web app on port 8000 however you can change the port number via the settings. Once genmon.py and genserv.py are running, from your internet browser use the following format for the web address:
 
@@ -346,7 +346,7 @@ The genloader.py program is used to start and stop genmon and the supporting pro
 
 The parameters for this program are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genloader.conf)
 
-Multiple sections are allowed so multiple programs can be loaded. Errors for genloader.py will be logged to /var/log/genloader.log
+Multiple sections are allowed so multiple programs can be loaded. Errors for genloader.py will be logged to genloader.log in the [log folder](https://github.com/jgyates/genmon/wiki/3.5---General-Troubleshooting#log-files)
 
 genloader.py has the following command line arguments:
 
@@ -747,7 +747,9 @@ If entities are not appearing in Home Assistant after enabling this addon:
     Default is homeassistant for both
 4) Check add on logs for errors:
 
-        tail -f /var/log/genhomeassistant.log
+        tail -f /var/log/genmon/genhomeassistant.log
+
+    (/var/log/genhomeassistant.log on installs from before genmon 2.0.6, see the [log folder](https://github.com/jgyates/genmon/wiki/3.5---General-Troubleshooting#log-files))
 
 5) Restart genmon after any configuration changes:
 
