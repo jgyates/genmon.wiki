@@ -335,6 +335,8 @@ Also, if you do not wish to change the file permissions you can run the program 
 
      bash ./startgenmon.sh restart
 
+If genmon is started by a systemd service ([genmonmaint.sh -S on](https://github.com/jgyates/genmon/wiki/1----Software-Overview#starting-genmon-at-boot-with-systemd-optional)), startgenmon.sh starts, stops and restarts it with systemctl, so systemd knows whether genmon is running. The commands above stay the same.
+
 ***NOTE*** - The startgenmon.sh program was originally written to start and stop the programs directly, however the file is overwritten every time the software is updated. To resolve this issue the startgenmon.sh script now calls genloader.py (see below) to start and stop each program.
 
 The second command line parameter is only used if you are running multiple instances of genmon. The second parameter is the full path to the configuration directory.
@@ -375,6 +377,7 @@ genmonmaint.sh is a Linux bash script that is designed aid in the maintenance of
  * install - Install the required libraries needed to run genmon and optionally setup the serial port
  * updatelibs - Update installed libraries to the latest version
  * backup - backup configuration and data files
+ * service - optionally start genmon at boot with a systemd service instead of crontab
 
 The web interfacea uses this program to update the software and backup configuration files.
  Usage:  
@@ -386,6 +389,7 @@ The web interfacea uses this program to update the software and backup configura
     -b     Backup genmon configuration
     -t     Restore a backup, the full path of the backup file
     -r     Refresh (update) required libraries
+    -d     Install the libraries the enabled add-ons need (without starting or stopping genmon)
     -u     Update genmon to the latest version
     -v     Display the github hash of the current source
     -C     Remove *.pyc files (clean pre-compiled python files)
@@ -394,6 +398,7 @@ The web interfacea uses this program to update the software and backup configura
     -l     Archive the log files, the full path of the log directory (with or without a trailing slash)
     -f     Update the OS software (apt) before the other options
     -s     Just copy config files to config directory
+    -S     on or off: start genmon at boot with a systemd service (on) or from crontab (off), see below
     -h     Display help
 
 Install (-i) and update (-u) stop with an error if Python is older than 3.9, the minimum for genmon 2.0 and later.
@@ -413,6 +418,39 @@ To install the required libraries type:
 The "install" option will optionally modify your crontab scripts to have genmon run at boot time and optionally copy your configuration files to the /etc/genmon/ directory. Also, if you do not wish to change the file permissions you can run the program like this:
 
      bash ./genmonmaint.sh -u
+
+### Starting genmon at boot with systemd (optional)
+
+By default genmon is started at boot from the crontab of the root user (see the install option above). On a system with systemd, such as Raspberry Pi OS, genmon can be started by a systemd service instead:
+
+     bash ./genmonmaint.sh -S on
+
+or, for a copy of genmon with its configuration files in another folder:
+
+     bash ./genmonmaint.sh -S on -c /home/pi/generator1/
+
+This stops genmon, installs and starts the service, and removes the crontab entry that started this copy of genmon. The crontab entries of other copies of genmon are not changed. To go back to starting genmon from crontab:
+
+     bash ./genmonmaint.sh -S off
+
+(with the same -c option, if you used one). This removes the service, adds the crontab entry back and starts genmon.
+
+With the service:
+
+ * genmon starts as soon as the network is up, instead of 30 seconds after the system starts.
+ * Each copy of genmon has its own service, named after its configuration folder: genmon@etc-genmon for /etc/genmon/, genmon@home-pi-generator1 for /home/pi/generator1/. Stopping one copy never stops another. For a folder with other characters in its name, `systemd-escape --path <folder>` shows the name used.
+ * [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh) and the restart and update options in the web interface start and stop genmon through systemd. You can also use systemctl:
+
+       sudo systemctl status genmon@etc-genmon
+       sudo systemctl restart genmon@etc-genmon
+
+ * The messages genloader.py writes when it starts and stops genmon are also in the system journal:
+
+       journalctl -u genmon@etc-genmon -b
+
+   Raspberry Pi OS keeps the journal in memory, so it is cleared when the system restarts. The log files in the log folder (genloader.log, genmon.log, genserv.log, and the console logs such as genserv_console.log) are kept as before.
+
+The service runs genmon as root, the same as the crontab entry. Starting genmon from crontab is still the default: nothing changes unless you use -S on.
 
 ## gensms.py (optional)
 

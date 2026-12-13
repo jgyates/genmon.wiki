@@ -42,6 +42,19 @@ Notice the last parameter is the folder of the configuration files. To exit the 
 
 Once you reboot all instances specified in the crontab should start.
 
+### Using systemd instead of crontab (optional)
+
+Instead of crontab entries, each instance can be started at boot by its own systemd service. For each instance, give its configuration folder:
+
+     bash ./genmonmaint.sh -S on -c /home/pi/generator1/
+
+This also removes the crontab entry of that instance; the entries of the other instances are not changed. Each service is named after its configuration folder (genmon@home-pi-generator1 for /home/pi/generator1/), so each instance can be started, stopped and checked on its own:
+
+     sudo systemctl status genmon@home-pi-generator1
+     journalctl -u genmon@home-pi-generator1 -b
+
+The startgenmon.sh commands below work the same with or without a service. See [Starting genmon at boot with systemd](https://github.com/jgyates/genmon/wiki/1----Software-Overview#starting-genmon-at-boot-with-systemd-optional) for more.
+
 The following is a bash script that can be used to start multiple instances of genmon:
 
     mygens=("1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15" "16" "17" "18" "19" "20" "21" "22")
