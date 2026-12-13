@@ -14,7 +14,7 @@ A reverse proxy is useful if you want to:
 2. **Move genmon's HTTPS port** if the proxy runs on the same computer and needs port 443: Settings, Advanced, Override HTTPS port, e.g. 8443.
 3. **Tell genmon a proxy is in front of it.** Turn on Settings, Advanced, Behind a Reverse Proxy and save (genmon restarts), or add `web_behind_proxy = True` to genmon.conf and restart genmon.
 
-    genserv then takes the browser's address and the name it used (`https://genmon.example.com`) from the X-Forwarded-For, X-Forwarded-Proto and X-Forwarded-Host headers the proxy adds. Passkeys need this, since they check the name the browser used. genserv.log shows `web_behind_proxy is set in genmon.conf, using the X-Forwarded headers from the reverse proxy` at each start. Leave it off when there is no proxy: anyone could send those headers.
+    genserv then takes the browser's address and the name it used (`https://genmon.example.com`) from the X-Forwarded-For, X-Forwarded-Proto and X-Forwarded-Host headers the proxy adds. Passkeys check the name the browser used, so they need this with a proxy that does not pass on the browser's Host header (Caddy does not when it connects to genmon over HTTPS; the nginx example below does). Turn it on with any proxy. genserv.log shows `web_behind_proxy is set in genmon.conf, using the X-Forwarded headers from the reverse proxy` at each start. Leave it off when there is no proxy: anyone could send those headers.
 4. **Only let the proxy reach genmon.** If the proxy runs on the same computer as genmon, add this line to genmon.conf so genmon only answers on that computer:
 
         flask_listen_ip_address = 127.0.0.1
