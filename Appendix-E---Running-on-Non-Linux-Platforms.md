@@ -91,5 +91,5 @@ Make any other changes to the genmon.conf file that may be needed, for example t
 ### Unhandled Things / Known Issues with Genmon on Windows:
 1) starting genmon on boot. The install script does not modify the Windows system to start genmon on every boot. You can use the command listed above to do that.
 2) genmon attempts to restart after a software update is applied. The restart does not always work in my testing. Your mileage may vary.
-3) Windows firewall blocks external access to web site to the genmon web server that show the generator status. You can access it locally or modify the Windows security settings to allow the web interface to be accessible to other computers. Exposing genmon to the internet is not recommended. If you want access outside or your local network then a VPN is recommended.
+3) Windows firewall blocks external access to web site to the genmon web server that show the generator status. You can access it locally or modify the Windows security settings to allow the web interface to be accessible to other computers. For access away from home a VPN is recommended; see [the note on the Home page](https://github.com/jgyates/genmon/wiki#connectivity) before making genmon reachable from the internet.
 

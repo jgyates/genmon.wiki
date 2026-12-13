@@ -95,11 +95,7 @@ These options are used for configuration and enabling debugging. genmon.conf has
 
 The parameters for genmon.conf are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genmon.conf)
 
-***Note:*** Weather information relies on the pyowm (Python Open Weather Map) python library. If you installed the Generator Monitor Software before version 1.9.6 and are upgrading you must run this command:
-
-    sudo pip3 install pyowm
-
-If you installed version 1.9.6 or later then this library installation is included in install script and instructions.
+***Note:*** Weather information relies on the pyowm (Python Open Weather Map) python library. 
 
 # Configuring mymail.py
 
@@ -252,9 +248,7 @@ In addition the the above mentioned ClientInterface.py application, genmon.py su
 
 ## genserv.py (Web Application)(optional)
 
-genserv.py is a python application that uses the Flask library/framework (http://flask.pocoo.org/). This approach allows a quick and simple python socket interface to be translated to a javascript based web interface. The genserv.py app, when executed, will serve up a simple web page that will display the status of the generator. Both the genserv.py app and the genmon.py app can be hosted on a single Raspberry Pi although you should be able to move the genserv.py program to another system with little modification. The web application provides most of the information supplied by genmon.py. The setup for flask is detailed at http://flask.pocoo.org/. I did not used a virtual environment since this is a single purpose and low traffic web app (i.e. I do not expose the web app to the internet, only my local network). If you want expose the web app to the internet I would recommend adding authentication, using virtual environment and possibly a full web server to actually serve up the web pages since security concerns would be heightened on a public web server. To install Flask type:
-
-     pip3 install Flask
+genserv.py is a python application that uses the Flask library/framework (http://flask.pocoo.org/). This approach allows a quick and simple python socket interface to be translated to a javascript based web interface. The genserv.py app, when executed, will serve up a simple web page that will display the status of the generator. Both the genserv.py app and the genmon.py app can be hosted on a single Raspberry Pi although you should be able to move the genserv.py program to another system with little modification. The web application provides most of the information supplied by genmon.py. The setup for flask is detailed at http://flask.pocoo.org/. I did not used a virtual environment since this is a single purpose and low traffic web app (i.e. I do not expose the web app to the internet, only my local network). Before making the web app reachable from the internet, read [the note on the Home page](https://github.com/jgyates/genmon/wiki#connectivity) and [Appendix V](https://github.com/jgyates/genmon/wiki/Appendix-V-Using-a-Reverse-Proxy-with-Genmon); for most people a VPN is the safer way to use genmon away from home. 
 
 The application requires modules in the genmonlib directory. Genserv.py also uses the same configuration files (/etc/genmon/genmon.py and /etc/genmon/mymail.conf). The file /var/log/genserv.log is used for logging errors. The program genserv.py has one optional command line argument of the IP address of the system genserv.py is hosted. The default value is localhost, so if no command line argument is supplied the program assumes that genmon.py and genserv.py are on the same system. The flask library serve up static HTML, CSS and javascript files which are stored in a directory below the genserv.py app named static.
 
@@ -264,10 +258,6 @@ The default settings provide for hosting the web app on port 8000 however you ca
      Example: http://YourIPAddressGoesHere:8000
 
 Internally, the javascript, calls to the genserv.py app, which communicates with genmon.py via private socket calls.
-
-To execute genserv.py as a background process type:
-
-     sudo python3 genserv.py &
 
 The highlight colors in the web interface will change color based on the generator status (running, ready, exercise).
 
@@ -471,12 +461,6 @@ These are the conditions that are notified. These are handled via the [/genmon/g
 * Service State - Active is service is due with the controller (Evolution and Nexus only)
 * Pi Hardware Sensor State - OK if all is good, otherwise it will report if CPU Throttling, CPU Undervoltage or CPU Frequency cap conditions have occurred on the pi. These are indicators of overheating or power supply voltage problems and can cause issues with the operation of your pi. These messages will not be sent on non pi platforms.
 
-To install the Twilio support library type:
-
-     apt-get install build-essential libssl-dev libffi-dev python3-dev
-     sudo pip3 install -U pyopenssl
-     sudo pip3 install twilio
-
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gensms.conf)
 
 Any errors will be logged to /etc/genmon/gensms.log
@@ -529,10 +513,6 @@ This program sends short notices using the same topics described in the [gensms]
 The genpushover.py module, provided by @sjbader, will send push notifications via the Pushover Application Framework to a mobile device with the Pushover Application installed. To use this module:
 
 Create an account at [pushover.net](https://pushover.net).
-
-Install chump on your raspberry pi:
-
-    sudo pip3 install chump
 
 The application requires modules in the genmonlib directory.
 
@@ -595,10 +575,7 @@ In addition to publishing genmon data to MQTT topics, the ability to send comman
 The above will start an Evolution controller. For more commands see [the genmon.py overview.](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonpy-required)
 
 
-The genmqtt.py program requires the paho-mqtt python library. To install this library run the following command:
-
-    sudo pip3 install paho-mqtt
-
+The genmqtt.py program requires the paho-mqtt python library. 
 You can validate settings with the mosquitto_sub program, which is included with mosquitto MQTT server like this (assuming you have not changed the default root topic of 'generator'):
 
     mosquitto_sub -h localhost -t generator/# -u username -P password -F %t:%p
@@ -1325,9 +1302,6 @@ The Hubitat driver and instructions for installing it on the Hubitat side are av
 
 **Dependencies:** This addon requires the [aiohttp](https://docs.aiohttp.org/) Python library. Install it with:
 
-```
-sudo pip3 install aiohttp
-```
 
 **Configuration**
 
