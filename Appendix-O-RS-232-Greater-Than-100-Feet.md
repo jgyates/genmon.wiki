@@ -17,7 +17,7 @@ The equipment used follows.
 
 [Anmbest 2PCS MAX3232 3.3V to 5V DB9 Male RS232 Serial Prot to TTL Converter Module Root Connector for Arduino Raspberry Pi and Micro-controllers](https://www.amazon.com/gp/product/B07LBDZ9WG/ref=ppx_yo_dt_b_asin_title_o03_s01?ie=UTF8&psc=1) *** NOTE *** As of January, 2022 these came with the Dupont connectors needed for connecting it to the Raspberry Pi GPIO pins.
 
-## RS-232 to RS-442 Converter
+## RS-232 to RS-422 Converter
 
 [DTECH RS232 to RS485 / RS422 Serial Communication Data Converter Adapter Mini-Size](https://www.amazon.com/gp/product/B0196AO1IG/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1&qty=2)
 

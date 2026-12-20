@@ -7,7 +7,7 @@ This project will monitor a backup generator that utilizes the Generac Controlle
 * Generac [H-100](https://github.com/jgyates/genmon/wiki/Appendix-G-Generac-H-100,-G-Panel-and-PowerZone-Controllers) Industrial Controllers
 * The H-100 controller is used in industrial generators from Generac and Eaton.
 * Generac G-Panel based Industrial Controllers
-* Generac [PowerPact](https://github.com/jgyates/genmon/wiki/Appendix-R---Replacing-Generac-MobileLink-with-Genmon-on-a-PowerPact-7.5-KW)
+* Generac PowerPact
 * [2008 Era Generac Pre-Nexus](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/2008-PreNexusController.jpg) controllers. See [this](https://github.com/jgyates/genmon/wiki/Appendix-D-Known-Issues) page for more info.
 * Generac [PowerZone Pro/Sync and PowerZone 410](https://github.com/jgyates/genmon/wiki/Appendix-G-Generac-H-100,-G-Panel-and-PowerZone-Controllers) controllers
 * Custom Controller Interface for supporting other generators that use modbus over serial or modbus over TCP. More info on this is located [here](https://github.com/jgyates/genmon/wiki/Appendix-N-Genmon-Supporting-Other-Controller-Types). Deep See Electronics, Briggs & Stratton, etc.
@@ -114,15 +114,15 @@ Gemmon supports several type of generator controllers. The following table shows
 
 | Controller | Description | Setup |
 |---|---|---|
-| Evolution 1.0 Air Cooled, Evolution 2.0 Air Cooled, Evolution Liquid Cooled, [Evolution Liquid Cooled 4.5L](https://github.com/jgyates/genmon/wiki/Appendix-D-Known-Issues#18-liquid-cooled-45l-model-serial-data-rate), Nexus Air Cooled, Nexus Liquid Cooled, Generac PowerPact, Generac Synergy and [Power Zone 200](https://github.com/jgyates/genmon/wiki/Appendix-T-Generac-Power-Zone-200-Information) | Generac Residential | Use the default setting. Settings -> Advanced -> Controller Type -> evolution_nexus |
+| Evolution 1.0 Air Cooled, Evolution 2.0 Air Cooled, Evolution Liquid Cooled, [Evolution Liquid Cooled 4.5L](https://github.com/jgyates/genmon/wiki/Appendix-D-Known-Issues#18-liquid-cooled-45l-model-serial-data-rate), Nexus Air Cooled, Nexus Liquid Cooled, Generac PowerPact, Generac Synergy and [Power Zone 200](https://github.com/jgyates/genmon/wiki/Appendix-T-Generac-Power-Zone-200-Information) | Generac Residential | Use the default setting. Settings -> Advanced -> Controller Type -> generac_evo_nexus |
 | [Generac H-100 and G-Panel](https://github.com/jgyates/genmon/wiki/Appendix-G-Generac-H-100,-G-Panel-and-PowerZone-Controllers) | Industrial Generac | Settings -> Advanced -> Controller Type -> h_100 |
 | [Generac Power Zone Pro](https://github.com/jgyates/genmon/wiki/Appendix-G-Generac-H-100,-G-Panel-and-PowerZone-Controllers) | Industrial Generac | Settings -> Advanced -> Controller Type -> powerzone_pro |
 | [Generac Power Zone 410](https://github.com/jgyates/genmon/wiki/Appendix-G-Generac-H-100,-G-Panel-and-PowerZone-Controllers) | Industrial Generac | Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> Power_Zone_410.json |
 | [Briggs & Stratton GC-1032](https://github.com/jgyates/genmon/wiki/Appendix-P-Briggs-and-Stratton-Controller-Information) | Residential | Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> Briggs_Stratton_GC-1032.json |
-| ComAP Controller | [ComAP IG-NT](https://www.comap-control.com/products/controllers/paralleling-gen-set-controllers/inteligen/inteligen-nt/) | Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> ComAP.json|
+| ComAP Controller | [ComAP IG-NT](https://www.comap-control.com/products/controllers/paralleling-gen-set-controllers/inteligen/inteligen-nt/) | Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> ComAp.json|
 | Deepsea | [Deepsea](https://www.deepseaelectronics.com/genset)| Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> Deepsea_controller.json|
 | Kohler APM603| [Product Page](https://powersystems.kohlerenergy.com/en/product/apm603)| Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> Kohler_APM603.json |
-| Kohler APM402 / Decision-Maker 3000 | [Operation Manual](https://techcomm.kohler.com/techcomm/pdf/tp6694.pdf)| Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> Kohler_APM402.json |
+| Kohler APM402 / Decision-Maker 3000 | Operation Manual (Kohler TP-6694)| Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> Kohler_APM402.json |
 | [MEBAY DCxx  (DC04-DC90)](https://github.com/jgyates/genmon/wiki/Appendix-R---MEBAY-Controller-with-RS-485) | [MEBAY DC4x, DC5x, DC6x, DC7x, DC8x and DC9x](https://mebay.cn/#/index/product_display/list?sign=product_display&id=39&level=1&random=7)| Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> MEBAY_DCxx.json |
 | SmartGen HGM40x0 | [SmartGen HGM40x0 Series](https://www.smartgen-america.com/catalog/products/genset-controllers/)| Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> SmartGen_HGM4000.json |
 | [Basler DGC 2020HD](https://github.com/jgyates/genmon/wiki/Appendix-U-Basler-DGC-2020HD-Controller) | [Product Page](https://www.basler.com/product/dgc-2020hd-digital-genset-controller/)| Settings -> Advanced -> Controller Type -> custom, then Settings -> Advanced -> Custom Controller Config File -> Basler_DGC_2020HD.json |
@@ -133,11 +133,13 @@ Gemmon supports several type of generator controllers. The following table shows
 
 
 ## Setting Up Your Raspberry Pi (Serial Port)
-Since there are several version of the raspberry Pi out and also several options regarding the operating system, I will leave this section somewhat minimal. I used a Raspberry Pi 3 with [Raspbian](https://www.raspberrypi.org/downloads/raspbian/) Lite. There are many resources on the web for setting up a Raspberry Pi so I will only include links for setting up the serial port. The Linux device name of the serial port changed or at least the symbolic link changed starting with the Raspberry Pi 3 from /dev/ttyAMA0 to /dev/serial0 so if you are using the onboard serial port you will want to validate the device name and make sure genmon.conf reflects the serial device name of your Raspberry Pi and Linux distribution. The following two links are helpful in setting up the serial port on the Raspberry Pi:
+Since there are several version of the raspberry Pi out and also several options regarding the operating system, I will leave this section somewhat minimal. I used a Raspberry Pi 3 with [Raspberry Pi OS](https://www.raspberrypi.com/software/) Lite. There are many resources on the web for setting up a Raspberry Pi so I will only include links for setting up the serial port. The Linux device name of the serial port changed or at least the symbolic link changed starting with the Raspberry Pi 3 from /dev/ttyAMA0 to /dev/serial0 so if you are using the onboard serial port you will want to validate the device name and make sure genmon.conf reflects the serial device name of your Raspberry Pi and Linux distribution. The following links are helpful in setting up the serial port on the Raspberry Pi:
 
 [General Setup of the serial port for a Raspberry Pi](http://elinux.org/RPi_Serial_Connection)
 
-[An updated serial port setup instructions based on the Raspberry Pi 3](http://spellfoundry.com/2016/05/29/configuring-gpio-serial-port-raspbian-jessie-including-pi-3/)
+[Raspberry Pi documentation on the UARTs](https://www.raspberrypi.com/documentation/computers/configuration.html#configuring-uarts)
+
+[Setting up your Pi and serial port for genmon](https://github.com/jgyates/genmon/wiki/3.2--Setup-Your-Pi-and-Serial-Port)
 
 One important step is to validate your serial port is working properly. You can validate the serial port is working properly by using the program serialtest.py in this repository. To validate your serial port connect the RS-232 transmit to RS-232 receive and follow the instructions in the software section on [serialtest.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsserialtestpy-optional). Also, you can validate your cable by connecting your cable to your serial port and connecting transmit to receive at the far end of the cable so you will be looping back through your cable, then repeat the serialtest.py test.
 

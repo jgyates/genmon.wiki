@@ -13,8 +13,7 @@ GenMon supports multiple ways to export information to external applications. Ap
 
 The following repository items are examples of how to interface to Genmon:
 
-* Web UI - [genserv.py](https://github.com/jgyates/genmon/blob/master/genserv.py), [/static/genmon.js](https://github.com/jgyates/genmon/blob/master/static/genmon.js). These modules show how to interface to genmon via the web interface.
-* Web UI = [/static/internal.js](https://github.com/jgyates/genmon/blob/master/static/internal.js). This modules uses JSON formatted data to display registers.
+* Web UI - [genserv.py](https://github.com/jgyates/genmon/blob/master/genserv.py), [/static/js/genmon.js](https://github.com/jgyates/genmon/blob/master/static/js/genmon.js). These modules show how to interface to genmon via the web interface.
 * [ClientInterface.py](https://github.com/jgyates/genmon/blob/master/ClientInterface.py) - This command line application uses the myclient.py python module to make socket calls. See the genmon documentation for use.
 * [ClientInterface.java](https://github.com/jgyates/genmon/blob/master/OtherApps/ClientInterface.java) - This java module is the java equivalent of myclient.py. It has had minimal testing but is provided as an example of interfacing to genmon via java
 If there are any questions regarding how to interface to genmon, feel free to open a thread in the issues section of this project.
@@ -89,13 +88,16 @@ The format of the JSON file can be any valid JSON however for optimal visibility
     ]
 ```
 
-Note that in the above example, a new section (Energy Monitor) is denoted by an object with a list 
+Note that in the above example, a new section (EmonPi) is denoted by an object with a list 
 
 ## Home Automation
 There are a few folks who have integrated Genmon with some home automation software like Grafana, NodeLink and Home Assistant. For more info search the issues in this project for the "automation" label. To better integrate with home automation software, the program [genmqtt.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmqttpy-optional) was created to import genmon data into a MQTT broker. MQTT is a transport protocol that is used in "Internet of Things" (IoT) and Home Automation applications.
 
 ### Home Assistant
-There is now a Home Assistant add on written by @jtubb that allows for better integration with Home Assistant. More details are [here](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genhomeassistantpy-optional).
+There are two ways to integrate genmon with Home Assistant without writing YAML:
+
+* The [genhalink](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genhalinkpy-optional) add on with the [genmon Home Assistant integration](https://github.com/jgyates/genmon-ha) (no MQTT broker needed).
+* The [genhomeassistant](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genhomeassistantpy-optional) add on written by @jtubb, which uses MQTT discovery.
 
 ## Web API
 
@@ -111,7 +113,7 @@ You can get all the info that is displayed in the web app with these commands:
 
          status_json, maint_json, outage_json, logs_json, monitor_json
 
-Another command of interest is "getbase", which the web interface uses to set the colors of the menu. It returns one of these states:
+Another command of interest is "getbase", which the web interface uses to set the status colors. It returns one of these states:
 
         ALARM, SERVICEDUE, EXERCISING, RUNNING, RUNNING-MANUAL, OFF, or READY
 
@@ -256,7 +258,7 @@ Similar to the above method, this approach allows you to extend genmon by monito
                 if not isinstance(command_string, str):
                     # invalid command
                     return
-                if not (command_string.lower().startswith == "generator:"):
+                if not command_string.lower().startswith("generator:"):
                     return
 
                 if not "setremote=" in  command_string.lower():

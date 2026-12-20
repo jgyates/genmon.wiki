@@ -31,7 +31,7 @@ Access the Advanced Settings menu by on the Settings page of the web interface, 
 Optional - If you wish to track your fuel level, enter the "Fuel Units" and Half/Full Load consumption rates from the generator spec sheet while in this menu.
 
 On the Communications settings page:
-- Select Serial over IP on the communications page, then set the IP address, TCP port and enabled "Use Modbus TCP Portocol" 
+- Select Serial over IP on the communications page, then set the IP address, TCP port and enabled "Use Modbus TCP protocol" 
 
 The DGC-2020HD enforces a hardcoded 10ms response delay that cannot be disabled. As a result you may need to set the Advanced Setting named "Modbus Between Frame Delay" to 0.01 seconds (10ms). Also, the Advanced Setting named "Additional Modbus Timeout" many need to be changed to 1 or 1.5 if you experience communication timeout errors with the controller.
 

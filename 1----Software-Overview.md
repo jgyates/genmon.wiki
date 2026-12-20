@@ -15,11 +15,17 @@ Once setup the genmon.py program will send an email when your generator does int
           settime     - set generator time to system time
           setexercise - set the exercise time of the generator
                           i.e. setexercise=Monday,13:30,Weekly
+                          if Enhanced Exercise Frequency is supported by
+                          your generator:
+                          i.e. setexercise=Monday,13:30,BiWeekly
+                          i.e. setexercise=15,13:30,Monthly
           setquiet    - enable or disable exercise quiet mode,
                           i.e.  setquiet=on or setquiet=off
           setremote   - issue remote command. format is setremote=command,
                          where command is start, stop, starttransfer,
                          startexercise. i.e. setremote=start
+          sendlogfiles - send the log files to the developer (outbound
+                          email must be set up)
           help        - Display help on commands
 
 Example email subject lines:
@@ -51,7 +57,7 @@ The program uses the file genmon.conf for configuration data. Typical use is to 
 
 In addition the the external dependencies there are additional python modules and files included in this project that are used by the software. The *.py files must reside in the genmonlib directory below the location of genmon.py
 
-* ./genmonlib/mymail.py - This module provides support for sending email and monitoring an IMAP email folder for incoming mail. The mail module can be configured by modifying the mymail.conf file and placing it in the /etc directory.
+* ./genmonlib/mymail.py - This module provides support for sending email and monitoring an IMAP email folder for incoming mail. The mail module can be configured from the Settings page of the web interface or by modifying the mymail.conf file in the /etc/genmon/ directory.
 * ./genmonlib/mylog.py - This modules provides logging support to the other modules.
 * ./genmonlib/mythread.py - This module provides thread related housekeeping for genmon.py and mymail.py
 * ./genmonlib/mypipe.py - This module provides internal program communications
@@ -63,11 +69,11 @@ In addition the the external dependencies there are additional python modules an
 * ./data/fuel/*.csv - These CSV files contain fuel consumption rates of Evolution air cooled and liquid cooled generators. They are used by the program to estimate fuel use. See data/fuel/README.md.
 * ./data/param/*.csv - These CSV files list the Evolution and Nexus liquid cooled models. They are used by the program to find the kW, voltage, frequency, phase and engine of a liquid cooled generator from the Parameter Group and Voltage Code set in the controller's dealer menu. See data/param/README.md.
 
-Due to the location of log files and conf files, root privileges are needed to execute the program. Other than these files, there are no requirements of root privileges.
+genmon does not require root privileges: without root it runs if the user can write to the config folder, the log folder and the config files. The serial port, GPIO, I2C, Bluetooth and ports below 1024 need group membership or capabilities. The install script starts genmon as root (from crontab or a systemd service), the same as before.
 
 Installation of genmon.py is simple. You can install the files manually however it is recommended to use the [genmonmaint.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonmaintsh) program to install and [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh) to start and stop the program.
 
-The program is designed to run in the directory structure that exist in the github repository. All config files (./conf/*.conf) go in /etc/genmon/ (you can change this directory the command line if you want to install multiple instances of genmon). Edit the *.conf files so they are specific to your installation (email user name and password, etc). You can launch the program as a background application if needed, i.e. "python3 genmon.py &". Also I use crontab to load the application as a background process on boot by launching a bash script via crontab. The script loads the app via the "python3 genmon.py &" command.
+The program is designed to run in the directory structure that exist in the github repository. All config files (./conf/*.conf) go in /etc/genmon/ (you can change this directory the command line if you want to install multiple instances of genmon). Edit the *.conf files so they are specific to your installation (email user name and password, etc). You can launch the program as a background application if needed, i.e. "python3 genmon.py &". The install script starts genmon at boot from crontab, or optionally from a [systemd service](https://github.com/jgyates/genmon/wiki/1----Software-Overview#starting-genmon-at-boot-with-systemd-optional), using [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh).
 
 To run genmon.py as a foreground application:
 
@@ -84,7 +90,7 @@ To stop genmon.py as a foreground application type Ctrl+C. The following command
 Note the above will work if you are running a single instance of genmon. If you are monitoring multiple generators then you should kill the process by the process ID (pid).
 
 # Configuring genmon.py
-The configuration file genmon.conf is used to set options for the genmon.py program. The genmon.py will auto-detect your controller type but you can override that in genmon.conf.
+The configuration file genmon.conf is used to set options for the genmon.py program. With the default controller type (generac_evo_nexus) genmon detects whether the controller is an Evolution or a Nexus controller, air cooled or liquid cooled. Other controller types must be selected with the Controller Type setting (see the [Controller Selection](https://github.com/jgyates/genmon/wiki#controller-selection) table on the Home page).
 
 [Evolution Controller Front Panel](https://github.com/jgyates/genmon/blob/master/Diagrams/Evolution_Controller.jpg)
 
@@ -106,13 +112,11 @@ The parameters for mymail.conf are documented [here](https://github.com/jgyates/
 
 Please note that if you use IMAP to receive email (i.e. allow genmon to receive commands via email) you will need to also set the incoming_mail_folder and processed_mail_folder options in genmon.conf.
 
-A note about email and security: The genmon.py app monitors folder on an IMAP email account for emails with a subject containing "generator:". If this is found, the remaining characters of the subject filed are parsed for commands for the monitor program. Since commands are sent to genmon.py via the subject  line of an email, is is suggested that some level of email filtering occur on the receiving email account. For example, gmail supports email filters that if emails arrive from specific people with specific words in the subject, move them to specific folders. You could then have genmon.py monitor the specific folder used in your filter to only allow specific emails to send commands to genmon.py. If this approach is used then genmon.py can be configured (via mymail.com) to monitor a specific IMAP folder.
+A note about email and security: The genmon.py app monitors folder on an IMAP email account for emails with a subject containing "generator:". If this is found, the remaining characters of the subject filed are parsed for commands for the monitor program. Since commands are sent to genmon.py via the subject  line of an email, is is suggested that some level of email filtering occur on the receiving email account. For example, gmail supports email filters that if emails arrive from specific people with specific words in the subject, move them to specific folders. You could then have genmon.py monitor the specific folder used in your filter to only allow specific emails to send commands to genmon.py. If this approach is used then genmon.py can be configured (incoming_mail_folder in genmon.conf, or the Email settings in the web interface) to monitor a specific IMAP folder.
 
-For sending email, SMTP is used. The email recipient can be any valid email. Many mobile providers implement email to SMS translations so SMS can be used if your mobile provider supports this feature. A list of email to SMS provides is [here](https://teamunify.uservoice.com/knowledgebase/articles/57460-communication-email-to-sms-gateway-list).
+For sending email, SMTP is used. The email recipient can be any valid email. Many mobile providers implement email to SMS translations so SMS can be used if your mobile provider supports this feature. Check your mobile provider for the email address format of its email to SMS gateway.
 
-***Most email providers like Google or Microsoft have increased security on email accounts. These security increases dictate that approved and reviewed applications use the higher security protocols and smaller or open source applications are required to use one of the following workarounds to access email:***
-
-***Use enable "less secure apps".*** - This method reduces the security of the account by enabling legacy protocols to access email. Google has deprecated this method and I expect other providers to do the same.
+***Most email providers like Google or Microsoft have increased security on email accounts. These security increases dictate that approved and reviewed applications use the higher security protocols and smaller or open source applications are required to use the following workaround to access email:***
 
 ***Application Specific Passwords***. - This method is preferred and requires two factor auth (2FA) to be enabled on the email provider account settings. More info on application specific passwords for gmail is provided [here](https://support.google.com/accounts/answer/185833?hl=en).
 
@@ -175,7 +179,7 @@ Where:
     -a  IP Address of your Pi running genmon.py or omit for localhost
     -c  path to the folder with the config files, with or without a trailing slash (omit for the default of /etc/genmon/)
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## gengpioin.py (optional)
 
@@ -198,7 +202,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 [Example GPIO input circuit](http://elinux.org/RPi_GPIO_Interface_Circuits). Note: external pull up resistor is not needed as it is handled by the chipset.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 
 ## gengpioledblink.py (optional)
@@ -219,7 +223,7 @@ To execute gengpioledblink.py type:
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gengpioledblink.conf)
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## genlog.py (optional)
 
@@ -241,7 +245,7 @@ If -f is given, that file is used instead of the filename entry in genlog.conf.
 
 The application requires modules in the genmonlib directory. This program can be executed remotely (not on the Raspberry Pi) if the IP address of the Raspberry Pi is provided on the command line. If this program is executed as at boot from a crontab job you musty specify the full path of the output file (i.e. /home/pi/out.csv. If you execute this program locally you can use a relative path (i.e. ./out.csv).
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## /OtherApps/check_monitor_system.py
 
@@ -249,9 +253,9 @@ In addition the the above mentioned ClientInterface.py application, genmon.py su
 
 ## genserv.py (Web Application)(optional)
 
-genserv.py is a python application that uses the Flask library/framework (http://flask.pocoo.org/). This approach allows a quick and simple python socket interface to be translated to a javascript based web interface. The genserv.py app, when executed, will serve up a simple web page that will display the status of the generator. Both the genserv.py app and the genmon.py app can be hosted on a single Raspberry Pi although you should be able to move the genserv.py program to another system with little modification. The web application provides most of the information supplied by genmon.py. The setup for flask is detailed at http://flask.pocoo.org/. I did not used a virtual environment since this is a single purpose and low traffic web app (i.e. I do not expose the web app to the internet, only my local network). Before making the web app reachable from the internet, read [the note on the Home page](https://github.com/jgyates/genmon/wiki#connectivity) and [Appendix V](https://github.com/jgyates/genmon/wiki/Appendix-V-Using-a-Reverse-Proxy-with-Genmon); for most people a VPN is the safer way to use genmon away from home. 
+genserv.py is a python application that uses the Flask library/framework (https://flask.palletsprojects.com/). This approach allows a quick and simple python socket interface to be translated to a javascript based web interface. The genserv.py app, when executed, will serve up a simple web page that will display the status of the generator. Both the genserv.py app and the genmon.py app can be hosted on a single Raspberry Pi although you should be able to move the genserv.py program to another system with little modification. The web application provides most of the information supplied by genmon.py. I did not used a virtual environment since this is a single purpose and low traffic web app (i.e. I do not expose the web app to the internet, only my local network). Before making the web app reachable from the internet, read [the note on the Home page](https://github.com/jgyates/genmon/wiki#connectivity) and [Appendix V](https://github.com/jgyates/genmon/wiki/Appendix-V-Using-a-Reverse-Proxy-with-Genmon); for most people a VPN is the safer way to use genmon away from home. 
 
-The application requires modules in the genmonlib directory. Genserv.py also uses the same configuration files (/etc/genmon/genmon.py and /etc/genmon/mymail.conf). The file genserv.log in the [log folder](https://github.com/jgyates/genmon/wiki/3.5---General-Troubleshooting#log-files) is used for logging errors. The program genserv.py has one optional command line argument of the IP address of the system genserv.py is hosted. The default value is localhost, so if no command line argument is supplied the program assumes that genmon.py and genserv.py are on the same system. The flask library serve up static HTML, CSS and javascript files which are stored in a directory below the genserv.py app named static.
+The application requires modules in the genmonlib directory. Genserv.py also uses the same configuration files (/etc/genmon/genmon.conf and /etc/genmon/mymail.conf). The file genserv.log in the [log folder](https://github.com/jgyates/genmon/wiki/3.5---General-Troubleshooting#log-files) is used for logging errors. The program genserv.py has one optional command line argument of the IP address of the system genserv.py is hosted. The default value is localhost, so if no command line argument is supplied the program assumes that genmon.py and genserv.py are on the same system. The flask library serve up static HTML, CSS and javascript files which are stored in a directory below the genserv.py app named static.
 
 The default settings provide for hosting the web app on port 8000 however you can change the port number via the settings. Once genmon.py and genserv.py are running, from your internet browser use the following format for the web address:
 
@@ -260,21 +264,20 @@ The default settings provide for hosting the web app on port 8000 however you ca
 
 Internally, the javascript, calls to the genserv.py app, which communicates with genmon.py via private socket calls.
 
-The highlight colors in the web interface will change color based on the generator status (running, ready, exercise).
-
 If you are using the secure web interface to and have an admin or limited user password setup (see the web interface Settings page to setup) you can logout of the current session by appending /logout to the web address.
 
     Example: https://YourIPAddressGoesHere/logout
 
-The web interface menu will change colors based on your generators status:
+The status overview on the Dashboard changes color based on your generator's status:
 
-* Gold / Yellow - Service Due
-* Green - Switch in Auto  / Ready
+* Green - Switch in Auto / Ready
 * Red - Alarm
-* Blue - Exercise
-* Black - Switch Off
-* Gray - Running in Manual
-* Dark Green (Blue / Green ) Running
+* Yellow - Service Due
+* Blue - Exercising
+* Teal - Running
+* Dark Teal - Running in Manual
+* Gray - Switch Off
+* Purple - Switch in Manual
 
 In normal instances, the genloader program is responsible for loading and unloading the application.
 
@@ -310,7 +313,7 @@ startgenmon.sh is a Linux script that is designed to be called at system boot fr
 
      sudo chmod 775 startgenmon.sh
 
-To start genmon and genserv use the following command (all examples assume you are in the /pi/genmon directory:
+To start genmon and genserv use the following command (all examples assume you are in the genmon directory, e.g. /home/pi/genmon):
 
      ./startgenmon.sh start
 
@@ -330,7 +333,7 @@ If genmon is started by a systemd service ([genmonmaint.sh -S on](https://github
 
 ***NOTE*** - The startgenmon.sh program was originally written to start and stop the programs directly, however the file is overwritten every time the software is updated. To resolve this issue the startgenmon.sh script now calls genloader.py (see below) to start and stop each program.
 
-The second command line parameter is only used if you are running multiple instances of genmon. The second parameter is the full path to the configuration directory.
+The -c option is only needed if you are running [multiple instances of genmon](https://github.com/jgyates/genmon/wiki/Appendix-J-Multiple-Instances-of-Genmon) or keep the configuration files in a folder other than /etc/genmon/. It is the full path to the configuration directory.
 
 usage:
 
@@ -340,7 +343,7 @@ usage:
        -h      display help
        -c      path of config files (with or without a trailing slash)
 
-## genloader.py (optional)
+## genloader.py
 
 The genloader.py program is used to start and stop genmon and the supporting programs. genloader.py is typically called from the script file [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh) when the system boots.
 
@@ -355,6 +358,8 @@ genloader.py has the following command line arguments:
      -r  Restart. Stop and start all genmon programs
      -s  Start. Start all genmon programs
      -z  Force all genmon programs to exit immediately (use with caution)
+     -d  Install the libraries the enabled programs need
+     -c  Path of the config files (with or without a trailing slash)
 
 For example, to restart all programs specified in conf file type:
 
@@ -370,7 +375,7 @@ genmonmaint.sh is a Linux bash script that is designed aid in the maintenance of
  * backup - backup configuration and data files
  * service - optionally start genmon at boot with a systemd service instead of crontab
 
-The web interfacea uses this program to update the software and backup configuration files.
+The web interface uses this program to update the software and backup configuration files.
  Usage:  
      genmonmaint.sh <options>
 
@@ -396,7 +401,7 @@ Install (-i) and update (-u) stop with an error if Python is older than 3.9, the
 
 The first time you use this script you must change the permissions of the file to make it executable with the following command:
 
-     sudo chmod 775 updategenmon.sh
+     sudo chmod 775 genmonmaint.sh
 
 To update to the latest version of genmon, from the directory where genmon was downloaded via the "git" command, type:
 
@@ -445,9 +450,9 @@ The service runs genmon as root, the same as the crontab entry. Starting genmon 
 
 ## gensms.py (optional)
 
-The program gensms.py is a program that will send mobile text (SMS) messages when the generator changes state.  With gensms.py, messages are sent via the service [Twilio](www.twilio.com). If you only want simple message notifications from genmon you can use this option and disable email in [mymail.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-mymailpy). gensms.py takes only one command line option but also has a configuration file that must reside in the /etc/genmon/ directory. The name of the configuration file is gensms.conf. The application requires modules in the genmonlib directory.
+The program gensms.py is a program that will send mobile text (SMS) messages when the generator changes state.  With gensms.py, messages are sent via the service [Twilio](https://www.twilio.com). If you only want simple message notifications from genmon you can use this option and disable email in [mymail.conf](https://github.com/jgyates/genmon/wiki/1----Software-Overview#configuring-mymailpy). gensms.py takes only one command line option but also has a configuration file that must reside in the /etc/genmon/ directory. The name of the configuration file is gensms.conf. The application requires modules in the genmonlib directory.
 
-The SMS implementation utilizes a [Twilio](www.twilio.com) account for sending SMS messages. A free trial account is available and pricing for a non-trial account information is on the Twilio site.
+The SMS implementation utilizes a [Twilio](https://www.twilio.com) account for sending SMS messages. A free trial account is available and pricing for a non-trial account information is on the Twilio site.
 
 The program will send a short text message when the generator enters the following states: READY, RUNNING, RUNNING in MANUAL Mode, EXERCISING, ALARM, SERVICEDUE, OFF, OFF in MANUAL MODE.
 
@@ -464,9 +469,9 @@ These are the conditions that are notified. These are handled via the [/genmon/g
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gensms.conf)
 
-Any errors will be logged to /etc/genmon/gensms.log
+Any errors will be logged to gensms.log in the [log folder](https://github.com/jgyates/genmon/wiki/3.5---General-Troubleshooting#log-files)
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## gensms_modem.py (optional)
 
@@ -486,9 +491,9 @@ The program will send a short text message when the generator enters the followi
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/mymodem.conf)
 
-Any errors will be logged to /etc/genmon/gensms_modem.log
+Any errors will be logged to gensms_modem.log in the [log folder](https://github.com/jgyates/genmon/wiki/3.5---General-Troubleshooting#log-files)
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## gensms_voip.py (Optional)
 
@@ -506,7 +511,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 
 ## genpushover.py (Optional)
@@ -521,7 +526,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## gencallmebot.py (Optional)
 
@@ -539,11 +544,11 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## genslack.py (Optional)
 
-The genslack.py module, provided by @naterenbarger, will send notifications via the [Slack](www.slack.com) Application Framework.
+The genslack.py module, provided by @naterenbarger, will send notifications via the [Slack](https://slack.com) Application Framework.
 
 The application requires modules in the genmonlib directory.
 
@@ -551,7 +556,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## gensyslog.py (Optional)
 
@@ -559,7 +564,7 @@ The gensyslog.py module will send generator notifications to the system log (sys
 
 This program sends short notices using the same topics described in the [gensms](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gensmspy-optional) add on.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## genmqtt.py (optional)
 
@@ -589,14 +594,16 @@ The above command will dump all topics. Each generator type has different set of
 
 The MQTT topic would be
 
-     /generator/Monitor/Generator Monitor Stats/Monitor Health/"OK"
+     generator/Monitor/Generator Monitor Stats/Monitor Health
+
+with the value "OK".
 
 
 The MQTT last will and testament topic is "generator/client_status" and the valid states are "Online" and "Offline". The MQTT keep alive value is 60 seconds.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
-You are using genmon MQTT with Home Assistant, [this page](https://github.com/jterrace/genmon-ha-yaml) has information compiled by @jterrace.
+For Home Assistant, the [genhalink](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genhalinkpy-optional) add on with the [genmon Home Assistant integration](https://github.com/jgyates/genmon-ha), or the [genhomeassistant](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genhomeassistantpy-optional) add on (MQTT discovery), create the entities for you. If you use genmqtt with Home Assistant, [this page](https://github.com/jterrace/genmon-ha-yaml) has YAML examples compiled by @jterrace.
 
 
 ## genmqttin.py (optional)
@@ -605,7 +612,7 @@ genmqttin.py is a python program that allow data to be imported from an MQTT bro
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genmqttin.conf)
 
-The genmqtt.py program requires the paho-mqtt python library. The install script will install this library.
+The genmqttin.py program requires the paho-mqtt python library. The install script will install this library.
 
 **Usage Notes**: If you enable the "Use Data for Calculations" option in the add on, this will import data for the following sensor types will be imported into genmon: 
 
@@ -646,7 +653,7 @@ Maximum Values:  125, 125, 150, 150
 
 If a message does not contain a numeric value for a key (the key is missing, the value is `null`, or the message is not JSON), that value is skipped and the gauge keeps its last reading. Note that the add on imports at most four topics, and a topic listed several times counts once for each entry.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## genexercise.py (optional)
 
@@ -662,11 +669,11 @@ If bi-weekly frequency is selected, the exercise occurs on the next day specifie
 
 **NOTE**: Please note that like the built in exercise cycle, if your generator is in alarm the generator will not start until the alarm is reset.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## genemail2sms.py (optional)
 
-genemail2sms.py is a python program that will send short messages when the generator status changes. This can be used to send SMS via a carrier supplied email to SMS gateway. Another use of the program is to send generator status via email but with less details than the built in notifications. ***Note that this program uses the existing mail settings in /etc/genmon/mymail.conf for sending the email***. Outbound email must be setup via the Settings page in the web interface or by directly editing the /etc/mymail.conf file. The program is configured by copying the file genemail2sms.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genemail2sms.conf file has the following parameters.
+genemail2sms.py is a python program that will send short messages when the generator status changes. This can be used to send SMS via a carrier supplied email to SMS gateway. Another use of the program is to send generator status via email but with less details than the built in notifications. ***Note that this program uses the existing mail settings in /etc/genmon/mymail.conf for sending the email***. Outbound email must be setup via the Settings page in the web interface or by directly editing the /etc/genmon/mymail.conf file. The program is configured by copying the file genemail2sms.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. The genemail2sms.conf file has the following parameters.
 
     [genemail2sms]
     # email to SMS email recipient. Must be a valid email address
@@ -677,7 +684,7 @@ genemail2sms.py is a python program that will send short messages when the gener
 
     destination =
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## gencentriconnect.py (optional)
 
@@ -689,7 +696,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 genhalink.py is a genmon addon that provides native [Home Assistant](https://www.home-assistant.io/) integration without a separate MQTT broker server. Entities are automatically created and values published in Home Assistant without manual YAML configuration. To use this add on program you must install the Home Assistant custom component in the project repository under the github repository https://github.com/jgyates/genmon-ha. Information on setting up the custom component is located [here](https://github.com/jgyates/genmon-ha/blob/master/README.md). 
 
-The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genhaling.conf)
+The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genhalink.conf)
 
 
 ## genhomeassistant.py (optional)
@@ -758,7 +765,7 @@ If entities are not appearing in Home Assistant after enabling this addon:
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genhomeassistant.conf)
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## gentankutil.py (optional)
 
@@ -768,7 +775,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 To support two tanks, add the value "tank_name_2" to the config file. This must match the second tank name associated with your account at tankutility.com.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
 
@@ -781,7 +788,7 @@ genneevo.py is a python program that will retrieve tank data from [www.nee-vo.co
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genneevo.conf)
 
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 Note that once the application is started via the Add-Ons page in the web interface, your browser will need to be refreshed before the fuel gauge will be displayed.
 
@@ -795,7 +802,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 Currently, the gentankdiy.py genmon add on only supports Nexus and Evolution controllers.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 More info in the sensor circuits used for each gauge type can be found [here](https://github.com/jgyates/genmon/wiki/Appendix-L-Adding-a-Propane-Fuel-Gauge-to-Genmon).
 
@@ -803,7 +810,7 @@ For Type 2 sensor, see comment above the ‘ang_pct_pnt_x’ on how to create th
 
       sudo python3 DIY2TankSensorCalibrate.py
 
-By default this will modify the file /etc/genmon/gentankdiy.py however you can specify a different config file location with the -c command line option.
+By default this will modify the file /etc/genmon/gentankdiy.conf however you can specify a different config file location with the -c command line option.
 
       sudo python3 DIY2TankSensorCalibrate.py -c /etc/genmon/
 
@@ -828,7 +835,7 @@ The program is configured by copying the file genalexa.conf into the /etc/genmon
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genalexa.conf)
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ***Note: Given that the generator takes more than a few seconds to start and stop, it is normal that the Echo speaker responds to a command stating that the "generator is not responding". It really is responding, just a few seconds slower than Echo is willing to wait. You will see on the Alexa app that after about 10 seconds, the status of the generator correctly reflects the command.***
 
@@ -840,7 +847,7 @@ gensnmp.py is a python program that allow genmon data to be exported via the SNM
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gensnmp.conf)
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 This project has a registered SNMP enterprise ID of 58399. You have the ability to change this ID if needed by editing the conf file enterpriseid entry. SNMP V1 is supported. The enterprise ID used for Genmon is configurable via the web interface or by editing the conf file. The format for the OID is:
 
@@ -867,7 +874,7 @@ To monitor the health of your Raspberry Pi and the GenMon software, you can use 
 | 0    | Genmon Subtree           |                            ||
 | 0.1 | gmMonHealth               | Overall Genmon Health      | STRING: "OK" |
 | 0.2 | gmUpTime                  | Uptime of GenMon           | STRING: "Generator Monitor running for 0:34:40."|
-| 0.3 | gmPwrLogFileSize          | Power Log Filesize         | STRING: "0.00 MB of 15.00 MB" |
+| 0.3 | gmPwrLogFileSize          | Power Log Filesize         | STRING: "0.00 MB of 5.00 MB" |
 | 0.4 | gmSWVer                   | Software version of GenMon | STRING: "V1.18.04"|
 | 1   | Serial Subtree            |                            ||
 | 1.1 | serialPacketCount         | Serial Packet count        | STRING: "M:65595, S: 65995" |
@@ -1023,7 +1030,7 @@ To monitor the health of your Raspberry Pi and the GenMon software, you can use 
 
 ***Values for PowerZone controllers (X=3)***
 
-| Ending OID (y.z.a) | H-100 / G-Panel Data|
+| Ending OID (y.z.a) | PowerZone Data|
 | ------------- | ------------- |
 | 0.0.1 | Switch State |
 | 0.0.2 | Engine Status |
@@ -1080,7 +1087,7 @@ If you decide to install the MIB, you can use snmptranslate to look up specific 
 
     snmptranslate -Td 1.3.6.1.4.1.58399.0.2.1
 
-which will return the OID name of "GenMon-MIB::piCPUTemperature"
+which will return the OID name of "GenMon-MIB::piCPUTemp"
 
 You can use snmptranslate to obtain a description about any OID in the MIB, along with what controller the OID pertains to. Once you know the OID (either name or number), you can implement checks in your preferred NMS.
 
@@ -1104,9 +1111,9 @@ gentemp.py is a python program that allow data from 1 wire temperature sensors t
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gentemp.conf)
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
-NOTE: One wire temperature sensosrs are supported in two varieties, DS18B20 and Type K thermocouples. They are enumerated by Linux in the following file paths:
+NOTE: One wire temperature sensors are supported in two varieties, DS18B20 and Type K thermocouples. They are enumerated by Linux in the following file paths:
 
     DS18B20:
       /sys/bus/w1/devices/28-00000bc558d8/w1_slave
@@ -1118,11 +1125,11 @@ The name 28-00000bc558d8 above is the device name and will be unique for each de
 
 The name 3b-2c880b6ab007 above is the device name and will be unique for each device on the system.
 
-Type K thermocouples are typically wired using a MAX31855 thermocouple amplifier on the SPI bus. The SPI bus must be enabled via raspi-config (Interfacing Options->SPI). DS18B20 temp sensors are also connected to the SPI but and must be enabled with raspi-config under Interfacing Options->1 Wire.
+Type K thermocouples are typically wired using a MAX31855 thermocouple amplifier on the SPI bus. The SPI bus must be enabled via raspi-config (Interfacing Options->SPI). DS18B20 temp sensors use the 1-Wire bus (GPIO 4 by default), which must be enabled with raspi-config under Interfacing Options->1-Wire.
 
-The gentemp app will enumerate the above type 1 wire sensors. If you wish to black list any of the devices in the system (have gentemp.py ignore them) the just put the name (e.g. 3b-2c880b6ab007) in the BlackList parameter above.
+The gentemp app will enumerate the above type 1 wire sensors. If you wish to black list any of the devices in the system (have gentemp.py ignore them) the just put the name (e.g. 3b-2c880b6ab007) in the blacklist parameter in gentemp.conf (Black List on the Add On page).
 
-The temperature read from the sensor will ve displayed on the Status page of the web interface. Each sensor will be displayed with either the device name (e.g. 3b-2c880b6ab007) or with a name of your choosing from the device_labels setting in the conf file.
+The temperature read from the sensor will be displayed on the Status page of the web interface. Each sensor will be displayed with either the device name (e.g. 3b-2c880b6ab007) or with a name of your choosing from the device_labels setting in the conf file.
 
 This module was tested with the hardware from [this project](https://github.com/lmamakos/RPi-pHat-Thermocouple).
 
@@ -1141,11 +1148,11 @@ The CT sensor HAT used with this add on has been discontinued. An alternate meth
 
       sudo raspi-config
 
-Then select interfacing options, then select SPI, then select enable. This program will ask you to reboot your pi for the changes to be enabled. You will also need to add a line to the /boot/config.txt file to enable both SPI buses (SPI0 and SPI1). Your editor must be run with root privileges. Edit the file like this:
+Then select interfacing options, then select SPI, then select enable. This program will ask you to reboot your pi for the changes to be enabled. You will also need to add a line to the config.txt file to enable both SPI buses (SPI0 and SPI1). The file is /boot/firmware/config.txt on Raspberry Pi OS 12 (Bookworm) and later, /boot/config.txt on earlier versions. Your editor must be run with root privileges. Edit the file like this:
 
-     sudo nano /boot/config.txt
+     sudo nano /boot/firmware/config.txt
 
-Add the following line to the /boot/config.txt file.
+Add the following line to the config.txt file.
 
     dtoverlay=spi1-1cs
 
@@ -1163,18 +1170,17 @@ The model SCT-013-000 (100A input per 1V output) current transformer was used fo
 
 **NOTE**: This add on is can not be used with the "Use Data for Calculations" setting on the [genmqttin.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmqttinpy-optional) add on as they both import data via the same method.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## genmopeka.py (optional)
 
-genmopeka.py is a python program that allow data from the [Mopeka Pro propane tank sensor](https://mopeka.com/product-category/sensor/) into genmon. The program is configured by copying the file genmopeka.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
+genmopeka.py is a python program that allow data from the [Mopeka Pro propane tank sensor](https://mopeka.com/) into genmon. The program is configured by copying the file genmopeka.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files and the configuration can be set via the web interface Add On page. 
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/genmopeka.conf)
 
 To use the mopeka pro sensor with genmon the python bleson library (this is installed with the install script) must be installed and your system must have a compatible Bluetooth controller.
 
-***NOTE***: The install script will install both the bleson library and the fluids python library. Both are required and this plug in will not work unless you have them installed. 
-***NOTE***: As of version 1.19.07 the install script will not automatically install the fluids library. If you want to use this add on you must install this library manually. You can post a question to the discusstion thread if you do not know how to do this.
+***NOTE***: This add on also requires the fluids python library. As of version 1.19.07 the install script does not install the fluids library, so if you want to use this add on you must install it manually. You can post a question to the discussion thread if you do not know how to do this.
 
 There are two additional programs that are need to be used before you can successfully use the sensor, /genmon/OtherApps/mopeka_utility.py and [/genmon/OtherApps/serialconfig.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsserialconfigpy-optional).
 
@@ -1199,15 +1205,15 @@ This should show the MAC address of your controller if Bluetooth is enabled like
      
 To exit, type 'exit'. If a valid controller address does not display, then Bluetooth is not enabled on your pi. You may need to restore your serialconfig.py settings then try enabling again with these commands:
 
-     sudo python3 seiralconfig.py -r
-     sudo python3 serialconfig -e -b
+     sudo python3 serialconfig.py -r
+     sudo python3 serialconfig.py -e -b
 
 Once you reboot after running serialconfig.py, try to validate that Bluetooth is enabled again by running "sudo bluetoothctl" as described above.
 
 ***NOTE:*** If you have already configured your serial port with serialconfig but not enabled bluetooth, you will likely need to restore your original settings and then enable bluetooth with serial using serialconfig.py as described above.
 
 
-Once Bluetooth has been setup you will need to find your sensor and obtain the Bluetooth MAC address of the sensor. This address is used as the sensor / tank address in the Mopeka Add On program. To obtain this address run the following command from the /genmon/OtherApps folder ***while holding down the SYNC button on your modeka pro sensor***:
+Once Bluetooth has been setup you will need to find your sensor and obtain the Bluetooth MAC address of the sensor. This address is used as the sensor / tank address in the Mopeka Add On program. To obtain this address run the following command from the /genmon/OtherApps folder ***while holding down the SYNC button on your mopeka pro sensor***:
 
       sudo python3 mopeka_utility.py 
 
@@ -1219,7 +1225,7 @@ Multiple sensors / tanks can be used with the Add On. Up to four sensors are sup
 
 ***NOTE:*** The sensor readings take several seconds to complete. As a result it may be around 20 seconds after genmon starts that a gauge reading shows up. If the fuel gauge is not showing up after 20 seconds since genmon was restarted, refresh your browser.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
 ## genotodata.py (optional)
 
@@ -1241,10 +1247,10 @@ The configuration file is located at `/etc/genmon/genotodata.conf`. The followin
 
 **Bluetooth Setup (Raspberry Pi)**
 
-If you are running genmon on a Raspberry Pi, you may need to enable the Bluetooth serial port adapter. Run the following command and follow the prompts to enable the serial port and disable the serial console. A system restart is required after running this program.
+If you are running genmon on a Raspberry Pi, you may need to enable Bluetooth alongside the serial port genmon uses. Run the following command to enable the serial port with Bluetooth (see [serialconfig.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsserialconfigpy-optional)). A system restart is required after running this program.
 
 ```
-sudo python3 /home/pi/genmon/OtherApps/serialconfig.py
+sudo python3 /home/pi/genmon/OtherApps/serialconfig.py -e -b
 ```
 
 **Finding Your Sensor MAC Address**
@@ -1283,7 +1289,7 @@ Copy the `Sensor Address` value into the `mac_address` field of `/etc/genmon/gen
 
 **Tank Configuration**
 
-After enabling the addon in the genmon web interface, configure your tank under **Settings → Tank Data**:
+After enabling the addon in the genmon web interface, configure your tank under **Settings → Generator**:
 
 * Set the tank size to match your propane tank's actual capacity in gallons.
 * Set the fuel type to **Propane**.
@@ -1294,16 +1300,16 @@ After enabling the addon in the genmon web interface, configure your tank under 
 * Each BLE scan takes `scan_time` seconds (default 30 s). Readings are not instantaneous and there is a brief startup delay before the first reading is reported.
 * This addon has been tested with the Otodata TM5030, TM5040, and TM6030.
 
-**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genlaoder via the web interface.**
+**This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
-### genhubitat.py (optional)
+## genhubitat.py (optional)
 
 This program is an addon to genmon that exposes a REST and WebSocket API so that a [Hubitat Elevation](https://hubitat.com/) hub can natively integrate with your generator — no MQTT broker or separate server required. The Hubitat integration driver polls genmon for current status and receives real-time push updates over WebSocket whenever values change.
 
 The Hubitat driver and instructions for installing it on the Hubitat side are available at:
-**https://github.com/bdwilson/hubitat/tree/master/Genmon**
+[https://github.com/bdwilson/hubitat/tree/master/Genmon](https://github.com/bdwilson/hubitat/tree/master/Genmon)
 
-**Dependencies:** This addon requires the [aiohttp](https://docs.aiohttp.org/) Python library. Install it with:
+**Dependencies:** This addon requires the [aiohttp](https://docs.aiohttp.org/) Python library. It is installed by the genmon setup script.
 
 
 **Configuration**
@@ -1365,7 +1371,7 @@ If you run both genhubitat and genhalink simultaneously, ensure they use differe
 
 After enabling the addon:
 
-1. Install the Hubitat driver from **https://github.com/bdwilson/hubitat/tree/master/Genmon** following the instructions there.
+1. Install the Hubitat driver from [https://github.com/bdwilson/hubitat/tree/master/Genmon](https://github.com/bdwilson/hubitat/tree/master/Genmon) following the instructions there.
 2. Enter the IP address of your genmon system, the port (default `9084`), and the API key shown in the genmon Add-Ons settings page.
 3. The driver will connect, download the entity list, and begin receiving live generator data.
 
@@ -1377,11 +1383,11 @@ After enabling the addon:
 
 ## gencustomgpio.py (optional)
 
-gencustomgpio.py is a python program that allows GPIO state to be displayed on the genmon Monitor page in the web interface. This data can also be sent over MQTT with the genmqtt add on. The program is configured by copying the file gencustomgpio.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files however to enable the add on you must manually edit the /etc/genmon/geloader.conf file and set enable = True in the gencustomgpio section of the conf file. The configuration can be set via manually editing the /etc/genmon/gencustomgpio.conf file. 
+gencustomgpio.py is a python program that allows GPIO state to be displayed on the genmon Monitor page in the web interface. This data can also be sent over MQTT with the genmqtt add on. The program is configured by copying the file gencustomgpio.conf into the /etc/genmon/ directory and modifying the file to match your desired settings. Genloader.py will copy the files however to enable the add on you must manually edit the /etc/genmon/genloader.conf file and set enable = True in the gencustomgpio section of the conf file. The configuration can be set via manually editing the /etc/genmon/gencustomgpio.conf file. 
 
 The parameters for this add on are documented [here](https://github.com/jgyates/genmon/blob/master/conf/gencustomgpio.conf)
 
-**This program, unlike other add on programs, is not configured via the web interface. It must be manually configured by editing the /etc/genmon/gencustomgpio.conf file abd enabled via the /etc/genmon/genloader.conf file.**
+**This program, unlike other add on programs, is not configured via the web interface. It must be manually configured by editing the /etc/genmon/gencustomgpio.conf file and enabled via the /etc/genmon/genloader.conf file.**
 
 For more info in the userdefined.json file see [this page](https://github.com/jgyates/genmon/wiki/Appendix-C--Interfacing-Generator-Monitor-to-External-Applications#displaying-external-information-in-the-web-ui)
 
@@ -1435,7 +1441,7 @@ This program is intended to supplement the install process. Full details on the 
 
 ## /OtherApps/modbusdump.py
 
-The program modbusdump.py is a program used to direcetly read the modbus registers of a modbus device. To use this program genmon.py and any add on programs must not be running.  The modbusdump.py program requires the genmon project to be installed via the [genmonmaint.sh script](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonmaintsh) as it uses the same libraries that genmon does. The modbusdump.py program can read modbus registers using either serial or serial over TCP. 
+The program modbusdump.py is a program used to directly read the modbus registers of a modbus device. To use this program genmon.py and any add on programs must not be running.  The modbusdump.py program requires the genmon project to be installed via the [genmonmaint.sh script](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonmaintsh) as it uses the same libraries that genmon does. The modbusdump.py program can read modbus registers using either serial or serial over TCP. 
 
 Serial Example using 9600 baud, no parity, 8 data bits, one stop bit, serial device /dev/serial0, modbus address 9d hex (157 decimal), starting register 5 (decimal), ending register 100 (decimal):
 

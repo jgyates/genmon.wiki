@@ -6,7 +6,7 @@ Below is a list of hardware that I used. Since your generator may be different a
 
 * Raspberry PI 3 and SD Card. A Class 10 SD card is recommended. Speeds below a class 10 will affect performance in file system reads and writes and you may experience timeouts on the web interface with a slower card.
 * Powering your Pi
-    * Option 1: [Generator Battery to USB Power Supply](https://smile.amazon.com/gp/product/B01DYE54LI/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1) - Power supply for the Raspberry Pi is attached to battery on the generator. [This adapter](https://smile.amazon.com/HOMREE-Step-Down-Converter-Module-Charger/dp/B07ZQB6S3L/ref=sr_1_5?dchild=1&keywords=12v+to+5v+dc+converter+3a+usbc&qid=1601328672&sr=8-5) or [this one](https://www.amazon.com/Suuwer-Motorcycle-Charger-Charging-Smartphone/dp/B07WXKPTS3) may be more applicable if you are using a Raspberry Pi4 as it has USB-C and 3A output.
+    * Option 1: [Generator Battery to USB Power Supply](https://www.amazon.com/gp/product/B01DYE54LI/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1) - Power supply for the Raspberry Pi is attached to battery on the generator. [This adapter](https://www.amazon.com/HOMREE-Step-Down-Converter-Module-Charger/dp/B07ZQB6S3L/ref=sr_1_5?dchild=1&keywords=12v+to+5v+dc+converter+3a+usbc&qid=1601328672&sr=8-5) or [this one](https://www.amazon.com/Suuwer-Motorcycle-Charger-Charging-Smartphone/dp/B07WXKPTS3) may be more applicable if you are using a Raspberry Pi4 as it has USB-C and 3A output.
     * Option 2 - If you use Ethernet instead of Wifi you can power your pi via PoE with [this](https://www.amazon.com/gp/product/B01MDLUSE7/) adapter, assuming you have a PoE injector or PoE Switch.
     * Option 3 - Power your Pi from the controller connector via the GPIO connector.The wiki page on [making a cable](https://github.com/jgyates/genmon/wiki/3.1--Making-a-Cable) has additional details on the controller pinout.
 
@@ -25,14 +25,14 @@ If you use the custom HAT you should only need the Raspberry pi, SD card and enc
 User @evanevery created a 3D printed case to be used with a Pi4 and the [HAT available above](https://pintsize.me/store/ols/categories/generator-interface-boards). You can download the design file for the enclosure [here](https://www.thingiverse.com/thing:4964357)
 
 ## Hardware Used
-* [This is the enclosure that is used.](https://smile.amazon.com/gp/product/B005UPAN0W/ref=oh_aui_detailpage_o01_s00?ie=UTF8&psc=1)
+* [This is the enclosure that is used.](https://www.amazon.com/gp/product/B005UPAN0W/ref=oh_aui_detailpage_o01_s00?ie=UTF8&psc=1)
     This may be to large for some smaller air-cooled generators:
-* [Internal Panel for Enclosure](https://smile.amazon.com/gp/product/B005UPE614/ref=od_aui_detailpages01?ie=UTF8&psc=1)
+* [Internal Panel for Enclosure](https://www.amazon.com/gp/product/B005UPE614/ref=od_aui_detailpages01?ie=UTF8&psc=1)
     This may be to large for some smaller air-cooled generators.
 * [Adhesive Magnets from Hobby Lobby](http://www.hobbylobby.com/Crafts-Hobbies/Basic-Crafts/Magnets/1%22---8-Pieces-Square-Magnets-with-Foam-Adhesive/p/25089) (used to attach enclosure to generator). I attached the
     enclosure to the inside of my generator housing but your generator may be different.
-* [18 or 20 AWG Wire (for cable)](https://smile.amazon.com/gp/product/B00N51OT6C/ref=oh_aui_search_detailpage?ie=UTF8&psc=1)
-* [Tubing for cable](https://smile.amazon.com/gp/product/B00542XWXG/ref=oh_aui_detailpage_o04_s00?ie=UTF8&psc=1)  (not recommended, possibly use a smaller diameter tube)
+* [18 or 20 AWG Wire (for cable)](https://www.amazon.com/gp/product/B00N51OT6C/ref=oh_aui_search_detailpage?ie=UTF8&psc=1)
+* [Tubing for cable](https://www.amazon.com/gp/product/B00542XWXG/ref=oh_aui_detailpage_o04_s00?ie=UTF8&psc=1)  (not recommended, possibly use a smaller diameter tube)
 * An alternate method for the cable sleeve is to have an [inner shield for EMI protection](https://www.amazon.com/gp/product/B06VYFGKKY/ref=crt_ewc_title_huc_11?ie=UTF8&psc=1&smid=A38Z015AJ7I755) and an [outer layer for environmental protection](https://www.amazon.com/gp/product/B071WF5K2X/ref=crt_ewc_title_dp_1?ie=UTF8&psc=1&smid=A2N7NRZ9X3BHHN).
 
 
@@ -40,14 +40,14 @@ User @evanevery created a 3D printed case to be used with a Pi4 and the [HAT ava
     connector. The DB-9 break-out connector is then attached to the RS-232 to TTL converter for the
     Raspberry Pi. Below are the links for the items used in cabling:
 
-* [Molex Crimp tool for cable](https://smile.amazon.com/gp/product/B00OMM4YUY/ref=oh_aui_detailpage_o06_s00?ie=UTF8&psc=1)
-* [3.3v TTL to RS232 for RPi](https://smile.amazon.com/gp/product/B00EJ9NAKA/ref=oh_aui_detailpage_o03_s00?ie=UTF8&psc=1) or [this one](https://www.amazon.com/dp/B072KJSS5C/ref=sspa_dk_detail_3?psc=1&pd_rd_i=B072KJSS5C&pd_rd_wg=Nd6FS&pd_rd_r=VZ5RZZSGJ0JP5JMS1AYK&pd_rd_w=UqGO1
+* [Molex Crimp tool for cable](https://www.amazon.com/gp/product/B00OMM4YUY/ref=oh_aui_detailpage_o06_s00?ie=UTF8&psc=1)
+* [3.3v TTL to RS232 for RPi](https://www.amazon.com/gp/product/B00EJ9NAKA/ref=oh_aui_detailpage_o03_s00?ie=UTF8&psc=1) or [this one](https://www.amazon.com/dp/B072KJSS5C/ref=sspa_dk_detail_3?psc=1&pd_rd_i=B072KJSS5C&pd_rd_wg=Nd6FS&pd_rd_r=VZ5RZZSGJ0JP5JMS1AYK&pd_rd_w=UqGO1
 ), or [this one](https://www.amazon.com/HiLetgo-MAX3232-Converter-Module-Serial/dp/B00LPK0Z9A/ref=asc_df_B00LPK0Z9A/?tag=hyprod-20&linkCode=df0&hvadid=390329205806&hvpos=&hvnetw=g&hvrand=12057979747322657643&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9010585&hvtargid=pla-906418052077&psc=1&tag=&ref=&adgrpid=79862087277&hvpone=&hvptwo=&hvadid=390329205806&hvpos=&hvnetw=g&hvrand=12057979747322657643&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9010585&hvtargid=pla-906418052077). The second one has had some quality issues (two failures reported with new hardware). The critical thing here is that the converter must support RS-232 to 3.3V TTL. If it supports RS-232 to 5V TTL only then it will not work with the Pi. In general the converter would ideally use the MAX3232 or SP3232 chip.
 
-NOTE: [This project](https://github.com/lmamakos/RPi-pHat-Thermocouple) provides an isolated RS-232 interface with external temperature sensors which [genmon supports as an add on](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gentemp-optional).
+NOTE: [This project](https://github.com/lmamakos/RPi-pHat-Thermocouple) provides an isolated RS-232 interface with external temperature sensors which [genmon supports as an add on](https://github.com/jgyates/genmon/wiki/1----Software-Overview#gentemppy-optional).
 
-* Break out DB-9 ([male](https://smile.amazon.com/gp/product/B00WW6YU5G/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1
-) or [female](https://smile.amazon.com/gp/product/B01736DOS8/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1), depending on the above level converter you use)
+* Break out DB-9 ([male](https://www.amazon.com/gp/product/B00WW6YU5G/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1
+) or [female](https://www.amazon.com/gp/product/B01736DOS8/ref=oh_aui_detailpage_o00_s00?ie=UTF8&psc=1), depending on the above level converter you use)
 
 * I used the following Digikey part numbers for the molex connectors for the cable. The Evolution /Nexus controller uses a molex type receptacle:
 

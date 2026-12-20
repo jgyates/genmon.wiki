@@ -101,7 +101,7 @@ Application Settings 2:
 
 Mode Selection:
 
-![Mode Selection](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/MEBAY_RS485/Mode_selection.png)
+![Mode Selection](https://raw.githubusercontent.com/jgyates/genmon/master/Diagrams/MEBAY_RS485/Mode_selction.png)
 
 STA Interface Settings:
 

@@ -32,12 +32,8 @@ To see the register values genmon reads from your controller, open the Modbus pa
 
 # Useful links
 
-[Modbus Spec](http://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b.pdf) - Contains the Modbus specification. This is useful if you are not familiar with Modbus. 
-
-[Online Modbus Parser](http://modbus.rapidscada.net/) - This site was useful when debugging the CRC calculation.
+[Modbus Spec](https://www.modbus.org/file/secure/modbusprotocolspecification.pdf) - Contains the Modbus specification. This is useful if you are not familiar with Modbus. 
 
 [Air Cooled Diagnostic Repair Manual](https://www.generator-parts.com/manuals/home-standby/0H9172.pdf) - Contains a lot of great info regarding the generator. 
-
-[Liquid Cooled Diagnostic Repair Manual](http://www.structuralglass.com/transfer/Diagnostic_repair_manuel.pdf) - - Contains a lot of great info regarding the generator. This doc is a little dated as it supports the Nexus controller instead of the Evolution controller, however a fair amount of the info is still relevant.
 
 ***

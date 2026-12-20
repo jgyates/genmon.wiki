@@ -22,7 +22,7 @@ Answer Yes to the question about having your IP address logged.
 
 It will then give you a long string to install in your name server to verify your identity. Go to wherever your DNS records are maintained and add it. Make sure it’s propagated (try nslookup) before hitting enter in certbox to proceed.
 
-If you’ve done everything right, you’ll get a message saying your certificates are stored in /etc/letsencrypt/live/genmon.mydomain.com/. Go to the genmon settings panel and tick the “Use self-signed certificate” under web-server security settings to OFF. Two fields will appear “https key file” and “https certificate file.” Enter the two filenames certbot returned:
+If you’ve done everything right, you’ll get a message saying your certificates are stored in /etc/letsencrypt/live/genmon.mydomain.com/. Go to the Security tab of the genmon Settings page and set “Certificate Mode” to custom. Two fields will appear “https Key File” and “https Certificate File.” Enter the two filenames certbot returned:
 
      https Key File: /etc/letsencrypt/live/genmon.mydomain.com/privkey.pem https Certificate File: /etc/letsencrypt/live/genmon.mydomain.com/fullchain.pem
 

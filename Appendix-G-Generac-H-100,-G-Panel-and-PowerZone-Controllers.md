@@ -2,7 +2,7 @@
 ## Additional Info
 The github project issue forum for this project can be searched for topic labels. [Search](https://github.com/jgyates/genmon/issues?q=label%3AIndustrial+) for the the label named "Industrial" for topics related the controllers listed on this page.
 
-The Advanced Settings page can be accessed by clicking the gear in the upper right corner of the web interface twice.
+The Advanced settings are on the Settings page of the web interface: click the Advanced button at the top of the page to show them.
 
 ## H-100 or G-Panel
 
@@ -31,14 +31,14 @@ The default configuration of the software supports the Evolution and Nexus contr
 ***NOTE:*** One user has reported that attempting to set the time on an older H-100 causes the controller to stop communicating with Genmon. The Modbus menu on the H-100 will show T- R* E*, indicating that it is receiving data but is in an error state and refusing to transmit. Genmon will show a communications failure. To reset the controller, open the front panel and pull and reinsert the middle fuse (this will NOT reset the H-100's memory or even affect its clock; all internal logs and settings will persist). The current suggested workaround is to refrain from setting the time on these older controllers and ensure that both "Sync Time" and "Sync Daylight Savings Time" options are disabled in settings. Genmon will otherwise operate normally. To date all other H-100 users have not reported any issues so this appears to be an issue with the older hardware / firmware. 
 
 ## PowerZone Pro/Sync
-The PowerZone Pro/Sync controller has been tested with Modbus TCP. To enabler Modbus TCP support, on the Settings page these values must be set:
+The PowerZone Pro/Sync controller has been tested with Modbus TCP. To enable Modbus TCP support, on the Settings page these values must be set:
 
      "Enable Serial over TCP/IP"  must be enabled
      "Serial Server TCP/IP Address" must be set to the IP address of the PowerZone controller
      "Serial Server TCP/IP Port" must be set to 502 for Modbus TCP compatibility
      "Use Modbus TCP protocol" must be enabled.
 
-On the Advanced page, then set "Controller Type" to "powerzone"
+On the Advanced page, then set "Controller Type" to "powerzone_pro"
 
 The Powerzone controller must be on the same TCP/IP network as the pi.
 

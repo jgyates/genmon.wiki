@@ -1,21 +1,19 @@
 
 You have a couple of options if you want to update a previously installed copy of genmon to the latest version. Both assume a PC is connected to the same network as your pi. Both of these examples assume an IP address of IPADDRESS (replace this with the actual IP address of your pi)
 
-You will need the ssh tool for the first option and the tool scp for the second. If you use Windows, you can install PuTTY as it contains a graphical ssh / scp tool. These tools (ssh and scp) are included in linux and macOS.
-
-[Putty Download link](http://ged.msu.edu/angus/tutorials/using-putty-on-windows.htm)
+You will need the ssh tool for the first option and the tool scp for the second. These tools (ssh and scp) are included in Linux, macOS and Windows 10 and later (from the Command Prompt or PowerShell). You can also use [PuTTY](https://www.putty.org/) on Windows.
 
  ## Method 1
 
 Go to the "About" page in the web interface and click "Update Software". If you do not have an "Update Software" button then you are running quite old software. Proceed to Method 2
 
  ## Method 2
-Use a secure shell (ssh) to make a terminal connection on your PC into your pim then refresh your git repository.
+Use a secure shell (ssh) to make a terminal connection on your PC into your pi then refresh your git repository.
 Open a command prompt on a linux or macOS system and type (use PuTTY for Windows):
 
     ssh pi@IPADDRESS
 
-you will be prompted for the username of the pi user on your pi. Then change directories into your genmon directory and update the git repository by typing:
+you will be prompted for the password of the pi user on your pi. Then change directories into your genmon directory and update the git repository by typing:
 
     git pull
 

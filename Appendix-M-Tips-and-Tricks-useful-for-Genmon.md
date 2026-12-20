@@ -25,6 +25,8 @@ On the About page of the web interface there is a mechanism to backup your genmo
 ## Restoring settings from a Backup
 The following assumes you are using the default settings (i.e. your config files are stored in the /etc/genmon folder on the pi:
 
+You can restore a backup from the About page of the web interface, or with `bash ./genmonmaint.sh -t <full path of the backup file>`. To restore it by hand:
+
 First take the file that you downloaded from the web interface and transfer it to your pi. You can do this in a few different steps but I like to use the scp program. This command will copy the file genmon_backup.tar.gz to the /home/pi folder on a pi at IP address 192.168.1.10
 
      scp genmon_backup.tar.gz pi@192.168.1.10:./
@@ -54,7 +56,7 @@ The backup includes the power log, outage log, service journal, and all config f
 
 This section gives details on how to use external USB Wifi device so you can use an external antenna.
 
-The test platform is a preloaded Raspberry PI 3A+ with Hat from [Pintsize.me](https://pintsize.me/store/ols/products/generator-hat). The Pi was already configured using the internal wifi and working fine. (This is typically the point where you realize you need an external antenna). A [Mideatek RT5370N Wireless-N USB Adapter from Amazon](https://www.amazon.com/gp/product/B073J3HXZH/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1) was used as other posts referred to it as already working on this model.
+The test platform is a preloaded Raspberry PI 3A+ with Hat from [Pintsize.me](https://pintsize.me/). The Pi was already configured using the internal wifi and working fine. (This is typically the point where you realize you need an external antenna). A [Mideatek RT5370N Wireless-N USB Adapter from Amazon](https://www.amazon.com/gp/product/B073J3HXZH/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1) was used as other posts referred to it as already working on this model.
 The internal wifi by default comes up as WLAN0. Plug in the external and it comes up as WLAN1.
 
 There are multiple articles on the web, but none seems to exactly fit the use case here - too complex.
@@ -65,7 +67,7 @@ STEPS:
 You can open a terminal, connect via SSH, or edit the file directly on the SD card from your computer
 Open the config.txt file with nano:
 
-**sudo nano /boot/config.txt**
+**sudo nano /boot/firmware/config.txt** (/boot/config.txt before Raspberry Pi OS 12 Bookworm)
 
 Find the following line:
 
@@ -101,7 +103,7 @@ If you want to also update the system kernel then instead of "upgrade" use "dist
 
 Depending on the modules that are upgraded, you may need to restart your pi. To restart your pi type:
 
-     sudo reboot reboot
+     sudo reboot
 
 ## Pi Locator
 [This website](https://rpilocator.com/) can be used to locate sites that have raspberry pis in stock.
@@ -119,8 +121,8 @@ Thanks to @mac1-131 for the following info. A discussion thread on other email s
 5. Scroll down to the bottom and click on App passwords
 6. Select an app (Other is good) and give it a name (Genmon is good, or gmail SMTP is good, you can use this password for all IoT devices that need to send emails, not just Genmon)
 7. Click on Generate and copy the password to your clipboard, or write it down (even though it tells you not to write it down, do it anyway, you will need to put it in your Genmon Settings
-8. Log into Genmon and click on the Settings link
-9. Scroll down to Outbound Email Settings and turn it on
+8. Log into Genmon and open the Settings page
+9. Open the Email tab and turn on Enable Outbound Email (SMTP)
 10. Enter the email account you are using, the one you generated the application password in
 11. Enter the application password you generated in your Google account settings
 12. Sender address can be no-reply@gmail.com or you can put in your email if you want, if you have trouble getting emails delivered to your inbox directly, try putting your email address as the sender
@@ -141,7 +143,7 @@ When SSL or TLS is used, genmon checks the mail server's certificate (sending an
 
 ### Setting up Inbound Emails to Send Generator Commands
 
-1. In Genmon Settings, just turn it on and imap.gmail.com is fine, and the default folders are fine
+1. In Genmon Settings, Email tab, turn on Enable Inbound Email Commands (IMAP); imap.gmail.com is fine, and the default folders are fine
 2. You must create those folders in the Gmail account yourself, and create a filter to move received emails to that folder (see below for filter info). Be advised Gmail now calls folders "Labels" so your are actually working with Labels in Gmail
 3. Go to Gmail for that account, and on the left side click the + next to Labels
 4. Create a Label called Generator and do not nest it under any other labels. By default, IMAP access for this folder will be on
@@ -165,7 +167,7 @@ When SSL or TLS is used, genmon checks the mail server's certificate (sending an
  Note: When creating folder (label) names keep in mind that the names are case sensitive. 
 
  ## Email Notification Categories
-On the notification page of the web interface you can enter email addresses genmom uses to notify events the software detects. Each of these emails is assigned categories of warning, informational, error, or outage. You can opt not to received emails of a certain category, for example the "Generator Notice" emails use the informational category. You can change what categories are sent on the Notifications page in the web interface. The categories are:
+In the Notifications section of the Settings page you can enter email addresses genmon uses to notify events the software detects. Each of these emails is assigned categories of warning, informational, error, or outage. You can opt not to received emails of a certain category, for example the "Generator Notice" emails use the informational category. You can change what categories are sent on the Notifications page in the web interface. The categories are:
 
 * **outage** - outage detection and restoration notices
 * **warn** - an alarm or warning has been detected

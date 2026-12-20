@@ -3,7 +3,7 @@
 
 The software for this project has been written and tested on a Raspberry Pi running a few different variants of Linux. When creating the software an effort has been made to not tie the execution to a particular platform. The base requirements for the software are:
 
-* Python 3.x 
+* Python 3.9 or higher
 * A serial port supported by the pyserial library, or not if you use serial over TCP
 * A TCP/IP network connection supported by python
 * A file system that can read and write files
@@ -15,7 +15,7 @@ By default the config files are loaded from the /etc/genmon directory however if
 
 where <path to conf file> is the folder with the config files, something like C:/Temp/ (with or without the trailing slash)
 
-Use the forward slash "/" slash instead of the backward "\" slash when specifyuing Windows path names. Python uses the forward slash as a special character so you can not use it alone as a path delimiter.
+Use the forward slash "/" instead of the backslash "\" when specifying Windows path names. Python uses the backslash as a special character so you can not use it alone as a path delimiter.
 
 Also, the log files, by default are written to /var/log/genmon/. To change the location of your log files you can modify your genmon.conf file (loglocation=).
 
@@ -47,7 +47,7 @@ The genmon source will be in ./project/genmon but git will create that folder in
 
     git clone https://github.com/jgyates/genmon.git
 
-5) Then cd in to c:\Users\testuser\genmon and type:
+5) Then cd in to c:\Users\testuser\project\genmon and type:
 
     .\OtherApps\win\genmonmaint.bat -i -c c:\Users\testuser\project\config\
     
@@ -77,7 +77,7 @@ Change
 
 to 
 
-    kwlog=c:\Users\testuser\project\logs\kwlog.txt
+    kwlog=c:/Users/testuser/project/logs/kwlog.txt
 
 NOTE: the path needs to use '/' instead of '\' to make python happy
     
@@ -85,7 +85,7 @@ Make any other changes to the genmon.conf file that may be needed, for example t
 
 7) From the genmon folder, type:
 
-    .\OtherApps\win\startgenmon.bat start -c c:\Users\Jason\project\config\
+    .\OtherApps\win\startgenmon.bat start -c c:\Users\testuser\project\config\
 
 
 ### Unhandled Things / Known Issues with Genmon on Windows:

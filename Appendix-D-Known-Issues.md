@@ -32,20 +32,14 @@ Some Generac models from around 2008 have a controller that looks a lot like a N
 ### 7) The outage log is supported for Evolution and Nexus controllers and other controllers that read the utility voltage. 
 This is implemented by monitoring the utility voltage in the software. The software will look for the outage start and stop times and once the outage is complete the outage log will be updated. If the software or hardware is restarted during an outage the start time of the outage will be lost since the outage is only updated after the outage is over.
 
-### 8) Web Interface Testing
-The web interface has been tested on most popular browsers, however not all features are known to work on Internet Explorer 11. Chrome, Firefox, Edge and Safari are know to work well with the web interface.
-
 ### 9) Evolution models have a "Reset Alarm" button on the Maintenance Page of the web interface. 
 This has been tested on Evolution Liquid Cooled units and very limited testing on Evolution Air Cooled units. The limited results for the Air Cooled units have been mixed so I don't have enough information to know if this feature is (fully?) supported on Evolution Air Cooled units. It may be limited to resetting warnings or resetting errors that are not persistent. Any feedback on the usage is appreciated.
-
-### 10) Firefox Browser
-The Windows version of the [Firefox](https://www.mozilla.org/en-US/firefox/) and [Palemoon Browser](https://www.palemoon.org/) do not work as expected with the software update feature. If you want to update your software, until this issue is corrected, please use a different browser to perform the software update. This browser will repeatedly perform the update several times in a row. You can hit the refresh button in the browser to make it stop, but this is not the expected behavior.
 
 ### 11) Evolution 2.0 Artifact
 The Evolution 2.0 controller has show that at times it will report what appears to be random data from modbus registers 0001. Genmon will send an email notice if this register changes. Due to what is believed to be a bug in the Evolution firmware there is an option to disable unknown values from being reported in register 0001 for Evolution 2.0 controllers ("Ignore Unknown Values") on the advanced page. This is an option instead of the default behavior as I am not 100% certain that this data is not intended for some purpose with the new Evolution 2.0 controller. To know for sure I would need additional data about the issue and does it correspond to some other event on the 2.0 controller (i.e. firmware update, wifi status, etc)
 
 ### 12) Moving Genmon Installation
-Once genmon is installed the python files can not be moved without manually updating the crontab file for the root user. If you move the python files then the crontab entry will not point to the correct path and genmon will not start on boot automatically. If you rename the user pi this will also rename the /home/pi directory so if you rename the pi user then you will need to manually edit the crontab for root to correct the /home/pi/genmon path.
+Once genmon is installed the python files can not be moved without manually updating the crontab file for the root user (or, if genmon is started by a systemd service, run "bash ./genmonmaint.sh -S on" again from the new folder). If you move the python files then the crontab entry will not point to the correct path and genmon will not start on boot automatically. If you rename the user pi this will also rename the /home/pi directory so if you rename the pi user then you will need to manually edit the crontab for root to correct the /home/pi/genmon path.
 
 ### 13) Nexus Frequency Reporting
 Some Nexus Liquid cooled models report the frequency differently. If your frequency is report incorrectly (half or doubled the expected value), try changing the "Use Nexus Legacy Frequency" setting on the advanced page.
