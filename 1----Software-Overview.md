@@ -655,7 +655,7 @@ The parameters for this add on are documented [here](https://github.com/jgyates/
 
 The genexercise program will not replace the existing exercise functionality built into the controller, but it will add an additional exercise cycle. The additional exercise cycle can also exercise the transfer switch, have a warm up period and more variation in the exercise duration.
 
-If bi-weekly frequency is selected, the exercise occurs on the next day specified if no bi-weekly exercise initiated by genexercise.py has occurred in the last 14 days. If a bi-weekly exercise initiated by genexercise.py has occurred within the last 14 days then the exercise will occur 14 day after the last bi-weekly exercise that genexercise.py initiated..
+If bi-weekly frequency is selected, the exercise occurs on the next day specified if genexercise.py has not started an exercise in the last 14 days. If it has, the exercise occurs on the first day specified that is at least 14 days after the last exercise genexercise.py started. Exercises started with any frequency count (the time of the last one is kept as last_exercise in genexercise.conf), so after a change from weekly to bi-weekly the first bi-weekly exercise is about two weeks after the last weekly one. Before version 2.0.7 only bi-weekly exercises counted.
 
 **NOTE**: The exercise functions provided by genexercise.py are implemented via modbus calls hosted on the raspberry pi. If you pi is shutdown properly with the "shutdown" command the exercise cycle will stop. If you pi unexpectedly loses power (i.e. unplugged) you will need to manually stop the exercise cycle if it is currently running.
 
