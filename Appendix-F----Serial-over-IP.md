@@ -7,7 +7,7 @@ The software communicates with the generator using the Modbus protocol. There ar
 3) Modbus TCP (additional header is added to Modbus RTU and no Modbus CRC is used since TCP/IP has error checking)
 
 ### Serial Over TCP/IP
-If you want to use the Serial over TCP/IP feature you must have a device that is connected to the serial port that will transfer TCP/IP socket data to and from the serial port. Many companies make these devices. The device use in testing is the [USR-W610](https://www.pusr.com/products/1-ports-wifi-to-serial-converters-usr-w630.html). This device is inexpensive and does work however the documentation and web based setup is a bit lacking due to the language translation to English from Chinese. These models have been tested and also work : USR-TCP232-410S and a USR-TCP232-306
+If you want to use the Serial over TCP/IP feature you must have a device that is connected to the serial port that will transfer TCP/IP socket data to and from the serial port. Many companies make these devices. The device used in testing is the [USR-W630](https://www.pusr.com/products/1-ports-wifi-to-serial-converters-usr-w630.html), which supports both RS-232 and RS-485 (some controllers require RS-485). This device is inexpensive and does work however the documentation and web based setup is a bit lacking due to the language translation to English from Chinese. These models have been tested and also work : USR-TCP232-410S and a USR-TCP232-306
 
 [This Waveshare product](https://www.amazon.com/dp/B0BWK9PJ5F?psc=1&ref=ppx_yo2ov_dt_b_product_details) has also been used. See [this thread.](https://github.com/jgyates/genmon/issues/908)
 
