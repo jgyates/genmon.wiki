@@ -8,16 +8,27 @@ For liquid cooled models a level 2 dealer code can be entered, ESC UP UP DOWN DO
 the dealer menu and press enter.
 
 # Modbus Protocol
-The genmon.py program uses the modbus protocol to communicate with the Generac Evolution or Nexus Controller over and RS-232 serial link. The protocol is simple, the application only uses two modbus commands (Read Registers and Write Registers). All of the protocol processing is performed in genmon.py except the CRC calculations. The CRC calculations are performed with the help of the external python module crcmod.
- 
+genmon talks to the Generac Evolution and Nexus controllers with Modbus RTU over the RS-232 serial port (or over a network with a [serial over IP device](https://github.com/jgyates/genmon/wiki/Appendix-F----Serial-over-IP)). Only two Modbus functions are used with these controllers: Read Holding Registers (0x03) and Write Multiple Registers (0x10). The default Modbus address is 9d (hex).
+
+The protocol is in genmonlib/mymodbus.py (ModbusProtocol); the CRC is calculated with the external python module crcmod. The Evolution 2.0 controller can refuse requests until it is sent an unlock sequence: genmonlib/modbus_evo2.py (ModbusEvo2) sends it when the controller keeps answering with the Modbus Acknowledge exception. See [Appendix A](https://github.com/jgyates/genmon/wiki/Appendix-A---Design#controllers-and-protocols) for how the protocol classes fit together.
+
+Other controllers also use Read Coils (0x01), Read Input Registers (0x04) and the file record functions (0x14, 0x15). The H-100, G-Panel and Power Zone controllers read their logs as file records.
+
 # Modbus Registers
-All of the registers are documented in the code. Will try to put here at some point...
-See the following elements in the code in genmon.py (in the GeneratorDevice class):
- 
-  - BaseRegisters - List of the register numbers and their length. BaseRegisters contain general information about the generator. Some of these are read / write registers. Most are read only.
-  - PrimeRegisters - List of register numbers and their lengths. PrimeRegisters are monitored more frequently since these registers contain the base state of the generator, alarm state, switch state, transfer switch state, etc. These are read only registers.
-  - WriteRegisters - List of register numbers and their lengths. WriteRegisters are write only. These registers are used to set the generator exercise time and day.
-  - Log Registers - The Evolution Controller supports three logs (Alarm Log, Maintenance Log and Start / Stop Log). Each log is holds 50 entries. Nexus Controllers support two logs (Alarm and Start Stop). The logs are implemented via modbus registers. If and event is detected (by polling PrimeRegisters) then the event logs are read into the cached registers in genmon.py. 
+The Evolution and Nexus registers are documented in the code, in genmonlib/generac_evolution.py (the Evolution class):
+
+  - BaseRegisters - The registers read over and over, with their length in bytes. They hold the general information about the generator (engine hours, voltages, exercise time, firmware versions, ...). Most are read only.
+  - PrimeRegisters - Registers read more often (after every few base registers) since they hold the state of the generator: alarm and status, switch state, utility voltage, last alarm code. These are read only.
+  - Log registers - Evolution controllers have three logs (Alarm, Start / Stop and Service), Nexus controllers two (Alarm and Start / Stop). Each log holds 50 entries, read from a range of registers (e.g. ALARM_LOG_STARTING_REG and ALARM_LOG_STRIDE at the top of the file). The logs are read at startup and again when the alarm and status register (0001) changes.
+  - Writes - Remote commands (start, stop, transfer, front panel buttons) are written through two index registers (0004 holds the value, 0003 the register to write; see WriteIndexedRegister). The exercise time, quiet mode and the controller's date and time have their own functions (SetGeneratorExerciseTime, SetGeneratorQuietMode, SetGeneratorTimeDate).
+
+The Power Zone 200 is also handled by the Evolution class, see [Appendix T](https://github.com/jgyates/genmon/wiki/Appendix-T-Generac-Power-Zone-200-Information). The other controllers have their own files:
+
+  - H-100 and G-Panel: genmonlib/generac_HPanel.py, see [Appendix G](https://github.com/jgyates/genmon/wiki/Appendix-G-Generac-H-100,-G-Panel-and-PowerZone-Controllers)
+  - Power Zone Pro: genmonlib/generac_powerzone_pro.py, see [Appendix G](https://github.com/jgyates/genmon/wiki/Appendix-G-Generac-H-100,-G-Panel-and-PowerZone-Controllers)
+  - Custom controllers (Kohler, Cummins, Deep Sea, ...): a JSON file in data/controller lists the registers, see [Appendix N](https://github.com/jgyates/genmon/wiki/Appendix-N-Genmon-Supporting-Other-Controller-Types)
+
+To see the register values genmon reads from your controller, open the Modbus page of the web interface or use the "registers" command. Submit Registers in the web interface emails them to the developer. To read registers directly, use [modbusdump.py](https://github.com/jgyates/genmon/wiki/1----Software-Overview#otherappsmodbusdumppy) with genmon stopped.
 
 # Useful links
 
