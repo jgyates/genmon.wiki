@@ -56,6 +56,7 @@ In addition the the external dependencies there are additional python modules an
 * ./genmonlib/mythread.py - This module provides thread related housekeeping for genmon.py and mymail.py
 * ./genmonlib/mypipe.py - This module provides internal program communications
 * ./genmonlib/mycommon.py - This module provides common functions for all modules
+* ./genmonlib/protocolbase.py - Base class for the protocol a controller uses to talk to the generator controller. See [Appendix A](https://github.com/jgyates/genmon/wiki/Appendix-A---Design#controllers-and-protocols)
 * ./genmonlib/mymodbus.py - Provides modbus protocol support
 * ./genmonlib/myserial.py - Provides serial communications support
 * ./data/ALARMS.csv - This CSV file contains the Evolution and Nexus alarm codes and their names. It is used by the program to name an alarm reported by the controller and the entries in the alarm log.
