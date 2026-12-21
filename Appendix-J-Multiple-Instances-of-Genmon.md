@@ -53,6 +53,8 @@ This also removes the crontab entry of that instance; the entries of the other i
      sudo systemctl status genmon@home-pi-generator1
      journalctl -u genmon@home-pi-generator1 -b
 
+To run an instance as the genmon user instead of root, use `sudo bash /opt/genmon/genmonmaint.sh -S user -c <folder>` for it. Its configuration folder and log folder must have "genmon" in their path and must not be in a home folder (for example /etc/genmon1/ and /var/log/genmon1/), and genmon itself must be in /opt/genmon. See [Running genmon as its own user](https://github.com/jgyates/genmon/wiki/1----Software-Overview#running-genmon-as-its-own-user-optional).
+
 The startgenmon.sh commands below work the same with or without a service. See [Starting genmon at boot with systemd](https://github.com/jgyates/genmon/wiki/1----Software-Overview#starting-genmon-at-boot-with-systemd-optional) for more.
 
 The following is a bash script that can be used to start multiple instances of genmon:

@@ -69,7 +69,7 @@ In addition the the external dependencies there are additional python modules an
 * ./data/fuel/*.csv - These CSV files contain fuel consumption rates of Evolution air cooled and liquid cooled generators. They are used by the program to estimate fuel use. See data/fuel/README.md.
 * ./data/param/*.csv - These CSV files list the Evolution and Nexus liquid cooled models. They are used by the program to find the kW, voltage, frequency, phase and engine of a liquid cooled generator from the Parameter Group and Voltage Code set in the controller's dealer menu. See data/param/README.md.
 
-genmon does not require root privileges: without root it runs if the user can write to the config folder, the log folder and the config files. The serial port, GPIO, I2C, Bluetooth and ports below 1024 need group membership or capabilities. The install script starts genmon as root (from crontab or a systemd service), the same as before.
+genmon does not require root privileges: without root it runs if the user can write to the config folder, the log folder and the config files. The serial port, GPIO, I2C, Bluetooth and ports below 1024 need group membership or capabilities. The install script starts genmon as root (from crontab or a systemd service), the same as before. To run genmon as a user of its own instead, see [Running genmon as its own user](https://github.com/jgyates/genmon/wiki/1----Software-Overview#running-genmon-as-its-own-user-optional).
 
 Installation of genmon.py is simple. You can install the files manually however it is recommended to use the [genmonmaint.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmonmaintsh) program to install and [startgenmon.sh](https://github.com/jgyates/genmon/wiki/1----Software-Overview#startgenmonsh) to start and stop the program.
 
@@ -394,7 +394,8 @@ The web interface uses this program to update the software and backup configurat
     -l     Archive the log files, the full path of the log directory (with or without a trailing slash)
     -f     Update the OS software (apt) before the other options
     -s     Just copy config files to config directory
-    -S     on or off: start genmon at boot with a systemd service (on) or from crontab (off), see below
+    -S     on, user or off: start genmon at boot with a systemd service (on), with a service that runs genmon as
+           the user genmon (user), or from crontab (off), see below
     -h     Display help
 
 Install (-i) and update (-u) stop with an error if Python is older than 3.9, the minimum for genmon 2.0 and later.
@@ -447,6 +448,35 @@ With the service:
    Raspberry Pi OS keeps the journal in memory, so it is cleared when the system restarts. The log files in the log folder (genloader.log, genmon.log, genserv.log, and the console logs such as genserv_console.log) are kept as before.
 
 The service runs genmon as root, the same as the crontab entry. Starting genmon from crontab is still the default: nothing changes unless you use -S on.
+
+### Running genmon as its own user (optional)
+
+By default genmon runs as root. On a system with systemd, it can run as a user of its own instead, named genmon, so a problem in genmon or one of its add-ons can not change the rest of the system. genmon works the same way; only what runs it changes.
+
+Home folders are private on current versions of Raspberry Pi OS, so the genmon user can not use a copy of genmon in /home/pi. Install genmon in /opt/genmon instead:
+
+     sudo git clone https://github.com/jgyates/genmon.git /opt/genmon
+     sudo bash /opt/genmon/genmonmaint.sh -i
+     sudo bash /opt/genmon/genmonmaint.sh -S user
+
+During the install (-i), answer No to "Start genmon on boot?": -S user starts it. For a copy of genmon with its configuration files in another folder, give -c with both commands. If genmon is already installed in your home folder, answer No to copying the configuration files as well, so your settings in /etc/genmon are kept; -S user also removes the crontab entry that started the old copy. Once it runs, you can delete the old genmon folder.
+
+-S user:
+
+ * creates the user genmon (home folder /var/lib/genmon) and adds it to the groups for the serial port, GPIO, I2C, SPI, Bluetooth and the Raspberry Pi tools (dialout, gpio, i2c, spi, bluetooth, video), where they exist
+ * gives the genmon folder, the configuration folder and the log folder to the genmon user. Only folders with "genmon" in their path are given to it: if the logs are in /var/log/ (the setting of older installs), they move to /var/log/genmon/ and the Log Directory setting is changed
+ * installs and starts the systemd service, which runs genmon as the genmon user and lets it use ports below 1024 (for example HTTPS on port 443, SNMP on port 161). If the Mopeka add-on is enabled, it may also use Bluetooth (if you enable the Mopeka add-on later, run -S user again)
+ * adds a sudoers rule (/etc/sudoers.d/genmon_etc-genmon for /etc/genmon/) that lets the genmon user restart or shut down the system and start, stop or restart its own service, so those buttons in the web interface keep working. Nothing else runs as root
+ * prints a NOTE for each file or folder in the add-on settings that the genmon user can not write to (for example a log file in /home/pi), so you can change it
+
+What changes:
+
+ * Updating from the web interface works as before. Updates run as the genmon user, which owns the genmon folder.
+ * The genmon user can not install system packages. If an add-on needs one, genloader.log gives the apt-get command to run.
+ * Commands of genmonmaint.sh that need root, such as -i or -S, are run by an administrator with sudo: `sudo bash /opt/genmon/genmonmaint.sh ...`.
+ * To edit a configuration file by hand, use `sudo -u genmon nano /etc/genmon/genmon.conf`, so the file stays the genmon user's.
+
+To go back to running genmon as root, use -S on (a service that runs genmon as root) or -S off (crontab). The genmon user and its files are kept.
 
 ## gensms.py (optional)
 
