@@ -1476,3 +1476,22 @@ Command Line Options:
 
 
 This program is primarily used to read the modbus registers when trying to add a custom controller support for an unsupported generator controller.
+
+## /OtherApps/kohler_rdc_network.sh
+
+The script kohler_rdc_network.sh is only used with the Kohler (Rehlko) RDC2 controller. It sets up a Raspberry Pi with two network ports to sit in the cable between the controller and the network, so the controller's connection to the Kohler cloud goes to genmon without changes to the router. It needs NetworkManager and nftables. See [Appendix W](https://github.com/jgyates/genmon/wiki/Appendix-W-Kohler-RDC2-Controller#c-the-pi-in-the-controllers-cable-network-script) for when to use it and how.
+
+     sudo bash kohler_rdc_network.sh -b -t 10
+
+Command Line Options:
+
+      -b            set up bridge mode (the controller stays on the home network)
+      -r            set up routed mode (the controller gets its address from the Pi; the Pi can be on Wi-Fi)
+      -x            remove the setup (network back as before)
+      -s            show the setup and its state
+      -i <device>   the port the controller is connected to
+      -u <device>   the Pi's network port (default: the port of the default route)
+      -p <port>     genmon's port (Kohler RDC Port setting, default 5253)
+      -t <minutes>  remove the setup again after <minutes> unless -k is run before then
+      -k            keep the setup (cancels -t)
+      -h            help
