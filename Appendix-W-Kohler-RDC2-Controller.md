@@ -18,7 +18,8 @@ genmon needs to run on Linux (for example a Raspberry Pi) on the same network as
 
 - **Status:** engine state, battery voltage, oil and controller temperature, generator and utility voltage and frequency, load shed relays, generator time
 - **Maintenance:** model, serial number, exercise settings and next exercise, last and next maintenance, operation hours
-- **Outage detection:** from the utility voltage
+- **Outage detection:** from the utility voltage. The controller does not send its threshold and pickup voltages: genmon uses 60% and 80% of the nominal line voltage (144 V and 192 V for 240 V)
+- **Home Assistant:** the values above, through genhalink and the genmon Home Assistant integration
 
 Not available yet:
 
@@ -26,9 +27,11 @@ Not available yet:
 - The Off / Auto / Run switch position
 - Total run hours
 - Remote start and stop, setting the exercise time and setting the generator time from genmon
-- Home Assistant entities from the genmon Home Assistant integration
+- The generator's kW rating and fuel type (set them on the Settings page, see below)
 
 ## Settings
+
+On the Settings page, under General, set Maximum kW Output and Fuel Type to your generator's: the controller does not send them (Maximum kW Output is used for the Rated kW shown on the Maintenance page and in Home Assistant).
 
 On the Settings page, under Advanced:
 
