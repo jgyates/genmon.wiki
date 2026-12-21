@@ -54,6 +54,8 @@ The controller connects to the Kohler cloud, so its connection must be sent to g
 
 In your router, Pi-hole or AdGuard, add local DNS entries that point both `devices.kohler.com` and `devices.rehlko.com` at the IP address of the computer running genmon. The controller must get its DNS from that server (it normally does, through DHCP). genmon looks up the real cloud address through the Kohler Cloud DNS Server setting, which must be a different server.
 
+If your DNS server sets DNS per device (for example by MAC address), check your router's DHCP list for every address that belongs to the generator. The controller can use a different MAC address than the one its screen shows, and a second address can appear (seen with Kohler's wireless extension kit). Give each of them the DNS entries. After a DNS change the controller keeps its open connection to the cloud: power cycle it (or the wireless kit unit at the generator) so it connects again. (Thanks @arw00d)
+
 ### B. Port forward (DNAT) on the router
 
 Forward TCP port 5253 *from the controller's IP address only* to the IP address of the computer running genmon, same port. Limit the rule to the controller's address. Otherwise genmon's own connection to the Kohler cloud is sent back to genmon.
