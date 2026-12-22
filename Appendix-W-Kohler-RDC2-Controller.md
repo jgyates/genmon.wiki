@@ -40,8 +40,8 @@ On the Settings page, under Advanced:
 | Controller Type | `kohler_rdc` |
 | Kohler Cloud Connection | `auto` (default): pass the connection on to the Kohler cloud while the internet works, and stand in for the cloud when it is down. `proxy`: always pass it on. `local`: always stand in for the cloud (the Kohler app gets no updates). genmon must have passed one connection on to the cloud before it can stand in for it (see "The handshake file" below) |
 | Kohler RDC Port | The port genmon listens on for the controller, 5253. Change it only if you use a port forward to a different port |
-| Kohler Cloud DNS Server | The DNS server genmon asks for the Kohler cloud's address (default 8.8.8.8). It must not be a server that has the DNS override described below. With the network script, genmon connects to the address the controller was connecting to, and uses this server only to check that the cloud can be reached |
-| Kohler Cloud Address | Optional: the Kohler cloud's IP address, used instead of a DNS look up. Normally left blank |
+| Kohler Cloud DNS Server | The DNS server genmon asks for the Kohler cloud's address (default 8.8.8.8). It must not be a server that has the DNS override described below. If its answer is still genmon itself (see "Routers that answer all DNS queries" below), genmon asks Google or Cloudflare over HTTPS instead. With the network script, genmon connects to the address the controller was connecting to, and uses this server only to check that the cloud can be reached |
+| Kohler Cloud Address | Optional: the Kohler cloud's IP address, used instead of a DNS look up. Normally left blank: Kohler can move the cloud to another address, so use it only as a test |
 | Record Kohler RDC Captures | Saves what the controller and the cloud send to files, to help add support for more values. See "Captures" below |
 
 If the computer running genmon has a firewall, allow incoming TCP port 5253.
@@ -55,6 +55,8 @@ The controller connects to the Kohler cloud, so its connection must be sent to g
 In your router, Pi-hole or AdGuard, add local DNS entries that point both `devices.kohler.com` and `devices.rehlko.com` at the IP address of the computer running genmon. The controller must get its DNS from that server (it normally does, through DHCP). genmon looks up the real cloud address through the Kohler Cloud DNS Server setting, which must be a different server.
 
 If your DNS server sets DNS per device (for example by MAC address), check your router's DHCP list for every address that belongs to the generator. The controller can use a different MAC address than the one its screen shows, and a second address can appear (seen with Kohler's wireless extension kit). Give each of them the DNS entries. After a DNS change the controller keeps its open connection to the cloud: power cycle it (or the wireless kit unit at the generator) so it connects again. (Thanks @arw00d)
+
+**Routers that answer all DNS queries.** Some routers answer every DNS query on the network themselves, even the ones sent to another server such as 8.8.8.8. UniFi gateways do this with ad blocking turned on. genmon then gets its own address back for the cloud, so it cannot pass the controller's connection on, and the Kohler app shows "Not receiving Data". genmon detects this, writes it to `kohler_rdc.log`, and looks the cloud up over HTTPS instead (DNS over HTTPS to Google at 8.8.8.8 or Cloudflare at 1.1.1.1, port 443). If those are blocked too, turn the feature off for the computer running genmon, or set Kohler Cloud Address as a test. To check what genmon gets, run `nslookup devices.kohler.com 8.8.8.8` on that computer (install it with `sudo apt install dnsutils`): it should give public addresses, not the computer's own. (Thanks @Mehrdadg)
 
 ### B. Port forward (DNAT) on the router
 
