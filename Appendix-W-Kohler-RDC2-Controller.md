@@ -124,7 +124,9 @@ When a connection is passed on to the Kohler cloud for the first time, genmon sa
 
 ## Captures
 
-With Record Kohler RDC Captures on, genmon writes the messages between the controller and the cloud to files in the `kohler_rdc_captures` folder in the genmon log folder. A new file starts for each connection and every 5 MB, and the 40 newest files are kept. genmon replaces the serial number, the account and controller IDs and the device keys with made up values. Before posting a capture, open it and look over any readable text.
+With Record Kohler RDC Captures on, genmon writes the messages between the controller and the cloud to files in the `kohler_rdc_captures` folder in the genmon log folder. A new file starts for each connection and every 5 MB, and the 40 newest files are kept. genmon replaces the serial number, the account and controller IDs and the device keys with made up values. genmon finds the device keys by their place in the connection's opening messages (the handshake). If a controller's handshake is laid out differently, genmon leaves it out of the capture (the file shows `"Handshake": null`) and records the rest.
+
+Please don't post captures in the GitHub discussions. Email them to generatormonitor.software@gmail.com instead (zip them if they are large), so they stay off the public forum. Anything used for the genmon tests is checked so that no private data goes into the repository.
 
 ## Going Back
 
