@@ -709,10 +709,12 @@ genemail2sms.py is a python program that will send short messages when the gener
     # email to SMS email recipient. Must be a valid email address
     # see this page for your mobile carrier address formats:
     # https://support.teamunify.com/en/articles/227
-    # For example :
-    #      (555) 555-5555 mobile number would send to 555555555@txt.att.net
+    # For example with Google Fi:
+    #      (555) 555-5555 mobile number would send to 5555555555@msg.fi.google.com
 
     destination =
+
+**Note that many cellular providers have stopped supporting a email to SMS service. Check with your provider if they support this feature.**
 
 **This program, like other add on programs, is enabled and configured via the web interface on the Add On page. If using the Add On interface the setup, configuration and execution is handled by genloader via the web interface.**
 
